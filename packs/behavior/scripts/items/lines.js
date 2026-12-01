@@ -70,6 +70,7 @@ export const LINES = [
   { item: 'dragon_girl', name: 'Dragon Girl', skin: [226, 220, 236], hair: [48, 44, 58], shirt: [140, 70, 200], trim: [204, 112, 244], made: true },
   { item: 'harpy_girl', name: 'Harpy Girl', skin: [250, 236, 206], hair: [246, 214, 126], shirt: [26, 24, 30], trim: [240, 210, 140], made: true },
   { item: 'bluebird_girl', name: 'Bluebird Girl', skin: [146, 204, 240], hair: [36, 66, 156], shirt: [58, 108, 204], trim: [242, 152, 52], made: true },
+  { item: 'nine_months_ellie', name: 'Ellie', skin: [252, 226, 204], hair: [228, 86, 44], shirt: [248, 248, 250], trim: [34, 28, 30], made: true },
 ];
 
 /** A baby's line: by its item exactly, else by the kind its id names, else a human's. */

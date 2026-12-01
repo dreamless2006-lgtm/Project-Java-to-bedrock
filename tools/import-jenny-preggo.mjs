@@ -17,6 +17,7 @@ import { GIRL_BIRTHS } from './lib/girl-births.mjs';
 import { CROWN_DEPTH } from './lib/crowning.mjs';
 import { POKEMON } from './lib/pokemon.mjs';
 import { FURRY } from './lib/furry.mjs';
+import { ELLIE_GIRLS } from './lib/ellie.mjs';
 import { girlSources, portGirl } from './lib/girl-port.mjs';
 
 const ROOT = new URL('../', import.meta.url).pathname;
@@ -59,6 +60,8 @@ const GIRLS = [
   ...POKEMON,
   // the furry girls, theirs by tools/lib/furry.mjs (their babies' kicks press out as paw prints and puppy heads)
   ...FURRY,
+  // Ellie, after 9 Months With Ellie (her storyline: scripts/story/ellie.js)
+  ...ELLIE_GIRLS,
 ];
 /** How curvy: [bust growth, hips' slices across, hips' slices deep, waist, thighs' slices across, thighs' slices deep]. */
 const CURVES = {

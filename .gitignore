@@ -48,5 +48,8 @@ packs/behavior/**/skelly_port/
 # Jenny's Preggo Mobs (made from the imported models by tools/import-jenny-preggo.mjs)
 packs/behavior/**/jennypreggo_port/
 packs/resource/**/jennypreggo_port/
+# 9 Months With Ellie (vendor/ellie/: its story's text and music, by tools/import-ellie.mjs)
+packs/behavior/**/ellie_port/
+packs/resource/**/ellie_port/
 packs/resource/**/skelly_port/
 packs/resource/textures/entity/skeleton/

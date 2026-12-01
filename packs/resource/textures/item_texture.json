@@ -394,6 +394,15 @@
     },
     "minepreggo_baby_bluebird_girl": {
       "textures": "textures/port/children/baby_bluebird_girl"
+    },
+    "minepreggo_ellie_phone": {
+      "textures": "textures/port/story/ellie_phone"
+    },
+    "minepreggo_goblin_coin": {
+      "textures": "textures/port/story/goblin_coin"
+    },
+    "minepreggo_baby_nine_months_ellie": {
+      "textures": "textures/port/children/baby_nine_months_ellie"
     }
   }
 }

@@ -182,3 +182,10 @@ item.minepreggo.baby_skull_wolf_girl=Skull Wolf Girl's Baby
 item.minepreggo.baby_dragon_girl=Dragon Girl's Baby
 item.minepreggo.baby_harpy_girl=Harpy Girl's Baby
 item.minepreggo.baby_bluebird_girl=Bluebird Girl's Baby
+item.minepreggo.baby_nine_months_ellie=Ellie's Baby
+## Ellie's storyline (tools/gen/ellie-items.mjs)
+item.minepreggo.ellie_phone=Ellie's Phone
+item.minepreggo.goblin_coin=Goblin Coin
+minepreggo.ellie.to_doctor=Ellie wants a baby. Take her to a doctor: any cleric villager. Use her phone to see how she is doing.
+minepreggo.ellie.coin=Goblin Coins: %s of %s
+minepreggo.ellie.gallery=Ellie's story is complete! Her phone's gallery is open.

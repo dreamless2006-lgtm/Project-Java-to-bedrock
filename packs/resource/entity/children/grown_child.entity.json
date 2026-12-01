@@ -108,7 +108,9 @@
         "s98": "textures/port/children/skins/harpy_girl_son",
         "s99": "textures/port/children/skins/harpy_girl_daughter",
         "s100": "textures/port/children/skins/bluebird_girl_son",
-        "s101": "textures/port/children/skins/bluebird_girl_daughter"
+        "s101": "textures/port/children/skins/bluebird_girl_daughter",
+        "s102": "textures/port/children/skins/nine_months_ellie_son",
+        "s103": "textures/port/children/skins/nine_months_ellie_daughter"
       },
       "geometry": {
         "son": "geometry.minepreggo.grown_son",

@@ -116,6 +116,13 @@ export const CHAPTERS = [
       'Babies grow up. A Minecraft day after its birth, crouch and use the baby: it has grown up into your son or daughter, an adult in their mother\'s colours, with a name of their own, already tamed to you. Your grown children follow you (and catch up when you go far), defend you, attack what you attack and hunt the monsters around you with an iron sword. Use one to tell them to stay or follow, feed them bread or cooked food to heal them, and name them with a name tag. They are companions only: never pregnant, never in a scene.',
   },
   {
+    title: '9 Months With Ellie',
+    body:
+      "Ellie lives on her own in the plains and meadows, and she wants a baby. Use her to meet her and hear her out; help her and she is yours (you get her phone). Take her to a doctor, any cleric villager: after her exam she is pregnant.\n\n" +
+      'Each month of her pregnancy brings her month: her story for it, and you can spend the day with her (her belly eased). Use her phone for Ed\'s calls, her story so far and her Goblin Coins.\n\n' +
+      "Goblin Coins: monsters you kill drop one now and then. Give Ellie all nine and the fertility goblins of Goblintopia come: she carries eight. After she gives birth, her ending (the goblins' one if they came), and her phone's gallery opens. Like the other girls she has her Wahoo menu, her clothes, the navel birth and armor.",
+  },
+  {
     title: 'Commands',
     body:
       'Operators can test everything with /scriptevent:\n' +

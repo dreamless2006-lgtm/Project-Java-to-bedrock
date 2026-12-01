@@ -17,6 +17,7 @@ import { FULLNESS } from './families.js';
 import { openPregnancyMenu } from '../jenny/belly_scenes.js';
 import { openWahooMenu, ripe } from '../jenny/bed.js';
 import { CHESTPLATES, canWearArmor, wearArmor } from './armor.js';
+import { ellieAction } from '../story/ellie.js';
 import { accelerate, accelerateGradually, calmDown, delayPregnancy, duplicateBabies, familyOf, getRecord, harmPregnancy, healPregnancy, induceFetalMovement, isIncapacitated, isTamed, nameOf, onEatSpicyFood, particles, playSound } from './system.js';
 
 /** @typedef {import('@minecraft/server').Player} Player */
@@ -156,6 +157,9 @@ export function chooseAction(player, target, item) {
   const record = getRecord(target);
   const { data } = record;
   const id = item?.typeId;
+  // Ellie's story first: meeting her, her Goblin Coins (story/ellie.js)
+  const story = ellieAction(player, target, id);
+  if (story) return story;
 
   // Crouching with an empty hand on a pregnant female opens her pregnancy menu (the belly scenes,
   // help with the birth): one of your own tamed females, or any of the Jenny port's girls.
