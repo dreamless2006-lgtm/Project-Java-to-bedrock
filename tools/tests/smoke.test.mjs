@@ -22,6 +22,17 @@ import { finalPhaseForBabies } from '../../packs/behavior/scripts/pregnancy/math
 import { PHASE_SLOWNESS } from '../../packs/behavior/scripts/pregnancy/data.js';
 import { FERTILE_SHARE, PORT_GIRLS, inPortScene } from '../../packs/behavior/scripts/jenny/port.js';
 
+/** Runs `fn` with every random roll a success (a scene's passion: fertile, inside, twins). */
+const lucky = (/** @type {() => void} */ fn) => {
+  const random = Math.random;
+  Math.random = () => 0;
+  try {
+    fn();
+  } finally {
+    Math.random = random;
+  }
+};
+
 const ROOT = new URL('../../', import.meta.url).pathname;
 const BP = join(ROOT, 'packs/behavior');
 const RP = join(ROOT, 'packs/resource');
@@ -1125,7 +1136,8 @@ test('the Jenny Bed: a tamed female of yours lies down, the player is held and a
   system.tick(STEP);
   assert.equal(girl.getProperty('minepreggo:pose'), 'scene', 'she goes on all fours for the scene');
   assert.ok(girl.teleports.length >= 1, 'she is placed on the bed');
-  system.tick(1000 + STEP);
+  // (her passion's roll a success: the scene leaves her pregnant, jenny/passion.js)
+  lucky(() => system.tick(1000 + STEP));
   const record = getMobRecord(girl);
   assert.ok(record.data.pregnancy, 'pregnant when the scene is over');
   assert.equal(girl.getProperty('minepreggo:phase'), 0);
@@ -1168,7 +1180,7 @@ test('the Jenny Bed: a female further away walks to it on her own (the port Jenn
   assert.ok(sceneOf(far) && !isWalking(far), 'the scene starts as she arrives');
   assert.ok(far.events.includes('minepreggo:leave_bed'));
   assert.equal(owner.cameras.at(-1)?.preset, 'minecraft:free');
-  system.tick(1000 + STEP * 2);
+  lucky(() => system.tick(1000 + STEP * 2));
   assert.ok(getMobRecord(far).data.pregnancy, 'pregnant after the scene');
   // One who never arrives is placed on the bed when her time is up.
   const slow = new Mob('minepreggo:ender_woman', { tamed: true });
@@ -1177,7 +1189,7 @@ test('the Jenny Bed: a female further away walks to it on her own (the port Jenn
   assert.equal(requestScene(getMobRecord(slow), owner, bed), 'walking');
   system.tick(WALK_TICKS + STEP);
   assert.ok(sceneOf(slow) && slow.teleports.length >= 1, 'placed on the bed');
-  system.tick(1000 + STEP * 2);
+  lucky(() => system.tick(1000 + STEP * 2));
   assert.ok(getMobRecord(slow).data.pregnancy);
   assert.equal(owner.cameras.at(-1), 'clear');
   world.players.pop();

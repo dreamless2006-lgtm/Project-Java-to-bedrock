@@ -51,5 +51,7 @@ packs/resource/**/jennypreggo_port/
 # 9 Months With Ellie (vendor/ellie/: its story's text and music, by tools/import-ellie.mjs)
 packs/behavior/**/ellie_port/
 packs/resource/**/ellie_port/
+# Stab Monsters (vendor/stab/: its sounds, by tools/import-stab.py)
+packs/resource/**/stab_port/
 packs/resource/**/skelly_port/
 packs/resource/textures/entity/skeleton/

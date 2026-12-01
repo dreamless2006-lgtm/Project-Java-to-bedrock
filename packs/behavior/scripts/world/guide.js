@@ -116,6 +116,12 @@ export const CHAPTERS = [
       'Babies grow up. A Minecraft day after its birth, crouch and use the baby: it has grown up into your son or daughter, an adult in their mother\'s colours, with a name of their own, already tamed to you. Your grown children follow you (and catch up when you go far), defend you, attack what you attack and hunt the monsters around you with an iron sword. Use one to tell them to stay or follow, feed them bread or cooked food to heal them, and name them with a name tag. They are companions only: never pregnant, never in a scene.',
   },
   {
+    title: 'Passion',
+    body:
+      "Every scene (the Wahoo menu's, the Jenny Bed's) is yours to play: scroll your hotbar to set the pace (slots 1-3 soft, 4-6 hard, 7-9 pounding), and her heat builds with it, faster the harder (the action bar shows both). When it peaks she climaxes and the scene ends: inside, or pull out by holding slot 9 then.\n\n" +
+      'Each girl is fertile two days in five (the scene tells you when she is): inside on a fertile day nearly always makes her pregnant, on other days only sometimes, and pounding at the end may bring twins.',
+  },
+  {
     title: '9 Months With Ellie',
     body:
       "Ellie lives on her own in the plains and meadows, and she wants a baby. Use her to meet her and hear her out; help her and she is yours (you get her phone). Take her to a doctor, any cleric villager: after her exam she is pregnant.\n\n" +

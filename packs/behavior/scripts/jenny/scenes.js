@@ -15,6 +15,7 @@ import { babiesFromPotion } from '../pregnancy/math.js';
 import { familyOf, getRecord, isIncapacitated, isTamed, nameOf, ownerOf, particles, playSound, setScenePose, setSceneState, startPregnancy } from '../mobs/system.js';
 import { claim, femaleBusy, lockInput, playerBusy, release } from './occupancy.js';
 import { KICKS_FROM, Rhythm, announce } from './rhythm.js';
+import { passionOutcome, startPassion, stepPassion } from './passion.js';
 
 /** @typedef {import('@minecraft/server').Entity} Entity */
 /** @typedef {import('@minecraft/server').Player} Player */
@@ -110,6 +111,7 @@ export function hasPort() {
  * @property {Rhythm} rhythm what her belly does through the scene when she is pregnant
  * @property {number} nextHold the tick both are next put back in place
  * @property {string} bed the bed it takes (bedKey)
+ * @property {import('./passion.js').Passion} [passion] the passion minigame's state (jenny/passion.js)
  */
 
 /** @type {Map<string, Scene>} by her entity id */
@@ -271,6 +273,8 @@ export function startScene(record, player, bed, pose = POSE, placement = undefin
   }
   if (!hasPort()) playSound(entity, 'minepreggo.jenny_scene', 0.8);
   player.onScreenDisplay.setActionBar({ translate: 'minepreggo.bed.started', with: { rawtext: [nameOf(entity)] } });
+  // (the passion minigame: the player's pace, her heat, how it ends)
+  scene.passion = startPassion(player, entity);
 }
 
 /** Ends a scene: the player is released, she gets her pose back and, when the scene ran its course, is pregnant. */
@@ -302,10 +306,13 @@ export function endScene(/** @type {Scene} */ scene, /** @type {boolean} */ fini
   if (!finished) return;
   const name = nameOf(entity);
   const tell = (/** @type {string} */ key) => player?.isValid && /** @type {Player} */ (player).sendMessage({ translate: key, with: { rawtext: [name] } });
+  // (how the passion minigame ended: inside or pulled out, her fertility, twins)
+  const outcome = passionOutcome(scene.passion);
   if (scene.pregnantBefore) tell('minepreggo.bed.already_pregnant');
-  else if (startPregnancy(record, babiesFromPotion(0))) {
+  else if (!outcome.pregnant) tell(`minepreggo.passion.${outcome.why}`);
+  else if (startPregnancy(record, babiesFromPotion(0) + (outcome.babies - 1))) {
     particles(entity, 'minecraft:heart_particle', 8, 1.5);
-    tell('minepreggo.bed.pregnant');
+    tell(outcome.babies > 1 ? 'minepreggo.passion.twins' : 'minepreggo.bed.pregnant');
   } else tell('minepreggo.bed.finished');
 }
 
@@ -355,6 +362,11 @@ system.runInterval(() => {
     }
     if (hasPort()) playCues(entity, scene);
     beat(entity, /** @type {Player} */ (player), scene);
+    // (she peaks: the scene is over)
+    if (scene.passion && stepPassion(scene.passion, /** @type {Player} */ (player), entity)) {
+      endScene(scene, true);
+      continue;
+    }
     // Both are kept in place (a push, a slide down the bed), and the camera stays where it is.
     if (system.currentTick >= scene.nextHold) {
       scene.nextHold = system.currentTick + 20;
