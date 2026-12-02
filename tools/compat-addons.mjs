@@ -47,6 +47,7 @@ import { facesOf, part } from './lib/box-uv.mjs';
 import { decodePng, encodePng } from './lib/png.mjs';
 import { girlPoseAnimations } from './lib/scene-poses.mjs';
 import { walkJiggleAnimation } from './lib/walk-jiggle.mjs';
+import { kindOf, markKicks } from './lib/kick-marks.mjs';
 
 const ROOT = new URL('../', import.meta.url).pathname;
 const BP = join(ROOT, 'packs/behavior');
@@ -562,6 +563,8 @@ function womenOf(/** @type {Rig} */ rig, /** @type {Women['opts']} */ opts) {
   // her people drawn in boxes get a blocky belly (tools/lib/belly-fit.mjs chestStyle 'cube'), girls a round one
   const shell = (/** @type {any} */ fitted) => (addon.bellyStyle === 'cube' ? roundBelly(fitted, CUBE_BELLY) : smoothBelly(fitted, body));
   const onJenny = PHASES.map((p) => addNewborn(shell(fitBelly(sources.playerBodies[p], `geometry.${MOD}.${addon.prefix}_${key}_belly_p${p}`, body)), body, {}));
+  // (her babies' kicks as their own shapes, before their room is measured: tools/lib/kick-marks.mjs)
+  for (const doc of onJenny) markKicks(doc, kindOf(`${addon.prefix}_${key} ${doc['minecraft:geometry'][0].description.identifier}`));
   const id = `${MOD}:${addon.prefix}_${key}`;
   const prefix = `animation.${MOD}.${addon.prefix}_${key}`;
   GIRL_BIRTHS[id] = { ...GIRL_BIRTHS[opts.birth], name: key };

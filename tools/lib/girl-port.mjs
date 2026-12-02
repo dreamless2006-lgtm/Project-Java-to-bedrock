@@ -16,6 +16,7 @@ import { bellySwells } from './jenny-poses.mjs';
 import { decodePng, encodePng } from './png.mjs';
 import { girlPoseAnimations } from './scene-poses.mjs';
 import { walkJiggleAnimation } from './walk-jiggle.mjs';
+import { kindOf, markKicks } from './kick-marks.mjs';
 
 const write = (/** @type {string} */ file, /** @type {Uint8Array | string} */ data) => {
   mkdirSync(dirname(file), { recursive: true });
@@ -126,6 +127,8 @@ export function portGirl(sources, { BP, RP, port, ns }, girl) {
   const shell = (/** @type {any} */ fitted) => (style === 'cube' ? roundBelly(fitted, CUBE_BELLY) : smoothBelly(fitted, body));
   const bellies = PHASES.map((p) => addNewborn(shell(fitBelly(playerBodies[p], `geometry.${MOD}.${girl.key}_belly_p${p}`, body)), body, {}));
   if (girl.bellyHook) bellies.forEach((doc, p) => girl.bellyHook?.(doc, p));
+  // (her babies' kicks as their own shapes, before their room is measured: tools/lib/kick-marks.mjs)
+  for (const doc of bellies) markKicks(doc, /** @type {any} */ (girl).marks ?? kindOf(`${port} ${girl.key}`));
   PHASES.forEach((p) => writeJson(join(RP, 'models/entity', port, `${girl.key}_belly_p${p}.geo.json`), bellies[p]));
   for (const [name, data] of Object.entries(girl.extraTextures ?? {})) write(join(RP, 'textures', port, `${girl.key}_${name}.png`), data);
   for (const [name, doc] of Object.entries(girl.extraGeometries ?? {})) writeJson(join(RP, 'models/entity', port, `${girl.key}_${name}.geo.json`), doc);

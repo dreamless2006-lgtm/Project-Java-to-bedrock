@@ -1319,8 +1319,8 @@ test('the merged Jenny Mod Java Port: patched entities, bellies under every body
   assert.ok(existsSync(join(RP, 'textures/jenny_port/minepreggo/jenny_belly.png')));
   const rcs = json(join(RP, 'render_controllers/jenny_port/minepreggo_bellies.render_controllers.json')).render_controllers;
   for (const rc of bellyRcs) assert.deepEqual(rcs[Object.keys(rc)[0]].textures, ['Texture.minepreggo_belly'], Object.keys(rc)[0]);
-  // Her kicks are patches of her own skin on mounts turned to the belly's surface: a kick bulges the
-  // skin straight out of it as a low round bump (the mod's kick cubes are only for its box bellies).
+  // Her kicks are on mounts turned to the belly's surface, each pressing out her baby's own shape (a
+  // foot, a hand, its head: tools/lib/kick-marks.mjs) where the patch of skin was, straight out of it.
   for (const kick of ['kick_i', 'kick_ii', 'kick_iii', 'contraction_wave']) assert.equal(client.animations[kick], `animation.minepreggo.${kick}`);
   const frontKick = belly.bones.find((/** @type {any} */ b) => b.name === 'front_kick');
   const mount = belly.bones.find((/** @type {any} */ b) => b.name === 'front_kick_mount');
@@ -1329,7 +1329,9 @@ test('the merged Jenny Mod Java Port: patched entities, bellies under every body
   assert.equal(mount.parent, 'belly');
   assert.equal(skin.parent, 'front_kick');
   assert.ok(!frontKick.cubes?.length, 'the kick bone only moves its patch');
-  assert.ok(skin.cubes.length >= 20 && skin.cubes.every((/** @type {any} */ c) => c.rotation && c.uv.north && c.size[0] < 1.5), `a patch of ${skin.cubes.length} small tiles, turned to the skin and shaded like it`);
+  const mark = belly.bones.find((/** @type {any} */ b) => b.name === 'front_kick_mark');
+  assert.equal(mark?.parent, 'front_kick');
+  assert.ok(!skin.cubes?.length && mark.cubes.length >= 4 && mark.cubes.every((/** @type {any} */ c) => c.uv.north && c.size[0] < 3), `the patch gives way to a mark of ${mark?.cubes.length} pieces`);
   // the patch's bone turns back what the mount turned, so at rest the tiles lie exactly where they were built
   const { matFromEuler } = await import('../lib/bedrock-math.mjs');
   const product = (/** @type {number[][]} */ a, /** @type {number[][]} */ b) => a.map((row) => [0, 1, 2].map((c) => row[0] * b[0][c] + row[1] * b[1][c] + row[2] * b[2][c]));

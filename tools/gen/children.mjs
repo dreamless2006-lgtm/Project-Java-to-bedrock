@@ -272,7 +272,10 @@ function withLines(/** @type {string} */ text) {
   const base = cut >= 0 ? text.slice(0, cut).replace(/\n*$/, '\n') : text.replace(/\n*$/, '\n');
   const rest = cut >= 0 ? text.slice(cut).split('\n').slice(1) : [];
   const after = rest.findIndex((l) => l.startsWith('## '));
-  return base + [HEADER, ...LANG].join('\n') + '\n' + (after >= 0 ? rest.slice(after).join('\n') : '');
+  // (these lines once only: an import may already have merged them in from tools/lang)
+  const ours = new Set(LANG.map((l) => l.split('=')[0]));
+  const others = (/** @type {string} */ t) => t.split('\n').filter((l) => !ours.has(l.split('=')[0])).join('\n');
+  return others(base) + [HEADER, ...LANG].join('\n') + '\n' + (after >= 0 ? others(rest.slice(after).join('\n')) : '');
 }
 writeFileSync(join(ROOT, 'tools/lang/en_US.lang'), withLines(readFileSync(join(ROOT, 'tools/lang/en_US.lang'), 'utf8')));
 for (const file of readdirSync(join(RP, 'texts')).filter((f) => f.endsWith('.lang'))) {

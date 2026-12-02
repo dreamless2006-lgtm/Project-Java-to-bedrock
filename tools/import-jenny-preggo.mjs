@@ -19,6 +19,7 @@ import { POKEMON } from './lib/pokemon.mjs';
 import { FURRY } from './lib/furry.mjs';
 import { ELLIE_GIRLS } from './lib/ellie.mjs';
 import { girlSources, portGirl } from './lib/girl-port.mjs';
+import { markKicks } from './lib/kick-marks.mjs';
 
 const ROOT = new URL('../', import.meta.url).pathname;
 const BP = join(ROOT, 'packs/behavior');
@@ -215,87 +216,6 @@ function clothed(png, source) {
   for (const cube of body?.cubes ?? []) paint(cube, body, cube.origin[1] < legTop + 2.5 ? [40, 34, 58] : [34, 34, 40]);
   for (const name of byName.has('boobs') ? under('boobs') : []) for (const cube of byName.get(name).cubes ?? []) paint(cube, byName.get(name), [34, 34, 40]);
   return encodePng(image);
-}
-
-/**
- * Her babies' kicks as marks (the furry girls'): each kick's bulge of skin gives way to a mark of the
- * same skin pressing out where it kicks, paw prints at her sides and top, a puppy's head (a kitten's for
- * the cat) at her front and bottom; sunk just inside her belly at rest, so only a kick brings it out.
- * Her kind's marks: a puppy's (paw prints, puppy heads), a kitten's, a lamb's (cloven hoof prints, a lamb's
- * head with its ears out to its sides), a dragon's (three-clawed prints, a horned head with a snout), a
- * chick's (bird tracks, a chick's round head with a beak).
- * @param {any} doc a belly geometry @param {'puppy' | 'kitten' | 'lamb' | 'dragon' | 'chick'} kind
- */
-function withMarks(doc, kind) {
-  const g = doc['minecraft:geometry'][0];
-  const size = g.description.texture_width;
-  const spot = { uv: [round(size / 2 - 1), round(size * 0.6)], uv_size: [2, 2] };
-  const uv = { north: spot, south: spot, east: spot, west: spot, up: spot, down: spot };
-  const HEADS = new Set(['front', 'bottom']);
-  for (const where of ['front', 'left', 'right', 'top', 'bottom']) {
-    const kick = g.bones.find((/** @type {any} */ b) => b.name === `${where}_kick`);
-    const skin = g.bones.find((/** @type {any} */ b) => b.name === `${where}_kick_skin`);
-    if (!kick || !skin?.cubes?.length) continue;
-    // (the mark as big as the bulge was across)
-    const xs = skin.cubes.flatMap((/** @type {any} */ c) => [c.origin[0], c.origin[0] + c.size[0]]);
-    const k = Math.max(0.5, Math.min(1.3, (Math.max(...xs) - Math.min(...xs)) / 2.2));
-    skin.cubes = [];
-    const [px, py, pz] = kick.pivot;
-    const z = pz + 0.1;
-    /** @type {any[]} */
-    const cubes = [];
-    const box = (/** @type {number} */ x, /** @type {number} */ y, /** @type {number} */ w, /** @type {number} */ h, dz = 0, d = 0.9) =>
-      cubes.push({ origin: [round(px + x * k), round(py + y * k), round(z + dz)], size: [round(w * k), round(h * k), d], uv });
-    if (!HEADS.has(where) && kind === 'lamb') {
-      // a cloven hoof print: two halves side by side
-      box(-1.05, -1.1, 0.95, 2.1);
-      box(0.1, -1.1, 0.95, 2.1);
-    } else if (!HEADS.has(where) && kind === 'dragon') {
-      // a dragon's print: a pad and three long claws fanned forward
-      box(-0.8, -1.1, 1.6, 1.1);
-      for (const tx of [-1.1, -0.25, 0.6]) box(tx, 0.1, 0.5, 1.5, 0.1, 0.8);
-    } else if (!HEADS.has(where) && kind === 'chick') {
-      // a bird's track: three thin toes forward from a heel, one back
-      box(-0.2, -1.3, 0.4, 0.9);
-      box(-0.2, -0.4, 0.4, 1.6, 0.1, 0.8);
-      box(-1.1, -0.1, 0.9, 0.4, 0.1, 0.8);
-      box(0.2, -0.1, 0.9, 0.4, 0.1, 0.8);
-    } else if (!HEADS.has(where)) {
-      // a paw print: its pad and four toes
-      box(-1, -1, 2, 1.5);
-      for (const [tx, ty] of [[-1.2, 0.65], [-0.45, 1.05], [0.45, 1.05], [1.2, 0.65]]) box(tx - 0.33, ty, 0.66, 0.66, 0.1, 0.8);
-    } else if (kind === 'lamb') {
-      // a lamb's head: round, its ears straight out to its sides
-      box(-1.1, -1, 2.2, 2.1, 0.3, 0.6);
-      box(-2.3, 0.2, 1.2, 0.6, 0.35, 0.55);
-      box(1.1, 0.2, 1.2, 0.6, 0.35, 0.55);
-      box(-0.5, -1.15, 1, 0.8);
-    } else if (kind === 'dragon') {
-      // a little dragon's head: horns back, its snout leading
-      box(-1.1, -0.8, 2.2, 1.9, 0.3, 0.6);
-      box(-1, 1.1, 0.5, 0.9, 0.35, 0.55);
-      box(0.5, 1.1, 0.5, 0.9, 0.35, 0.55);
-      box(-0.65, -1.3, 1.3, 1);
-    } else if (kind === 'chick') {
-      // a chick's head: round, a beak leading
-      box(-1.05, -0.9, 2.1, 2, 0.3, 0.6);
-      box(-0.35, -0.5, 0.7, 0.55);
-      box(-0.15, 1.1, 0.3, 0.5, 0.35, 0.55);
-    } else if (kind === 'kitten') {
-      // a kitten's head: pointed ears up, a little nose leading
-      box(-1.2, -0.95, 2.4, 1.9, 0.3, 0.6);
-      box(-1.25, 0.95, 0.75, 0.8, 0.35, 0.55);
-      box(0.5, 0.95, 0.75, 0.8, 0.35, 0.55);
-      box(-0.35, -0.6, 0.7, 0.5);
-    } else {
-      // a puppy's head: floppy ears at its sides, its snout leading
-      box(-1.3, -1, 2.6, 2.2, 0.3, 0.6);
-      box(-1.95, -0.35, 0.7, 1.4, 0.35, 0.55);
-      box(1.25, -0.35, 0.7, 1.4, 0.35, 0.55);
-      box(-0.6, -1.1, 1.2, 0.85);
-    }
-    g.bones.push({ name: `${where}_kick_mark`, parent: `${where}_kick`, pivot: [px, py, pz], cubes });
-  }
 }
 
 /** The armour she can wear (scripts: mobs/armor.js): by the minepreggo:armor property, 1 to 5. */
@@ -495,7 +415,7 @@ for (const girl of GIRLS) {
       // (the armour she wears: none, leather, iron, gold, diamond, netherite; scripts: mobs/armor.js)
       ...(made ? { [`${MOD}:armor`]: { type: 'int', range: [0, ARMORS.length], default: 0, client_sync: true } } : {}),
     } } : {}),
-    ...(girl.navel || 'marks' in girl ? { bellyHook: (/** @type {any} */ doc) => { if (girl.navel) withNavel(doc); if ('marks' in girl) withMarks(doc, /** @type {any} */ (girl).marks); } } : {}),
+    ...(girl.navel || 'marks' in girl ? { bellyHook: (/** @type {any} */ doc) => { if (girl.navel) withNavel(doc); if ('marks' in girl) markKicks(doc, /** @type {any} */ (girl).marks); } } : {}),
     ...(girl.navel ? { extra: navel } : {}),
     ...face,
     // (her armour, over her: her own bones, the plate of the armour she wears)

@@ -221,13 +221,31 @@ export function roundBelly(fitted, { rows = 8, steps = 7 } = {}) {
 }
 
 /**
+ * A player body whose kicks are already drawn as a baby's shapes (tools/lib/kick-marks.mjs) with each
+ * kick again the one cube it was drawn in (the shape's box, back to the cube's size), so a belly
+ * fitted from it marks its kicks after its own kind of baby.
+ * @param {{ bones: any[] }} g
+ */
+function unmarked(g) {
+  const cubeOf = (/** @type {any[]} */ cubes) => {
+    const lo = [0, 1, 2].map((k) => Math.min(...cubes.map((c) => c.origin[k])));
+    const hi = [0, 1, 2].map((k) => Math.max(...cubes.map((c) => c.origin[k] + c.size[k])));
+    // (the shape filled 0.8 of the cube's face: tools/lib/kick-marks.mjs)
+    const side = Math.max(hi[0] - lo[0], hi[1] - lo[1]) / 0.8;
+    const mid = [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2];
+    return { origin: [round(mid[0] - side / 2), round(mid[1] - side / 2), lo[2]], size: [round(side), round(side), round(hi[2] - lo[2])], uv: cubes[0].uv };
+  };
+  return { ...g, bones: g.bones.map((b) => (/^(front|left|right|top|bottom)_kick(_p\d+)?$/.test(b.name) && b.cubes?.length > 1 ? { ...b, cubes: [cubeOf(b.cubes)] } : b)) };
+}
+
+/**
  * The belly of one per-phase predefined player body fitted onto `body`, as a geometry file.
  * @param {any} playerBody a converted player_body_predefined_pN geometry file
  * @param {string} id the geometry identifier to give it
  * @param {Body} body
  */
 export function fitBelly(playerBody, id, body) {
-  const src = playerBody['minecraft:geometry'][0];
+  const src = unmarked(playerBody['minecraft:geometry'][0]);
   const scale = PLAYER_BOX.map(([a, b], k) => (body.box[k][1] - body.box[k][0]) / (b - a));
   const mapPoint = (/** @type {number[]} */ p) => p.map((v, k) => body.box[k][0] + (v - PLAYER_BOX[k][0]) * scale[k]);
   /** The scale factor of each local axis of a bone turned by `rotations` (its own, then its parents'). */

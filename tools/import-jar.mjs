@@ -21,6 +21,7 @@ import { headOffFloor } from './lib/labor-floor.mjs';
 import { FAMILY_CROWNING, FETUS_MODELS, PLAYER_BABIES, chainOf, crowningGeometry, fetusBones, openingOf } from './lib/crowning.mjs';
 import { decodePng, encodePng } from './lib/png.mjs';
 import { NAVEL_SPECIES, TONES, atlas, attachableGeometry, descendants, fetusSlot, navelOpening, offsetUv, recolor, skinBase } from './lib/belly-attachable.mjs';
+import { kindOf, markKicks } from './lib/kick-marks.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const RP = join(ROOT, 'packs/resource');
@@ -83,6 +84,11 @@ function toLangLine(key, value) {
 
 function writeFile(path, data) {
   mkdirSync(dirname(path), { recursive: true });
+  // (a belly's kicks as its baby's own shapes, before anything measures their room: tools/lib/kick-marks.mjs)
+  if (typeof data === 'string' && path.endsWith('.geo.json') && data.includes('_kick')) {
+    const doc = JSON.parse(data);
+    if (markKicks(doc, kindOf(`${path} ${doc['minecraft:geometry']?.[0]?.description?.identifier ?? ''}`))) data = JSON.stringify(doc, null, 2) + '\n';
+  }
   writeFileSync(path, data);
 }
 

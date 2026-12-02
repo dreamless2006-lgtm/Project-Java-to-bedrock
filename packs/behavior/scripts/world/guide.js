@@ -44,6 +44,7 @@ export const CHAPTERS = [
     title: 'Fetal movements',
     body:
       'From P3 the baby kicks now and then: you hear it, the action bar says so and the belly animates with the kick strength (I, II or III). Late in the pregnancy the kicks bulge out of the belly.\n\n' +
+      'Every baby moves as what it is: a girl\'s own presses out a little foot, a hand and the round crown of its head; a zombie\'s reaching hand; a creeper\'s four square feet and its face; a slime\'s soft blobs and a little cube; an ender baby\'s long thin fingers and its band of eyes; a skeleton\'s bony fingers, its skull and its ribs; a goblin\'s claws and pointed ears; a bunny\'s long paw and ears; a spiderling\'s bent legs; a piglet\'s hooves and snout; a froglet\'s webbed foot; the furry girls\' puppies, kittens, lambs, dragons and chicks their own prints and heads.\n\n' +
       'A Potion of Fetal Movement Inducement (I-III) brings a kick on at that strength, for you or for a pregnant mob you use it on.',
   },
   {
