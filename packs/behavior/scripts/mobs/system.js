@@ -179,11 +179,16 @@ function stackOf(/** @type {string} */ item) {
   }
 }
 
+/** @type {((record: MobRecord, item: string) => boolean)[]} hooks a birth goes through first; one that takes the baby returns true */
+export const BIRTH_HOOKS = [];
+
 /**
  * A baby (or an egg) is born: into the arms of the player helping her (jenny/belly_scenes.js), else onto the ground in front of her.
  * @param {MobRecord} record @param {string} item
  */
 function deliverBaby(record, item) {
+  // (a hook may raise the baby itself: a settlement's wild mother's, story/kingdoms.js)
+  if (BIRTH_HOOKS.some((hook) => hook(record, item))) return;
   const egg = familyOf(record.entity)?.eggItem === item;
   const { entity } = record;
   const helper = record.birthHelper ? world.getEntity(record.birthHelper) : undefined;

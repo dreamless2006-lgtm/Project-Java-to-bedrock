@@ -198,7 +198,7 @@ json(join(BP, 'loot_tables/entities/grown_child_gear.json'), { pools: [{ rolls: 
 const hostile = { all_of: [
   { test: 'is_family', subject: 'other', value: 'monster' },
   { test: 'is_family', subject: 'other', operator: '!=', value: 'creeper' },
-  { test: 'has_tag', subject: 'other', operator: '!=', value: 'minepreggo_preggo_mob' },
+  { test: 'is_family', subject: 'other', operator: '!=', value: 'minepreggo_preggo_mob' },
   { test: 'is_family', subject: 'other', operator: '!=', value: 'minepreggo_child' },
 ] };
 const food = [['bread', 6], ['cooked_beef', 8], ['cooked_porkchop', 8], ['cooked_chicken', 6], ['cooked_mutton', 6], ['baked_potato', 5], ['golden_apple', 20], ['apple', 4], ['cookie', 2]];

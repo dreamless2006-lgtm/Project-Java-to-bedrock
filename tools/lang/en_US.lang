@@ -186,6 +186,7 @@ item.minepreggo.baby_nine_months_ellie=Ellie's Baby
 ## Ellie's storyline (tools/gen/ellie-items.mjs)
 item.minepreggo.ellie_phone=Ellie's Phone
 item.minepreggo.goblin_coin=Goblin Coin
+item.minepreggo.chronicle=Chronicle of Peoples
 minepreggo.ellie.to_doctor=Ellie wants a baby. Take her to a doctor: any cleric villager. Use her phone to see how she is doing.
 minepreggo.ellie.coin=Goblin Coins: %s of %s
 minepreggo.ellie.gallery=Ellie's story is complete! Her phone's gallery is open.

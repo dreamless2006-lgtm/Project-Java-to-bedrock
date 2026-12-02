@@ -205,7 +205,7 @@
                   "value": "creeper"
                 },
                 {
-                  "test": "has_tag",
+                  "test": "is_family",
                   "subject": "other",
                   "operator": "!=",
                   "value": "minepreggo_preggo_mob"

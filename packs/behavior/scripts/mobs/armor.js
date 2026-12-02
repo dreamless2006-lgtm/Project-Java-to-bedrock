@@ -53,7 +53,7 @@ export function takeOffArmor(/** @type {import('@minecraft/server').Entity} */ e
 // (every two seconds: her armour's resistance, a little longer than that)
 system.runInterval(() => {
   for (const id of ['overworld', 'nether', 'the_end']) {
-    for (const entity of world.getDimension(id).getEntities({ tags: [FAMILY_TAG] })) {
+    for (const entity of world.getDimension(id).getEntities({ families: [FAMILY_TAG] })) {
       const amplifier = RESISTANCE[armorOf(entity)] ?? -1;
       if (amplifier < 0) continue;
       try {

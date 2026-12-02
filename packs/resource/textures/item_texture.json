@@ -403,6 +403,9 @@
     },
     "minepreggo_baby_nine_months_ellie": {
       "textures": "textures/port/children/baby_nine_months_ellie"
+    },
+    "minepreggo_chronicle": {
+      "textures": "textures/port/story/chronicle"
     }
   }
 }

@@ -32,7 +32,16 @@ const coin = icon((x, y) => {
   if (face) return (y === 7 && (x === 6 || x === 9)) ? [30, 20, 10] : y === 9 && x >= 7 && x <= 8 ? [40, 70, 30] : [96, 178, 72];
   return (x + y) % 5 === 0 ? [255, 226, 120] : [244, 196, 60];
 });
-const ITEMS = [['ellie_phone', "Ellie's Phone", phone, 1], ['goblin_coin', 'Goblin Coin', coin, 16]];
+// the Chronicle of Peoples (scripts/story/peoples.js): a brown book, a little green-and-blue globe on it
+const chronicle = icon((x, y) => {
+  if (x < 3 || x > 12 || y < 2 || y > 13) return undefined;
+  if (x === 3 || y === 2 || y === 13) return [70, 40, 24];
+  if (x === 12) return [236, 226, 200];
+  const d = Math.hypot(x - 7.5, y - 7.5);
+  if (d < 3) return (x * 3 + y * 5) % 4 === 0 ? [80, 160, 70] : [70, 120, 200];
+  return [140, 88, 50];
+});
+const ITEMS = [['ellie_phone', "Ellie's Phone", phone, 1], ['goblin_coin', 'Goblin Coin', coin, 16], ['chronicle', 'Chronicle of Peoples', chronicle, 1]];
 const textures = JSON.parse(readFileSync(join(RP, 'textures/item_texture.json'), 'utf8'));
 for (const [id, , png, stack] of /** @type {[string, string, Uint8Array, number][]} */ (ITEMS)) {
   mkdirSync(join(RP, 'textures/port/story'), { recursive: true });
@@ -43,7 +52,7 @@ for (const [id, , png, stack] of /** @type {[string, string, Uint8Array, number]
     format_version: '1.26.30',
     'minecraft:item': {
       description: { identifier: `minepreggo:${id}`, menu_category: { category: 'items' } },
-      components: { 'minecraft:icon': `minepreggo_${id}`, 'minecraft:display_name': { value: `item.minepreggo.${id}` }, 'minecraft:max_stack_size': stack, ...(id === 'ellie_phone' ? { 'minecraft:use_modifiers': { use_duration: 0.1, movement_modifier: 1.0 } } : {}) },
+      components: { 'minecraft:icon': `minepreggo_${id}`, 'minecraft:display_name': { value: `item.minepreggo.${id}` }, 'minecraft:max_stack_size': stack, ...(id === 'goblin_coin' ? {} : { 'minecraft:use_modifiers': { use_duration: 0.1, movement_modifier: 1.0 } }) },
     },
   }, null, 2) + '\n');
 }

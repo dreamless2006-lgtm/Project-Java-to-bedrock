@@ -116,6 +116,12 @@ export const CHAPTERS = [
       'Babies grow up. A Minecraft day after its birth, crouch and use the baby: it has grown up into your son or daughter, an adult in their mother\'s colours, with a name of their own, already tamed to you. Your grown children follow you (and catch up when you go far), defend you, attack what you attack and hunt the monsters around you with an iron sword. Use one to tell them to stay or follow, feed them bread or cooked food to heal them, and name them with a name tag. They are companions only: never pregnant, never in a scene.',
   },
   {
+    title: 'Peoples',
+    body:
+      "The world's peoples live on their own. Every woman of the pregnancy system belongs to a species: Humans, Elves (few children, slow pregnancies), Dwarves, Orcs and goblins (litters, fast), Beastfolk (the furry and Pok\u00e9mon girls: litters), Undead and Monsterkin. Each settlement (a species in a stretch of land) decides once a day: to grow when few of them are left or many were lost, to keep steady, or to hold back when crowded, and its wild women's pregnancies follow.\n\n" +
+      "A wild mother's baby is raised by her settlement: a day later a grown member of her people joins it, or sets out to found a settlement of its own when it is crowded. (Your own girls' babies are still yours.) Craft a Chronicle of Peoples from a book and a map to see the settlements near you and their days. World Alliance's kingdoms still make their own wars and alliances.",
+  },
+  {
     title: 'Passion',
     body:
       "Every scene (the Wahoo menu's, the Jenny Bed's) is yours to play: scroll your hotbar to set the pace (slots 1-3 soft, 4-6 hard, 7-9 pounding), and her heat builds with it, faster the harder (the action bar shows both). When it peaks she climaxes and the scene ends: inside, or pull out by holding slot 9 then.\n\n" +
