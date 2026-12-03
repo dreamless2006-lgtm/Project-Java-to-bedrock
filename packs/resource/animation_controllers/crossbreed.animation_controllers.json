@@ -59,19 +59,28 @@
         "baby": {
           "animations": [
             {
-              "cross_fetal_self": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.tug)"
+              "cross_self_fetal": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
             },
             {
-              "cross_fetal_baby": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth') * v.tug"
+              "cross_fetal_baby": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
             },
             {
-              "cross_birth_baby": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.tug * (1.0 - v.navel_birth)"
+              "cross_self_birth": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
             },
             {
-              "cross_birth_navel_baby": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.tug * v.navel_birth"
+              "cross_birth_baby": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
             },
             {
-              "cross_misc_baby": "v.misc_w * v.tug"
+              "cross_self_birth_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_birth_navel_baby": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_self_misc": "v.misc_w"
+            },
+            {
+              "cross_misc_baby": "v.misc_w"
             },
             {
               "cross_clash": "v.kick_w"
@@ -132,19 +141,28 @@
         "zombie": {
           "animations": [
             {
-              "cross_fetal_self": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.tug)"
+              "cross_self_fetal": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
             },
             {
-              "cross_fetal_zombie": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth') * v.tug"
+              "cross_fetal_zombie": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
             },
             {
-              "cross_birth_zombie": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.tug * (1.0 - v.navel_birth)"
+              "cross_self_birth": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
             },
             {
-              "cross_birth_navel_zombie": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.tug * v.navel_birth"
+              "cross_birth_zombie": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
             },
             {
-              "cross_misc_zombie": "v.misc_w * v.tug"
+              "cross_self_birth_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_birth_navel_zombie": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_self_misc": "v.misc_w"
+            },
+            {
+              "cross_misc_zombie": "v.misc_w"
             },
             {
               "cross_clash": "v.kick_w"
@@ -205,19 +223,28 @@
         "creeper": {
           "animations": [
             {
-              "cross_fetal_self": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.tug)"
+              "cross_self_fetal": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
             },
             {
-              "cross_fetal_creeper": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth') * v.tug"
+              "cross_fetal_creeper": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
             },
             {
-              "cross_birth_creeper": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.tug * (1.0 - v.navel_birth)"
+              "cross_self_birth": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
             },
             {
-              "cross_birth_navel_creeper": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.tug * v.navel_birth"
+              "cross_birth_creeper": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
             },
             {
-              "cross_misc_creeper": "v.misc_w * v.tug"
+              "cross_self_birth_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_birth_navel_creeper": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_self_misc": "v.misc_w"
+            },
+            {
+              "cross_misc_creeper": "v.misc_w"
             },
             {
               "cross_clash": "v.kick_w"
@@ -278,19 +305,28 @@
         "slime": {
           "animations": [
             {
-              "cross_fetal_self": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.tug)"
+              "cross_self_fetal": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
             },
             {
-              "cross_fetal_slime": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth') * v.tug"
+              "cross_fetal_slime": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
             },
             {
-              "cross_birth_slime": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.tug * (1.0 - v.navel_birth)"
+              "cross_self_birth": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
             },
             {
-              "cross_birth_navel_slime": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.tug * v.navel_birth"
+              "cross_birth_slime": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
             },
             {
-              "cross_misc_slime": "v.misc_w * v.tug"
+              "cross_self_birth_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_birth_navel_slime": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_self_misc": "v.misc_w"
+            },
+            {
+              "cross_misc_slime": "v.misc_w"
             },
             {
               "cross_clash": "v.kick_w"
@@ -351,19 +387,28 @@
         "ender": {
           "animations": [
             {
-              "cross_fetal_self": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.tug)"
+              "cross_self_fetal": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
             },
             {
-              "cross_fetal_ender": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth') * v.tug"
+              "cross_fetal_ender": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
             },
             {
-              "cross_birth_ender": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.tug * (1.0 - v.navel_birth)"
+              "cross_self_birth": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
             },
             {
-              "cross_birth_navel_ender": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.tug * v.navel_birth"
+              "cross_birth_ender": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
             },
             {
-              "cross_misc_ender": "v.misc_w * v.tug"
+              "cross_self_birth_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_birth_navel_ender": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_self_misc": "v.misc_w"
+            },
+            {
+              "cross_misc_ender": "v.misc_w"
             },
             {
               "cross_clash": "v.kick_w"
@@ -424,19 +469,28 @@
         "skeleton": {
           "animations": [
             {
-              "cross_fetal_self": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.tug)"
+              "cross_self_fetal": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
             },
             {
-              "cross_fetal_skeleton": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth') * v.tug"
+              "cross_fetal_skeleton": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
             },
             {
-              "cross_birth_skeleton": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.tug * (1.0 - v.navel_birth)"
+              "cross_self_birth": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
             },
             {
-              "cross_birth_navel_skeleton": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.tug * v.navel_birth"
+              "cross_birth_skeleton": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
             },
             {
-              "cross_misc_skeleton": "v.misc_w * v.tug"
+              "cross_self_birth_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_birth_navel_skeleton": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_self_misc": "v.misc_w"
+            },
+            {
+              "cross_misc_skeleton": "v.misc_w"
             },
             {
               "cross_clash": "v.kick_w"
@@ -497,19 +551,28 @@
         "goblin": {
           "animations": [
             {
-              "cross_fetal_self": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.tug)"
+              "cross_self_fetal": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
             },
             {
-              "cross_fetal_goblin": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth') * v.tug"
+              "cross_fetal_goblin": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
             },
             {
-              "cross_birth_goblin": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.tug * (1.0 - v.navel_birth)"
+              "cross_self_birth": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
             },
             {
-              "cross_birth_navel_goblin": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.tug * v.navel_birth"
+              "cross_birth_goblin": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
             },
             {
-              "cross_misc_goblin": "v.misc_w * v.tug"
+              "cross_self_birth_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_birth_navel_goblin": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_self_misc": "v.misc_w"
+            },
+            {
+              "cross_misc_goblin": "v.misc_w"
             },
             {
               "cross_clash": "v.kick_w"
@@ -570,19 +633,28 @@
         "bunny": {
           "animations": [
             {
-              "cross_fetal_self": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.tug)"
+              "cross_self_fetal": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
             },
             {
-              "cross_fetal_bunny": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth') * v.tug"
+              "cross_fetal_bunny": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
             },
             {
-              "cross_birth_bunny": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.tug * (1.0 - v.navel_birth)"
+              "cross_self_birth": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
             },
             {
-              "cross_birth_navel_bunny": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.tug * v.navel_birth"
+              "cross_birth_bunny": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
             },
             {
-              "cross_misc_bunny": "v.misc_w * v.tug"
+              "cross_self_birth_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_birth_navel_bunny": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_self_misc": "v.misc_w"
+            },
+            {
+              "cross_misc_bunny": "v.misc_w"
             },
             {
               "cross_clash": "v.kick_w"
@@ -643,19 +715,28 @@
         "spider": {
           "animations": [
             {
-              "cross_fetal_self": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.tug)"
+              "cross_self_fetal": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
             },
             {
-              "cross_fetal_spider": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth') * v.tug"
+              "cross_fetal_spider": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
             },
             {
-              "cross_birth_spider": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.tug * (1.0 - v.navel_birth)"
+              "cross_self_birth": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
             },
             {
-              "cross_birth_navel_spider": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.tug * v.navel_birth"
+              "cross_birth_spider": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
             },
             {
-              "cross_misc_spider": "v.misc_w * v.tug"
+              "cross_self_birth_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_birth_navel_spider": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_self_misc": "v.misc_w"
+            },
+            {
+              "cross_misc_spider": "v.misc_w"
             },
             {
               "cross_clash": "v.kick_w"
@@ -716,19 +797,28 @@
         "piglet": {
           "animations": [
             {
-              "cross_fetal_self": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.tug)"
+              "cross_self_fetal": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
             },
             {
-              "cross_fetal_piglet": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth') * v.tug"
+              "cross_fetal_piglet": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
             },
             {
-              "cross_birth_piglet": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.tug * (1.0 - v.navel_birth)"
+              "cross_self_birth": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
             },
             {
-              "cross_birth_navel_piglet": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.tug * v.navel_birth"
+              "cross_birth_piglet": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
             },
             {
-              "cross_misc_piglet": "v.misc_w * v.tug"
+              "cross_self_birth_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_birth_navel_piglet": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_self_misc": "v.misc_w"
+            },
+            {
+              "cross_misc_piglet": "v.misc_w"
             },
             {
               "cross_clash": "v.kick_w"
@@ -789,19 +879,28 @@
         "frog": {
           "animations": [
             {
-              "cross_fetal_self": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.tug)"
+              "cross_self_fetal": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
             },
             {
-              "cross_fetal_frog": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth') * v.tug"
+              "cross_fetal_frog": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
             },
             {
-              "cross_birth_frog": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.tug * (1.0 - v.navel_birth)"
+              "cross_self_birth": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
             },
             {
-              "cross_birth_navel_frog": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.tug * v.navel_birth"
+              "cross_birth_frog": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
             },
             {
-              "cross_misc_frog": "v.misc_w * v.tug"
+              "cross_self_birth_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_birth_navel_frog": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_self_misc": "v.misc_w"
+            },
+            {
+              "cross_misc_frog": "v.misc_w"
             },
             {
               "cross_clash": "v.kick_w"
@@ -862,19 +961,28 @@
         "puppy": {
           "animations": [
             {
-              "cross_fetal_self": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.tug)"
+              "cross_self_fetal": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
             },
             {
-              "cross_fetal_puppy": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth') * v.tug"
+              "cross_fetal_puppy": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
             },
             {
-              "cross_birth_puppy": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.tug * (1.0 - v.navel_birth)"
+              "cross_self_birth": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
             },
             {
-              "cross_birth_navel_puppy": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.tug * v.navel_birth"
+              "cross_birth_puppy": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
             },
             {
-              "cross_misc_puppy": "v.misc_w * v.tug"
+              "cross_self_birth_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_birth_navel_puppy": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_self_misc": "v.misc_w"
+            },
+            {
+              "cross_misc_puppy": "v.misc_w"
             },
             {
               "cross_clash": "v.kick_w"
@@ -935,19 +1043,28 @@
         "kitten": {
           "animations": [
             {
-              "cross_fetal_self": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.tug)"
+              "cross_self_fetal": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
             },
             {
-              "cross_fetal_kitten": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth') * v.tug"
+              "cross_fetal_kitten": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
             },
             {
-              "cross_birth_kitten": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.tug * (1.0 - v.navel_birth)"
+              "cross_self_birth": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
             },
             {
-              "cross_birth_navel_kitten": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.tug * v.navel_birth"
+              "cross_birth_kitten": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
             },
             {
-              "cross_misc_kitten": "v.misc_w * v.tug"
+              "cross_self_birth_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_birth_navel_kitten": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_self_misc": "v.misc_w"
+            },
+            {
+              "cross_misc_kitten": "v.misc_w"
             },
             {
               "cross_clash": "v.kick_w"
@@ -1008,19 +1125,28 @@
         "lamb": {
           "animations": [
             {
-              "cross_fetal_self": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.tug)"
+              "cross_self_fetal": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
             },
             {
-              "cross_fetal_lamb": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth') * v.tug"
+              "cross_fetal_lamb": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
             },
             {
-              "cross_birth_lamb": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.tug * (1.0 - v.navel_birth)"
+              "cross_self_birth": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
             },
             {
-              "cross_birth_navel_lamb": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.tug * v.navel_birth"
+              "cross_birth_lamb": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
             },
             {
-              "cross_misc_lamb": "v.misc_w * v.tug"
+              "cross_self_birth_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_birth_navel_lamb": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_self_misc": "v.misc_w"
+            },
+            {
+              "cross_misc_lamb": "v.misc_w"
             },
             {
               "cross_clash": "v.kick_w"
@@ -1081,19 +1207,28 @@
         "dragon": {
           "animations": [
             {
-              "cross_fetal_self": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.tug)"
+              "cross_self_fetal": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
             },
             {
-              "cross_fetal_dragon": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth') * v.tug"
+              "cross_fetal_dragon": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
             },
             {
-              "cross_birth_dragon": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.tug * (1.0 - v.navel_birth)"
+              "cross_self_birth": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
             },
             {
-              "cross_birth_navel_dragon": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.tug * v.navel_birth"
+              "cross_birth_dragon": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
             },
             {
-              "cross_misc_dragon": "v.misc_w * v.tug"
+              "cross_self_birth_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_birth_navel_dragon": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_self_misc": "v.misc_w"
+            },
+            {
+              "cross_misc_dragon": "v.misc_w"
             },
             {
               "cross_clash": "v.kick_w"
@@ -1154,19 +1289,28 @@
         "chick": {
           "animations": [
             {
-              "cross_fetal_self": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.tug)"
+              "cross_self_fetal": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
             },
             {
-              "cross_fetal_chick": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth') * v.tug"
+              "cross_fetal_chick": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
             },
             {
-              "cross_birth_chick": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.tug * (1.0 - v.navel_birth)"
+              "cross_self_birth": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
             },
             {
-              "cross_birth_navel_chick": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.tug * v.navel_birth"
+              "cross_birth_chick": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
             },
             {
-              "cross_misc_chick": "v.misc_w * v.tug"
+              "cross_self_birth_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_birth_navel_chick": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_self_misc": "v.misc_w"
+            },
+            {
+              "cross_misc_chick": "v.misc_w"
             },
             {
               "cross_clash": "v.kick_w"

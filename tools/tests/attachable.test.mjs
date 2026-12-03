@@ -127,8 +127,8 @@ test('kicks from P3, the navel birth from P4, as on our own player model', () =>
       assert.equal(weight('kick_iii'), `v.kick_w * (v.kick_shown == 2) * ${NOT_LABOR} * (1.0 - v.cross)`);
       // in labor the baby's own movements (a navel birth leaves the front kick to the navel)
       assert.equal(d.animations.birth_moves, 'animation.minepreggo.birth_moves.baby');
-      assert.equal(weight('birth_moves'), `v.kick_w * ${LABOR} * !v.navel * (1.0 - v.tug)`);
-      assert.equal(weight('birth_moves_navel'), `v.kick_w * ${LABOR} * v.navel * (1.0 - v.tug)`);
+      assert.equal(weight('birth_moves'), `v.kick_w * ${LABOR} * !v.navel * (1.0 - v.cross)`);
+      assert.equal(weight('birth_moves_navel'), `v.kick_w * ${LABOR} * v.navel * (1.0 - v.cross)`);
     }
     if (p < 4) assert.deepEqual(navel, [], `${id}: no navel birth below P4`);
     else {

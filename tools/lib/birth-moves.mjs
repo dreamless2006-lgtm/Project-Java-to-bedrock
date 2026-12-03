@@ -123,13 +123,16 @@ const MOVERS = {
 
 /**
  * A kind's movements as bones: its labor movements, or (slowed and softened) its everyday ones, or
- * its last ones in a miscarriage, faltering as they fade (the controller's v.misc_w fades them out).
+ * its last ones in a miscarriage, faltering (the controller's v.misc_w fades them out). `time` is the
+ * Molang clock they run on (a crossbred pair's own pace), `gate` each kick's share (a crossbred
+ * pair's split of the kicks between the two natures).
  * @param {string} kind
- * @param {{ navel?: boolean, tempo?: number, amp?: number, falter?: boolean }} [how]
+ * @param {{ navel?: boolean, tempo?: number, amp?: number, falter?: boolean, time?: string, gate?: (bone: string) => string }} [how]
  */
-function bonesOf(kind, { navel = false, tempo = 1, amp = 1, falter = false } = {}) {
+function bonesOf(kind, { navel = false, tempo = 1, amp = 1, falter = false, time = T, gate } = {}) {
   const mover = MOVERS[kind] ?? MOVERS.baby;
-  const slow = (/** @type {string} */ e) => (tempo === 1 ? e : e.replaceAll(T, `(${T} * ${tempo.toFixed(2)})`));
+  const clock = tempo === 1 ? time : `(${time} * ${tempo.toFixed(2)})`;
+  const slow = (/** @type {string} */ e) => (clock === T ? e : e.replaceAll(T, clock));
   /** @type {Record<string, unknown>} */
   const bones = {};
   BONES.forEach((where, i) => {
@@ -138,14 +141,16 @@ function bonesOf(kind, { navel = false, tempo = 1, amp = 1, falter = false } = {
     const side = `math.clamp(v.k_${bone}_x + 0.4, 0.15, 1.2)`;
     const rise = `math.clamp(v.k_${bone}_y + 0.4, 0.15, 1.2)`;
     const move = mover(where, i, side, rise);
+    const g = gate ? ` * ${gate(bone)}` : '';
+    const gated = (/** @type {string} */ e) => (g ? `(${e})${g}` : e);
     let out = slow(move.out);
     if (amp !== 1) out = `(${out}) * ${amp.toFixed(2)}`;
     // (the last movements falter, yet each that comes still reaches the skin: boosted, at most full reach)
     if (falter) out = `math.min(1.0, (${out}) * 2.2 * (0.6 + 0.4 * math.abs(math.sin(${T} * 19.0 + ${n(i * 50)}))))`;
     bones[bone] = {
-      position: [slow(move.x ?? '0.0'), slow(move.y ?? '0.0'), `-(v.k_${bone}_z + 1.0) * (${out})`],
-      ...(move.grow ? { scale: Array(3).fill(`1.0 + (${slow(move.grow)}) * ${amp === 1 ? '' : `${amp.toFixed(2)} * `}v.kick_grow`) } : {}),
-      ...(move.turn ? { rotation: [0, 0, slow(move.turn)] } : {}),
+      position: [move.x ? gated(slow(move.x)) : '0.0', move.y ? gated(slow(move.y)) : '0.0', `-(v.k_${bone}_z + 1.0) * (${out})${g}`],
+      ...(move.grow ? { scale: Array(3).fill(`1.0 + (${slow(move.grow)}) * ${amp === 1 ? '' : `${amp.toFixed(2)} * `}v.kick_grow${g}`) } : {}),
+      ...(move.turn ? { rotation: [0, 0, gated(slow(move.turn))] } : {}),
     };
   });
   return bones;
@@ -162,24 +167,36 @@ export function birthMoveAnimations() {
   return out;
 }
 
-/** A kind's everyday movements (a crossbred litter's: tools/lib/crossbreed.mjs). */
-export const fetalMovesId = (/** @type {string} */ kind) => `animation.${MOD}.fetal_moves.${KINDS[kind] ? kind : 'baby'}`;
 /** A kind's last movements, in a miscarriage. */
 export const miscarriageMovesId = (/** @type {string} */ kind) => `animation.${MOD}.miscarriage_moves.${KINDS[kind] ? kind : 'baby'}`;
 /** A crossbred litter's two natures clashing: every kick at once, shaking and twisting. */
 export const CLASH_ID = `animation.${MOD}.cross_clash`;
+/** The phases of a crossbred litter's movements. */
+export const CROSS_PHASES = /** @type {const} */ (['fetal', 'birth', 'birth_navel', 'misc']);
+/**
+ * A kind's movements in a crossbred litter, as the mother's nature ('self') or the father's ('sire'):
+ * on the pair's own clock for that nature (v.cross_tm, v.cross_ts) and over the kicks the pair gives
+ * it at the moment (v.sb_<bone> the father's, the rest the mother's): tools/lib/crossbreed.mjs.
+ * @param {string} kind @param {'self' | 'sire'} role @param {typeof CROSS_PHASES[number]} phase
+ */
+export const crossMovesId = (kind, role, phase) => `animation.${MOD}.cross.${role}.${phase}.${KINDS[kind] ? kind : 'baby'}`;
 
 /**
- * Every kind's everyday movements (its labor movements at a little over half the speed, nine
- * tenths of the reach), every kind's miscarriage movements (two fifths of the speed, faltering, the
- * controller's v.misc_w fading them under the skin) and the crossbred clash (v.clash, its pair's own rhythm: tools/lib/crossbreed.mjs).
+ * Every kind's miscarriage movements (two fifths of the speed, faltering, the controller's v.misc_w
+ * fading them under the skin), every kind's crossbred movements as either nature (everyday: its
+ * labor movements at a little over half the speed, nine tenths of the reach; labor; miscarriage)
+ * and the crossbred clash (v.clash, its pair's own rhythm).
  */
 export function crossMoveAnimations() {
   /** @type {Record<string, unknown>} */
   const out = {};
+  const ROLES = /** @type {const} */ ({ self: { time: `(${T} * v.cross_tm)`, gate: (/** @type {string} */ b) => `(1.0 - v.sb_${b})` }, sire: { time: `(${T} * v.cross_ts)`, gate: (/** @type {string} */ b) => `v.sb_${b}` } });
+  const PHASE = { fetal: { tempo: 0.6, amp: 0.9 }, birth: {}, birth_navel: { navel: true }, misc: { tempo: 0.4, falter: true } };
   for (const kind of Object.keys(KINDS)) {
-    out[fetalMovesId(kind)] = { loop: true, bones: bonesOf(kind, { tempo: 0.6, amp: 0.9 }) };
-    out[miscarriageMovesId(kind)] = { loop: true, bones: bonesOf(kind, { tempo: 0.4, falter: true }) };
+    out[miscarriageMovesId(kind)] = { loop: true, bones: bonesOf(kind, PHASE.misc) };
+    for (const [role, how] of Object.entries(ROLES)) {
+      for (const phase of CROSS_PHASES) out[crossMovesId(kind, /** @type {'self' | 'sire'} */ (role), phase)] = { loop: true, bones: bonesOf(kind, { ...PHASE[phase], ...how }) };
+    }
   }
   /** @type {Record<string, unknown>} */
   const clash = {};

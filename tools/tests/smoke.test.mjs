@@ -1023,7 +1023,7 @@ test('kicks and contractions are smooth: five kinds of fetal movement taking tur
       assert.deepEqual(state.find(([a]) => a === `kick_${n}`), [`kick_${n}`, `v.kick_w * (v.kick_shown == ${strength}) * ${NOT_LABOR} * (1.0 - v.cross)`], `p${phase}`);
       assert.deepEqual(state.find(([a]) => a === `fetal_p${phase}_${n}`), [`fetal_p${phase}_${n}`, `v.kick_w * (v.kick_shown == ${strength})`], `p${phase}`);
     }
-    assert.deepEqual(state.find(([a]) => a === 'birth_moves'), ['birth_moves', `v.kick_w * ${LABOR} * (1.0 - v.tug)`], `p${phase} labor movements`);
+    assert.deepEqual(state.find(([a]) => a === 'birth_moves'), ['birth_moves', `v.kick_w * ${LABOR} * (1.0 - v.cross)`], `p${phase} labor movements`);
     assert.ok(state.some(([a]) => a === 'contraction_wave'), `p${phase} contraction wave`);
     assert.ok(controller.states[`p${phase}`].blend_transition >= 0.3, 'sizes cross-fade');
   }

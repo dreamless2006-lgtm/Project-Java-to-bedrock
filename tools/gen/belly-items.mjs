@@ -205,10 +205,10 @@ function animationsOf(/** @type {number} */ p) {
     });
     animations.birth_moves = birthMovesId('baby');
     animations.birth_moves_navel = birthMovesId('baby', true);
-    animate.push({ birth_moves: `v.kick_w * ${LABOR} * !v.navel * (1.0 - v.tug)` }, { birth_moves_navel: `v.kick_w * ${LABOR} * v.navel * (1.0 - v.tug)` });
+    animate.push({ birth_moves: `v.kick_w * ${LABOR} * !v.navel * (1.0 - v.cross)` }, { birth_moves_navel: `v.kick_w * ${LABOR} * v.navel * (1.0 - v.cross)` });
     // her babies' last movements in a miscarriage, and a crossbred litter's both natures (tools/lib/crossbreed.mjs)
     Object.assign(animations, crossAnimationKeys('baby'));
-    animate.push({ misc_moves: 'v.misc_w * (1.0 - v.tug)' }, 'cross_controller');
+    animate.push({ misc_moves: 'v.misc_w * (1.0 - v.cross)' }, 'cross_controller');
   }
   // a navel birth out of the front of the belly, from the size with a navel mount
   if (p >= 4) {

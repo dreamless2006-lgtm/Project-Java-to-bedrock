@@ -214,10 +214,10 @@
               "kick_iii": "v.kick_w * (v.kick_shown == 2) * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.cross)"
             },
             {
-              "birth_moves": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.tug)"
+              "birth_moves": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.cross)"
             },
             {
-              "misc_moves": "v.misc_w * (1.0 - v.tug)"
+              "misc_moves": "v.misc_w * (1.0 - v.cross)"
             },
             "contraction_wave",
             {
@@ -289,10 +289,10 @@
               "kick_iii": "v.kick_w * (v.kick_shown == 2) * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.cross)"
             },
             {
-              "birth_moves": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.tug)"
+              "birth_moves": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.cross)"
             },
             {
-              "misc_moves": "v.misc_w * (1.0 - v.tug)"
+              "misc_moves": "v.misc_w * (1.0 - v.cross)"
             },
             "contraction_wave",
             {
@@ -364,10 +364,10 @@
               "kick_iii": "v.kick_w * (v.kick_shown == 2) * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.cross)"
             },
             {
-              "birth_moves": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.tug)"
+              "birth_moves": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.cross)"
             },
             {
-              "misc_moves": "v.misc_w * (1.0 - v.tug)"
+              "misc_moves": "v.misc_w * (1.0 - v.cross)"
             },
             "contraction_wave",
             {
@@ -439,10 +439,10 @@
               "kick_iii": "v.kick_w * (v.kick_shown == 2) * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.cross)"
             },
             {
-              "birth_moves": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.tug)"
+              "birth_moves": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.cross)"
             },
             {
-              "misc_moves": "v.misc_w * (1.0 - v.tug)"
+              "misc_moves": "v.misc_w * (1.0 - v.cross)"
             },
             "contraction_wave",
             {
@@ -514,10 +514,10 @@
               "kick_iii": "v.kick_w * (v.kick_shown == 2) * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.cross)"
             },
             {
-              "birth_moves": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.tug)"
+              "birth_moves": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.cross)"
             },
             {
-              "misc_moves": "v.misc_w * (1.0 - v.tug)"
+              "misc_moves": "v.misc_w * (1.0 - v.cross)"
             },
             "contraction_wave",
             {
@@ -589,10 +589,10 @@
               "kick_iii": "v.kick_w * (v.kick_shown == 2) * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.cross)"
             },
             {
-              "birth_moves": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.tug)"
+              "birth_moves": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.cross)"
             },
             {
-              "misc_moves": "v.misc_w * (1.0 - v.tug)"
+              "misc_moves": "v.misc_w * (1.0 - v.cross)"
             },
             "contraction_wave",
             {
@@ -664,10 +664,10 @@
               "kick_iii": "v.kick_w * (v.kick_shown == 2) * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.cross)"
             },
             {
-              "birth_moves": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.tug)"
+              "birth_moves": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.cross)"
             },
             {
-              "misc_moves": "v.misc_w * (1.0 - v.tug)"
+              "misc_moves": "v.misc_w * (1.0 - v.cross)"
             },
             "contraction_wave",
             {
@@ -947,10 +947,10 @@
               "kick_iii": "v.kick_w * (v.kick_shown == 2) * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.cross)"
             },
             {
-              "birth_moves_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.tug)"
+              "birth_moves_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.cross)"
             },
             {
-              "misc_moves": "v.misc_w * (1.0 - v.tug)"
+              "misc_moves": "v.misc_w * (1.0 - v.cross)"
             },
             "contraction_wave",
             {
@@ -1028,10 +1028,10 @@
               "kick_iii": "v.kick_w * (v.kick_shown == 2) * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.cross)"
             },
             {
-              "birth_moves_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.tug)"
+              "birth_moves_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.cross)"
             },
             {
-              "misc_moves": "v.misc_w * (1.0 - v.tug)"
+              "misc_moves": "v.misc_w * (1.0 - v.cross)"
             },
             "contraction_wave",
             {
@@ -1109,10 +1109,10 @@
               "kick_iii": "v.kick_w * (v.kick_shown == 2) * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.cross)"
             },
             {
-              "birth_moves_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.tug)"
+              "birth_moves_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.cross)"
             },
             {
-              "misc_moves": "v.misc_w * (1.0 - v.tug)"
+              "misc_moves": "v.misc_w * (1.0 - v.cross)"
             },
             "contraction_wave",
             {
@@ -1190,10 +1190,10 @@
               "kick_iii": "v.kick_w * (v.kick_shown == 2) * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.cross)"
             },
             {
-              "birth_moves_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.tug)"
+              "birth_moves_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.cross)"
             },
             {
-              "misc_moves": "v.misc_w * (1.0 - v.tug)"
+              "misc_moves": "v.misc_w * (1.0 - v.cross)"
             },
             "contraction_wave",
             {
@@ -1271,10 +1271,10 @@
               "kick_iii": "v.kick_w * (v.kick_shown == 2) * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.cross)"
             },
             {
-              "birth_moves_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.tug)"
+              "birth_moves_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.cross)"
             },
             {
-              "misc_moves": "v.misc_w * (1.0 - v.tug)"
+              "misc_moves": "v.misc_w * (1.0 - v.cross)"
             },
             "contraction_wave",
             {
@@ -1352,10 +1352,10 @@
               "kick_iii": "v.kick_w * (v.kick_shown == 2) * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.cross)"
             },
             {
-              "birth_moves_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.tug)"
+              "birth_moves_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.cross)"
             },
             {
-              "misc_moves": "v.misc_w * (1.0 - v.tug)"
+              "misc_moves": "v.misc_w * (1.0 - v.cross)"
             },
             "contraction_wave",
             {
@@ -1433,10 +1433,10 @@
               "kick_iii": "v.kick_w * (v.kick_shown == 2) * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.cross)"
             },
             {
-              "birth_moves_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.tug)"
+              "birth_moves_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.cross)"
             },
             {
-              "misc_moves": "v.misc_w * (1.0 - v.tug)"
+              "misc_moves": "v.misc_w * (1.0 - v.cross)"
             },
             "contraction_wave",
             {

@@ -81,6 +81,8 @@ for (const file of [RP, ...compat.map((c) => join(c, 'resource'))].flatMap((p) =
     ...crossLines({ sire, self: kind, navel: navel ? '1.0' : '0.0', dt: DT }),
   ];
   d.scripts.initialize = initializers(d.scripts.pre_animation, d.scripts.initialize ?? []);
+  // (the names an earlier version mapped go first)
+  for (const name of Object.keys(d.animations)) if (/^cross_/.test(name) || name === 'misc_moves') delete d.animations[name];
   Object.assign(d.animations, crossAnimationKeys(kind));
   const animate = (d.scripts.animate ??= []);
   if (!animate.includes('cross_controller')) {

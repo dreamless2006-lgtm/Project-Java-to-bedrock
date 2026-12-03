@@ -316,7 +316,7 @@ export function bellyController(/** @type {boolean} */ navel) {
       // (the everyday kicks give way in labor to her babies' own movements, and to a crossbred
       // litter's both natures (tools/lib/crossbreed.mjs, the cross controller); in a miscarriage her
       // babies' last movements fade)
-      ...(p >= 3 ? [{ kick_i: `v.kick_w * (v.kick_shown == 0) * ${NOT_LABOR} * (1.0 - v.cross)` }, { kick_ii: `v.kick_w * (v.kick_shown == 1) * ${NOT_LABOR} * (1.0 - v.cross)` }, { kick_iii: `v.kick_w * (v.kick_shown == 2) * ${NOT_LABOR} * (1.0 - v.cross)` }, { [navel ? 'birth_moves_navel' : 'birth_moves']: `v.kick_w * ${LABOR} * (1.0 - v.tug)` }, { misc_moves: 'v.misc_w * (1.0 - v.tug)' }] : []),
+      ...(p >= 3 ? [{ kick_i: `v.kick_w * (v.kick_shown == 0) * ${NOT_LABOR} * (1.0 - v.cross)` }, { kick_ii: `v.kick_w * (v.kick_shown == 1) * ${NOT_LABOR} * (1.0 - v.cross)` }, { kick_iii: `v.kick_w * (v.kick_shown == 2) * ${NOT_LABOR} * (1.0 - v.cross)` }, { [navel ? 'birth_moves_navel' : 'birth_moves']: `v.kick_w * ${LABOR} * (1.0 - v.cross)` }, { misc_moves: 'v.misc_w * (1.0 - v.cross)' }] : []),
       ...(p >= 2 ? ['contraction_wave'] : []),
       { fetal_push: 'v.kick_w' },
       { birth_push: "v.pose == 'birth'" },
