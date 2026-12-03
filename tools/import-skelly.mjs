@@ -212,6 +212,8 @@ const out = portGirl(girlSources(RP), { BP, RP, port: PORT, ns: MOD }, {
   family: 'skelly_girl',
   egg: { base_color: '#c1c1c1', overlay_color: '#494949' },
   bellySkin: ribbed,
+  // a smooth round belly (her boxy chest would otherwise give her a blocky one), her ribs painted on it
+  bellyStyle: 'round',
   // her baby comes out of the middle of her belly
   opening: (body) => [0, round((body.box[1][0] + body.box[1][1]) / 2), round(body.box[2][0] + 1)],
   extra,
