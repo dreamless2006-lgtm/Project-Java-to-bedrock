@@ -12,10 +12,10 @@
         "Texture.default"
       ],
       "overlay_color": {
-        "r": "v.flash > 0.0 ? 1.0 : this",
-        "g": "v.flash > 0.0 ? 1.0 : this",
-        "b": "v.flash > 0.0 ? 1.0 : this",
-        "a": "v.flash > 0.0 ? v.flash : this"
+        "r": "v.flash > 0.0 ? 1.0 : (v.mut_r ?? this)",
+        "g": "v.flash > 0.0 ? 1.0 : (v.mut_g ?? this)",
+        "b": "v.flash > 0.0 ? 1.0 : (v.mut_b ?? this)",
+        "a": "v.flash > 0.0 ? v.flash : (v.mut_a ?? this)"
       }
     },
     "controller.render.minepreggo.monster_creeper_girl_p0": {
@@ -29,10 +29,10 @@
         "Texture.p0"
       ],
       "overlay_color": {
-        "r": "v.flash > 0.0 ? 1.0 : this",
-        "g": "v.flash > 0.0 ? 1.0 : this",
-        "b": "v.flash > 0.0 ? 1.0 : this",
-        "a": "v.flash > 0.0 ? v.flash : this"
+        "r": "v.flash > 0.0 ? 1.0 : (v.mut_r ?? this)",
+        "g": "v.flash > 0.0 ? 1.0 : (v.mut_g ?? this)",
+        "b": "v.flash > 0.0 ? 1.0 : (v.mut_b ?? this)",
+        "a": "v.flash > 0.0 ? v.flash : (v.mut_a ?? this)"
       }
     },
     "controller.render.minepreggo.monster_creeper_girl_p1": {
@@ -46,10 +46,10 @@
         "Texture.p1"
       ],
       "overlay_color": {
-        "r": "v.flash > 0.0 ? 1.0 : this",
-        "g": "v.flash > 0.0 ? 1.0 : this",
-        "b": "v.flash > 0.0 ? 1.0 : this",
-        "a": "v.flash > 0.0 ? v.flash : this"
+        "r": "v.flash > 0.0 ? 1.0 : (v.mut_r ?? this)",
+        "g": "v.flash > 0.0 ? 1.0 : (v.mut_g ?? this)",
+        "b": "v.flash > 0.0 ? 1.0 : (v.mut_b ?? this)",
+        "a": "v.flash > 0.0 ? v.flash : (v.mut_a ?? this)"
       }
     },
     "controller.render.minepreggo.monster_creeper_girl_p2": {
@@ -63,10 +63,10 @@
         "Texture.p2"
       ],
       "overlay_color": {
-        "r": "v.flash > 0.0 ? 1.0 : this",
-        "g": "v.flash > 0.0 ? 1.0 : this",
-        "b": "v.flash > 0.0 ? 1.0 : this",
-        "a": "v.flash > 0.0 ? v.flash : this"
+        "r": "v.flash > 0.0 ? 1.0 : (v.mut_r ?? this)",
+        "g": "v.flash > 0.0 ? 1.0 : (v.mut_g ?? this)",
+        "b": "v.flash > 0.0 ? 1.0 : (v.mut_b ?? this)",
+        "a": "v.flash > 0.0 ? v.flash : (v.mut_a ?? this)"
       }
     },
     "controller.render.minepreggo.monster_creeper_girl_p3": {
@@ -80,10 +80,10 @@
         "Texture.p3"
       ],
       "overlay_color": {
-        "r": "v.flash > 0.0 ? 1.0 : this",
-        "g": "v.flash > 0.0 ? 1.0 : this",
-        "b": "v.flash > 0.0 ? 1.0 : this",
-        "a": "v.flash > 0.0 ? v.flash : this"
+        "r": "v.flash > 0.0 ? 1.0 : (v.mut_r ?? this)",
+        "g": "v.flash > 0.0 ? 1.0 : (v.mut_g ?? this)",
+        "b": "v.flash > 0.0 ? 1.0 : (v.mut_b ?? this)",
+        "a": "v.flash > 0.0 ? v.flash : (v.mut_a ?? this)"
       }
     },
     "controller.render.minepreggo.monster_creeper_girl_p4": {
@@ -97,10 +97,10 @@
         "Texture.p4"
       ],
       "overlay_color": {
-        "r": "v.flash > 0.0 ? 1.0 : this",
-        "g": "v.flash > 0.0 ? 1.0 : this",
-        "b": "v.flash > 0.0 ? 1.0 : this",
-        "a": "v.flash > 0.0 ? v.flash : this"
+        "r": "v.flash > 0.0 ? 1.0 : (v.mut_r ?? this)",
+        "g": "v.flash > 0.0 ? 1.0 : (v.mut_g ?? this)",
+        "b": "v.flash > 0.0 ? 1.0 : (v.mut_b ?? this)",
+        "a": "v.flash > 0.0 ? v.flash : (v.mut_a ?? this)"
       }
     },
     "controller.render.minepreggo.monster_creeper_girl_p5": {
@@ -114,10 +114,10 @@
         "Texture.p5"
       ],
       "overlay_color": {
-        "r": "v.flash > 0.0 ? 1.0 : this",
-        "g": "v.flash > 0.0 ? 1.0 : this",
-        "b": "v.flash > 0.0 ? 1.0 : this",
-        "a": "v.flash > 0.0 ? v.flash : this"
+        "r": "v.flash > 0.0 ? 1.0 : (v.mut_r ?? this)",
+        "g": "v.flash > 0.0 ? 1.0 : (v.mut_g ?? this)",
+        "b": "v.flash > 0.0 ? 1.0 : (v.mut_b ?? this)",
+        "a": "v.flash > 0.0 ? v.flash : (v.mut_a ?? this)"
       }
     },
     "controller.render.minepreggo.monster_creeper_girl_p6": {
@@ -131,10 +131,10 @@
         "Texture.p6"
       ],
       "overlay_color": {
-        "r": "v.flash > 0.0 ? 1.0 : this",
-        "g": "v.flash > 0.0 ? 1.0 : this",
-        "b": "v.flash > 0.0 ? 1.0 : this",
-        "a": "v.flash > 0.0 ? v.flash : this"
+        "r": "v.flash > 0.0 ? 1.0 : (v.mut_r ?? this)",
+        "g": "v.flash > 0.0 ? 1.0 : (v.mut_g ?? this)",
+        "b": "v.flash > 0.0 ? 1.0 : (v.mut_b ?? this)",
+        "a": "v.flash > 0.0 ? v.flash : (v.mut_a ?? this)"
       }
     },
     "controller.render.minepreggo.monster_creeper_girl_p7": {
@@ -148,10 +148,10 @@
         "Texture.p7"
       ],
       "overlay_color": {
-        "r": "v.flash > 0.0 ? 1.0 : this",
-        "g": "v.flash > 0.0 ? 1.0 : this",
-        "b": "v.flash > 0.0 ? 1.0 : this",
-        "a": "v.flash > 0.0 ? v.flash : this"
+        "r": "v.flash > 0.0 ? 1.0 : (v.mut_r ?? this)",
+        "g": "v.flash > 0.0 ? 1.0 : (v.mut_g ?? this)",
+        "b": "v.flash > 0.0 ? 1.0 : (v.mut_b ?? this)",
+        "a": "v.flash > 0.0 ? v.flash : (v.mut_a ?? this)"
       }
     },
     "controller.render.minepreggo.monster_creeper_girl_p8": {
@@ -165,10 +165,10 @@
         "Texture.p8"
       ],
       "overlay_color": {
-        "r": "v.flash > 0.0 ? 1.0 : this",
-        "g": "v.flash > 0.0 ? 1.0 : this",
-        "b": "v.flash > 0.0 ? 1.0 : this",
-        "a": "v.flash > 0.0 ? v.flash : this"
+        "r": "v.flash > 0.0 ? 1.0 : (v.mut_r ?? this)",
+        "g": "v.flash > 0.0 ? 1.0 : (v.mut_g ?? this)",
+        "b": "v.flash > 0.0 ? 1.0 : (v.mut_b ?? this)",
+        "a": "v.flash > 0.0 ? v.flash : (v.mut_a ?? this)"
       }
     },
     "controller.render.minepreggo.monster_creeper_girl_p9": {
@@ -182,10 +182,10 @@
         "Texture.p9"
       ],
       "overlay_color": {
-        "r": "v.flash > 0.0 ? 1.0 : this",
-        "g": "v.flash > 0.0 ? 1.0 : this",
-        "b": "v.flash > 0.0 ? 1.0 : this",
-        "a": "v.flash > 0.0 ? v.flash : this"
+        "r": "v.flash > 0.0 ? 1.0 : (v.mut_r ?? this)",
+        "g": "v.flash > 0.0 ? 1.0 : (v.mut_g ?? this)",
+        "b": "v.flash > 0.0 ? 1.0 : (v.mut_b ?? this)",
+        "a": "v.flash > 0.0 ? v.flash : (v.mut_a ?? this)"
       }
     },
     "controller.render.minepreggo.monster_creeper_girl_charged": {
@@ -199,10 +199,10 @@
         "Texture.charged"
       ],
       "overlay_color": {
-        "r": 1,
-        "g": 1,
-        "b": 1,
-        "a": 1
+        "r": "(v.mut_a ?? 0.0) > 0.0 ? v.mut_r : (1)",
+        "g": "(v.mut_a ?? 0.0) > 0.0 ? v.mut_g : (1)",
+        "b": "(v.mut_a ?? 0.0) > 0.0 ? v.mut_b : (1)",
+        "a": "(v.mut_a ?? 0.0) > 0.0 ? v.mut_a : (1)"
       },
       "uv_anim": {
         "offset": [
@@ -228,10 +228,10 @@
         "Texture.charged"
       ],
       "overlay_color": {
-        "r": 1,
-        "g": 1,
-        "b": 1,
-        "a": 1
+        "r": "(v.mut_a ?? 0.0) > 0.0 ? v.mut_r : (1)",
+        "g": "(v.mut_a ?? 0.0) > 0.0 ? v.mut_g : (1)",
+        "b": "(v.mut_a ?? 0.0) > 0.0 ? v.mut_b : (1)",
+        "a": "(v.mut_a ?? 0.0) > 0.0 ? v.mut_a : (1)"
       },
       "uv_anim": {
         "offset": [
@@ -257,10 +257,10 @@
         "Texture.charged"
       ],
       "overlay_color": {
-        "r": 1,
-        "g": 1,
-        "b": 1,
-        "a": 1
+        "r": "(v.mut_a ?? 0.0) > 0.0 ? v.mut_r : (1)",
+        "g": "(v.mut_a ?? 0.0) > 0.0 ? v.mut_g : (1)",
+        "b": "(v.mut_a ?? 0.0) > 0.0 ? v.mut_b : (1)",
+        "a": "(v.mut_a ?? 0.0) > 0.0 ? v.mut_a : (1)"
       },
       "uv_anim": {
         "offset": [
@@ -286,10 +286,10 @@
         "Texture.charged"
       ],
       "overlay_color": {
-        "r": 1,
-        "g": 1,
-        "b": 1,
-        "a": 1
+        "r": "(v.mut_a ?? 0.0) > 0.0 ? v.mut_r : (1)",
+        "g": "(v.mut_a ?? 0.0) > 0.0 ? v.mut_g : (1)",
+        "b": "(v.mut_a ?? 0.0) > 0.0 ? v.mut_b : (1)",
+        "a": "(v.mut_a ?? 0.0) > 0.0 ? v.mut_a : (1)"
       },
       "uv_anim": {
         "offset": [
@@ -315,10 +315,10 @@
         "Texture.charged"
       ],
       "overlay_color": {
-        "r": 1,
-        "g": 1,
-        "b": 1,
-        "a": 1
+        "r": "(v.mut_a ?? 0.0) > 0.0 ? v.mut_r : (1)",
+        "g": "(v.mut_a ?? 0.0) > 0.0 ? v.mut_g : (1)",
+        "b": "(v.mut_a ?? 0.0) > 0.0 ? v.mut_b : (1)",
+        "a": "(v.mut_a ?? 0.0) > 0.0 ? v.mut_a : (1)"
       },
       "uv_anim": {
         "offset": [
@@ -344,10 +344,10 @@
         "Texture.charged"
       ],
       "overlay_color": {
-        "r": 1,
-        "g": 1,
-        "b": 1,
-        "a": 1
+        "r": "(v.mut_a ?? 0.0) > 0.0 ? v.mut_r : (1)",
+        "g": "(v.mut_a ?? 0.0) > 0.0 ? v.mut_g : (1)",
+        "b": "(v.mut_a ?? 0.0) > 0.0 ? v.mut_b : (1)",
+        "a": "(v.mut_a ?? 0.0) > 0.0 ? v.mut_a : (1)"
       },
       "uv_anim": {
         "offset": [
@@ -373,10 +373,10 @@
         "Texture.charged"
       ],
       "overlay_color": {
-        "r": 1,
-        "g": 1,
-        "b": 1,
-        "a": 1
+        "r": "(v.mut_a ?? 0.0) > 0.0 ? v.mut_r : (1)",
+        "g": "(v.mut_a ?? 0.0) > 0.0 ? v.mut_g : (1)",
+        "b": "(v.mut_a ?? 0.0) > 0.0 ? v.mut_b : (1)",
+        "a": "(v.mut_a ?? 0.0) > 0.0 ? v.mut_a : (1)"
       },
       "uv_anim": {
         "offset": [
@@ -402,10 +402,10 @@
         "Texture.charged"
       ],
       "overlay_color": {
-        "r": 1,
-        "g": 1,
-        "b": 1,
-        "a": 1
+        "r": "(v.mut_a ?? 0.0) > 0.0 ? v.mut_r : (1)",
+        "g": "(v.mut_a ?? 0.0) > 0.0 ? v.mut_g : (1)",
+        "b": "(v.mut_a ?? 0.0) > 0.0 ? v.mut_b : (1)",
+        "a": "(v.mut_a ?? 0.0) > 0.0 ? v.mut_a : (1)"
       },
       "uv_anim": {
         "offset": [
@@ -431,10 +431,10 @@
         "Texture.charged"
       ],
       "overlay_color": {
-        "r": 1,
-        "g": 1,
-        "b": 1,
-        "a": 1
+        "r": "(v.mut_a ?? 0.0) > 0.0 ? v.mut_r : (1)",
+        "g": "(v.mut_a ?? 0.0) > 0.0 ? v.mut_g : (1)",
+        "b": "(v.mut_a ?? 0.0) > 0.0 ? v.mut_b : (1)",
+        "a": "(v.mut_a ?? 0.0) > 0.0 ? v.mut_a : (1)"
       },
       "uv_anim": {
         "offset": [
@@ -460,10 +460,10 @@
         "Texture.charged"
       ],
       "overlay_color": {
-        "r": 1,
-        "g": 1,
-        "b": 1,
-        "a": 1
+        "r": "(v.mut_a ?? 0.0) > 0.0 ? v.mut_r : (1)",
+        "g": "(v.mut_a ?? 0.0) > 0.0 ? v.mut_g : (1)",
+        "b": "(v.mut_a ?? 0.0) > 0.0 ? v.mut_b : (1)",
+        "a": "(v.mut_a ?? 0.0) > 0.0 ? v.mut_a : (1)"
       },
       "uv_anim": {
         "offset": [
@@ -489,10 +489,10 @@
         "Texture.charged"
       ],
       "overlay_color": {
-        "r": 1,
-        "g": 1,
-        "b": 1,
-        "a": 1
+        "r": "(v.mut_a ?? 0.0) > 0.0 ? v.mut_r : (1)",
+        "g": "(v.mut_a ?? 0.0) > 0.0 ? v.mut_g : (1)",
+        "b": "(v.mut_a ?? 0.0) > 0.0 ? v.mut_b : (1)",
+        "a": "(v.mut_a ?? 0.0) > 0.0 ? v.mut_a : (1)"
       },
       "uv_anim": {
         "offset": [

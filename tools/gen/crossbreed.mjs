@@ -106,6 +106,12 @@ for (const file of [RP, ...compat.map((c) => join(c, 'resource'))].flatMap((p) =
   wired++;
 }
 
+/** A render controller's own overlay channel, with her tint where it leaves the colour be (`this`). */
+function mutedOverlay(/** @type {string} */ channel, /** @type {string} */ expr) {
+  const ours = /** @type {Record<string, string>} */ (MUTATION_OVERLAY)[channel];
+  return /\bthis\b/.test(expr) ? expr.replace(/\bthis\b/g, `(${ours.replace(' ?? 0.0', ' ?? this')})`) : `(v.mut_a ?? 0.0) > 0.0 ? ${ours.replace(' ?? 0.0', '')} : (${expr})`;
+}
+
 // Her tint, on her render controllers (all of ours she uses, but those with a colour of their own).
 let overlays = 0;
 for (const file of [RP, ...compat.map((c) => join(c, 'resource'))].flatMap((p) => files(join(p, 'render_controllers')))) {
@@ -114,8 +120,9 @@ for (const file of [RP, ...compat.map((c) => join(c, 'resource'))].flatMap((p) =
   if (!controllers) continue;
   let changed = false;
   for (const [id, rc] of Object.entries(controllers)) {
-    if (!tinted.has(id) || rc.overlay_color) continue;
-    rc.overlay_color = MUTATION_OVERLAY;
+    if (!tinted.has(id) || JSON.stringify(rc.overlay_color ?? '').includes('v.mut_')) continue;
+    // (a colour of its own, a creeper girl's fuse flash, comes first: hers where it would leave the colour be)
+    rc.overlay_color = rc.overlay_color ? Object.fromEntries(Object.entries(rc.overlay_color).map(([c, e]) => [c, mutedOverlay(c, String(e))])) : MUTATION_OVERLAY;
     overlays++;
     changed = true;
   }
