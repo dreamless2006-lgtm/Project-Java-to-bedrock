@@ -1,0 +1,1374 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.minepreggo.cross": {
+      "initial_state": "none",
+      "states": {
+        "none": {
+          "transitions": [
+            {
+              "baby": "v.cross > 0.0 && v.sire == 1"
+            },
+            {
+              "zombie": "v.cross > 0.0 && v.sire == 2"
+            },
+            {
+              "creeper": "v.cross > 0.0 && v.sire == 3"
+            },
+            {
+              "slime": "v.cross > 0.0 && v.sire == 4"
+            },
+            {
+              "ender": "v.cross > 0.0 && v.sire == 5"
+            },
+            {
+              "skeleton": "v.cross > 0.0 && v.sire == 6"
+            },
+            {
+              "goblin": "v.cross > 0.0 && v.sire == 7"
+            },
+            {
+              "bunny": "v.cross > 0.0 && v.sire == 8"
+            },
+            {
+              "spider": "v.cross > 0.0 && v.sire == 9"
+            },
+            {
+              "piglet": "v.cross > 0.0 && v.sire == 10"
+            },
+            {
+              "frog": "v.cross > 0.0 && v.sire == 11"
+            },
+            {
+              "puppy": "v.cross > 0.0 && v.sire == 12"
+            },
+            {
+              "kitten": "v.cross > 0.0 && v.sire == 13"
+            },
+            {
+              "lamb": "v.cross > 0.0 && v.sire == 14"
+            },
+            {
+              "dragon": "v.cross > 0.0 && v.sire == 15"
+            },
+            {
+              "chick": "v.cross > 0.0 && v.sire == 16"
+            }
+          ]
+        },
+        "baby": {
+          "animations": [
+            {
+              "cross_self_fetal": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
+            },
+            {
+              "cross_fetal_baby": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
+            },
+            {
+              "cross_self_birth": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
+            },
+            {
+              "cross_birth_baby": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
+            },
+            {
+              "cross_self_birth_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_birth_navel_baby": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_self_misc": "v.misc_w"
+            },
+            {
+              "cross_misc_baby": "v.misc_w"
+            },
+            {
+              "cross_clash": "v.kick_w"
+            }
+          ],
+          "transitions": [
+            {
+              "none": "v.cross <= 0.0"
+            },
+            {
+              "zombie": "v.cross > 0.0 && v.sire == 2"
+            },
+            {
+              "creeper": "v.cross > 0.0 && v.sire == 3"
+            },
+            {
+              "slime": "v.cross > 0.0 && v.sire == 4"
+            },
+            {
+              "ender": "v.cross > 0.0 && v.sire == 5"
+            },
+            {
+              "skeleton": "v.cross > 0.0 && v.sire == 6"
+            },
+            {
+              "goblin": "v.cross > 0.0 && v.sire == 7"
+            },
+            {
+              "bunny": "v.cross > 0.0 && v.sire == 8"
+            },
+            {
+              "spider": "v.cross > 0.0 && v.sire == 9"
+            },
+            {
+              "piglet": "v.cross > 0.0 && v.sire == 10"
+            },
+            {
+              "frog": "v.cross > 0.0 && v.sire == 11"
+            },
+            {
+              "puppy": "v.cross > 0.0 && v.sire == 12"
+            },
+            {
+              "kitten": "v.cross > 0.0 && v.sire == 13"
+            },
+            {
+              "lamb": "v.cross > 0.0 && v.sire == 14"
+            },
+            {
+              "dragon": "v.cross > 0.0 && v.sire == 15"
+            },
+            {
+              "chick": "v.cross > 0.0 && v.sire == 16"
+            }
+          ],
+          "blend_transition": 0.3
+        },
+        "zombie": {
+          "animations": [
+            {
+              "cross_self_fetal": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
+            },
+            {
+              "cross_fetal_zombie": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
+            },
+            {
+              "cross_self_birth": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
+            },
+            {
+              "cross_birth_zombie": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
+            },
+            {
+              "cross_self_birth_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_birth_navel_zombie": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_self_misc": "v.misc_w"
+            },
+            {
+              "cross_misc_zombie": "v.misc_w"
+            },
+            {
+              "cross_clash": "v.kick_w"
+            }
+          ],
+          "transitions": [
+            {
+              "none": "v.cross <= 0.0"
+            },
+            {
+              "baby": "v.cross > 0.0 && v.sire == 1"
+            },
+            {
+              "creeper": "v.cross > 0.0 && v.sire == 3"
+            },
+            {
+              "slime": "v.cross > 0.0 && v.sire == 4"
+            },
+            {
+              "ender": "v.cross > 0.0 && v.sire == 5"
+            },
+            {
+              "skeleton": "v.cross > 0.0 && v.sire == 6"
+            },
+            {
+              "goblin": "v.cross > 0.0 && v.sire == 7"
+            },
+            {
+              "bunny": "v.cross > 0.0 && v.sire == 8"
+            },
+            {
+              "spider": "v.cross > 0.0 && v.sire == 9"
+            },
+            {
+              "piglet": "v.cross > 0.0 && v.sire == 10"
+            },
+            {
+              "frog": "v.cross > 0.0 && v.sire == 11"
+            },
+            {
+              "puppy": "v.cross > 0.0 && v.sire == 12"
+            },
+            {
+              "kitten": "v.cross > 0.0 && v.sire == 13"
+            },
+            {
+              "lamb": "v.cross > 0.0 && v.sire == 14"
+            },
+            {
+              "dragon": "v.cross > 0.0 && v.sire == 15"
+            },
+            {
+              "chick": "v.cross > 0.0 && v.sire == 16"
+            }
+          ],
+          "blend_transition": 0.3
+        },
+        "creeper": {
+          "animations": [
+            {
+              "cross_self_fetal": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
+            },
+            {
+              "cross_fetal_creeper": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
+            },
+            {
+              "cross_self_birth": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
+            },
+            {
+              "cross_birth_creeper": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
+            },
+            {
+              "cross_self_birth_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_birth_navel_creeper": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_self_misc": "v.misc_w"
+            },
+            {
+              "cross_misc_creeper": "v.misc_w"
+            },
+            {
+              "cross_clash": "v.kick_w"
+            }
+          ],
+          "transitions": [
+            {
+              "none": "v.cross <= 0.0"
+            },
+            {
+              "baby": "v.cross > 0.0 && v.sire == 1"
+            },
+            {
+              "zombie": "v.cross > 0.0 && v.sire == 2"
+            },
+            {
+              "slime": "v.cross > 0.0 && v.sire == 4"
+            },
+            {
+              "ender": "v.cross > 0.0 && v.sire == 5"
+            },
+            {
+              "skeleton": "v.cross > 0.0 && v.sire == 6"
+            },
+            {
+              "goblin": "v.cross > 0.0 && v.sire == 7"
+            },
+            {
+              "bunny": "v.cross > 0.0 && v.sire == 8"
+            },
+            {
+              "spider": "v.cross > 0.0 && v.sire == 9"
+            },
+            {
+              "piglet": "v.cross > 0.0 && v.sire == 10"
+            },
+            {
+              "frog": "v.cross > 0.0 && v.sire == 11"
+            },
+            {
+              "puppy": "v.cross > 0.0 && v.sire == 12"
+            },
+            {
+              "kitten": "v.cross > 0.0 && v.sire == 13"
+            },
+            {
+              "lamb": "v.cross > 0.0 && v.sire == 14"
+            },
+            {
+              "dragon": "v.cross > 0.0 && v.sire == 15"
+            },
+            {
+              "chick": "v.cross > 0.0 && v.sire == 16"
+            }
+          ],
+          "blend_transition": 0.3
+        },
+        "slime": {
+          "animations": [
+            {
+              "cross_self_fetal": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
+            },
+            {
+              "cross_fetal_slime": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
+            },
+            {
+              "cross_self_birth": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
+            },
+            {
+              "cross_birth_slime": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
+            },
+            {
+              "cross_self_birth_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_birth_navel_slime": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_self_misc": "v.misc_w"
+            },
+            {
+              "cross_misc_slime": "v.misc_w"
+            },
+            {
+              "cross_clash": "v.kick_w"
+            }
+          ],
+          "transitions": [
+            {
+              "none": "v.cross <= 0.0"
+            },
+            {
+              "baby": "v.cross > 0.0 && v.sire == 1"
+            },
+            {
+              "zombie": "v.cross > 0.0 && v.sire == 2"
+            },
+            {
+              "creeper": "v.cross > 0.0 && v.sire == 3"
+            },
+            {
+              "ender": "v.cross > 0.0 && v.sire == 5"
+            },
+            {
+              "skeleton": "v.cross > 0.0 && v.sire == 6"
+            },
+            {
+              "goblin": "v.cross > 0.0 && v.sire == 7"
+            },
+            {
+              "bunny": "v.cross > 0.0 && v.sire == 8"
+            },
+            {
+              "spider": "v.cross > 0.0 && v.sire == 9"
+            },
+            {
+              "piglet": "v.cross > 0.0 && v.sire == 10"
+            },
+            {
+              "frog": "v.cross > 0.0 && v.sire == 11"
+            },
+            {
+              "puppy": "v.cross > 0.0 && v.sire == 12"
+            },
+            {
+              "kitten": "v.cross > 0.0 && v.sire == 13"
+            },
+            {
+              "lamb": "v.cross > 0.0 && v.sire == 14"
+            },
+            {
+              "dragon": "v.cross > 0.0 && v.sire == 15"
+            },
+            {
+              "chick": "v.cross > 0.0 && v.sire == 16"
+            }
+          ],
+          "blend_transition": 0.3
+        },
+        "ender": {
+          "animations": [
+            {
+              "cross_self_fetal": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
+            },
+            {
+              "cross_fetal_ender": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
+            },
+            {
+              "cross_self_birth": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
+            },
+            {
+              "cross_birth_ender": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
+            },
+            {
+              "cross_self_birth_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_birth_navel_ender": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_self_misc": "v.misc_w"
+            },
+            {
+              "cross_misc_ender": "v.misc_w"
+            },
+            {
+              "cross_clash": "v.kick_w"
+            }
+          ],
+          "transitions": [
+            {
+              "none": "v.cross <= 0.0"
+            },
+            {
+              "baby": "v.cross > 0.0 && v.sire == 1"
+            },
+            {
+              "zombie": "v.cross > 0.0 && v.sire == 2"
+            },
+            {
+              "creeper": "v.cross > 0.0 && v.sire == 3"
+            },
+            {
+              "slime": "v.cross > 0.0 && v.sire == 4"
+            },
+            {
+              "skeleton": "v.cross > 0.0 && v.sire == 6"
+            },
+            {
+              "goblin": "v.cross > 0.0 && v.sire == 7"
+            },
+            {
+              "bunny": "v.cross > 0.0 && v.sire == 8"
+            },
+            {
+              "spider": "v.cross > 0.0 && v.sire == 9"
+            },
+            {
+              "piglet": "v.cross > 0.0 && v.sire == 10"
+            },
+            {
+              "frog": "v.cross > 0.0 && v.sire == 11"
+            },
+            {
+              "puppy": "v.cross > 0.0 && v.sire == 12"
+            },
+            {
+              "kitten": "v.cross > 0.0 && v.sire == 13"
+            },
+            {
+              "lamb": "v.cross > 0.0 && v.sire == 14"
+            },
+            {
+              "dragon": "v.cross > 0.0 && v.sire == 15"
+            },
+            {
+              "chick": "v.cross > 0.0 && v.sire == 16"
+            }
+          ],
+          "blend_transition": 0.3
+        },
+        "skeleton": {
+          "animations": [
+            {
+              "cross_self_fetal": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
+            },
+            {
+              "cross_fetal_skeleton": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
+            },
+            {
+              "cross_self_birth": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
+            },
+            {
+              "cross_birth_skeleton": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
+            },
+            {
+              "cross_self_birth_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_birth_navel_skeleton": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_self_misc": "v.misc_w"
+            },
+            {
+              "cross_misc_skeleton": "v.misc_w"
+            },
+            {
+              "cross_clash": "v.kick_w"
+            }
+          ],
+          "transitions": [
+            {
+              "none": "v.cross <= 0.0"
+            },
+            {
+              "baby": "v.cross > 0.0 && v.sire == 1"
+            },
+            {
+              "zombie": "v.cross > 0.0 && v.sire == 2"
+            },
+            {
+              "creeper": "v.cross > 0.0 && v.sire == 3"
+            },
+            {
+              "slime": "v.cross > 0.0 && v.sire == 4"
+            },
+            {
+              "ender": "v.cross > 0.0 && v.sire == 5"
+            },
+            {
+              "goblin": "v.cross > 0.0 && v.sire == 7"
+            },
+            {
+              "bunny": "v.cross > 0.0 && v.sire == 8"
+            },
+            {
+              "spider": "v.cross > 0.0 && v.sire == 9"
+            },
+            {
+              "piglet": "v.cross > 0.0 && v.sire == 10"
+            },
+            {
+              "frog": "v.cross > 0.0 && v.sire == 11"
+            },
+            {
+              "puppy": "v.cross > 0.0 && v.sire == 12"
+            },
+            {
+              "kitten": "v.cross > 0.0 && v.sire == 13"
+            },
+            {
+              "lamb": "v.cross > 0.0 && v.sire == 14"
+            },
+            {
+              "dragon": "v.cross > 0.0 && v.sire == 15"
+            },
+            {
+              "chick": "v.cross > 0.0 && v.sire == 16"
+            }
+          ],
+          "blend_transition": 0.3
+        },
+        "goblin": {
+          "animations": [
+            {
+              "cross_self_fetal": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
+            },
+            {
+              "cross_fetal_goblin": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
+            },
+            {
+              "cross_self_birth": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
+            },
+            {
+              "cross_birth_goblin": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
+            },
+            {
+              "cross_self_birth_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_birth_navel_goblin": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_self_misc": "v.misc_w"
+            },
+            {
+              "cross_misc_goblin": "v.misc_w"
+            },
+            {
+              "cross_clash": "v.kick_w"
+            }
+          ],
+          "transitions": [
+            {
+              "none": "v.cross <= 0.0"
+            },
+            {
+              "baby": "v.cross > 0.0 && v.sire == 1"
+            },
+            {
+              "zombie": "v.cross > 0.0 && v.sire == 2"
+            },
+            {
+              "creeper": "v.cross > 0.0 && v.sire == 3"
+            },
+            {
+              "slime": "v.cross > 0.0 && v.sire == 4"
+            },
+            {
+              "ender": "v.cross > 0.0 && v.sire == 5"
+            },
+            {
+              "skeleton": "v.cross > 0.0 && v.sire == 6"
+            },
+            {
+              "bunny": "v.cross > 0.0 && v.sire == 8"
+            },
+            {
+              "spider": "v.cross > 0.0 && v.sire == 9"
+            },
+            {
+              "piglet": "v.cross > 0.0 && v.sire == 10"
+            },
+            {
+              "frog": "v.cross > 0.0 && v.sire == 11"
+            },
+            {
+              "puppy": "v.cross > 0.0 && v.sire == 12"
+            },
+            {
+              "kitten": "v.cross > 0.0 && v.sire == 13"
+            },
+            {
+              "lamb": "v.cross > 0.0 && v.sire == 14"
+            },
+            {
+              "dragon": "v.cross > 0.0 && v.sire == 15"
+            },
+            {
+              "chick": "v.cross > 0.0 && v.sire == 16"
+            }
+          ],
+          "blend_transition": 0.3
+        },
+        "bunny": {
+          "animations": [
+            {
+              "cross_self_fetal": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
+            },
+            {
+              "cross_fetal_bunny": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
+            },
+            {
+              "cross_self_birth": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
+            },
+            {
+              "cross_birth_bunny": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
+            },
+            {
+              "cross_self_birth_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_birth_navel_bunny": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_self_misc": "v.misc_w"
+            },
+            {
+              "cross_misc_bunny": "v.misc_w"
+            },
+            {
+              "cross_clash": "v.kick_w"
+            }
+          ],
+          "transitions": [
+            {
+              "none": "v.cross <= 0.0"
+            },
+            {
+              "baby": "v.cross > 0.0 && v.sire == 1"
+            },
+            {
+              "zombie": "v.cross > 0.0 && v.sire == 2"
+            },
+            {
+              "creeper": "v.cross > 0.0 && v.sire == 3"
+            },
+            {
+              "slime": "v.cross > 0.0 && v.sire == 4"
+            },
+            {
+              "ender": "v.cross > 0.0 && v.sire == 5"
+            },
+            {
+              "skeleton": "v.cross > 0.0 && v.sire == 6"
+            },
+            {
+              "goblin": "v.cross > 0.0 && v.sire == 7"
+            },
+            {
+              "spider": "v.cross > 0.0 && v.sire == 9"
+            },
+            {
+              "piglet": "v.cross > 0.0 && v.sire == 10"
+            },
+            {
+              "frog": "v.cross > 0.0 && v.sire == 11"
+            },
+            {
+              "puppy": "v.cross > 0.0 && v.sire == 12"
+            },
+            {
+              "kitten": "v.cross > 0.0 && v.sire == 13"
+            },
+            {
+              "lamb": "v.cross > 0.0 && v.sire == 14"
+            },
+            {
+              "dragon": "v.cross > 0.0 && v.sire == 15"
+            },
+            {
+              "chick": "v.cross > 0.0 && v.sire == 16"
+            }
+          ],
+          "blend_transition": 0.3
+        },
+        "spider": {
+          "animations": [
+            {
+              "cross_self_fetal": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
+            },
+            {
+              "cross_fetal_spider": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
+            },
+            {
+              "cross_self_birth": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
+            },
+            {
+              "cross_birth_spider": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
+            },
+            {
+              "cross_self_birth_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_birth_navel_spider": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_self_misc": "v.misc_w"
+            },
+            {
+              "cross_misc_spider": "v.misc_w"
+            },
+            {
+              "cross_clash": "v.kick_w"
+            }
+          ],
+          "transitions": [
+            {
+              "none": "v.cross <= 0.0"
+            },
+            {
+              "baby": "v.cross > 0.0 && v.sire == 1"
+            },
+            {
+              "zombie": "v.cross > 0.0 && v.sire == 2"
+            },
+            {
+              "creeper": "v.cross > 0.0 && v.sire == 3"
+            },
+            {
+              "slime": "v.cross > 0.0 && v.sire == 4"
+            },
+            {
+              "ender": "v.cross > 0.0 && v.sire == 5"
+            },
+            {
+              "skeleton": "v.cross > 0.0 && v.sire == 6"
+            },
+            {
+              "goblin": "v.cross > 0.0 && v.sire == 7"
+            },
+            {
+              "bunny": "v.cross > 0.0 && v.sire == 8"
+            },
+            {
+              "piglet": "v.cross > 0.0 && v.sire == 10"
+            },
+            {
+              "frog": "v.cross > 0.0 && v.sire == 11"
+            },
+            {
+              "puppy": "v.cross > 0.0 && v.sire == 12"
+            },
+            {
+              "kitten": "v.cross > 0.0 && v.sire == 13"
+            },
+            {
+              "lamb": "v.cross > 0.0 && v.sire == 14"
+            },
+            {
+              "dragon": "v.cross > 0.0 && v.sire == 15"
+            },
+            {
+              "chick": "v.cross > 0.0 && v.sire == 16"
+            }
+          ],
+          "blend_transition": 0.3
+        },
+        "piglet": {
+          "animations": [
+            {
+              "cross_self_fetal": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
+            },
+            {
+              "cross_fetal_piglet": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
+            },
+            {
+              "cross_self_birth": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
+            },
+            {
+              "cross_birth_piglet": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
+            },
+            {
+              "cross_self_birth_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_birth_navel_piglet": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_self_misc": "v.misc_w"
+            },
+            {
+              "cross_misc_piglet": "v.misc_w"
+            },
+            {
+              "cross_clash": "v.kick_w"
+            }
+          ],
+          "transitions": [
+            {
+              "none": "v.cross <= 0.0"
+            },
+            {
+              "baby": "v.cross > 0.0 && v.sire == 1"
+            },
+            {
+              "zombie": "v.cross > 0.0 && v.sire == 2"
+            },
+            {
+              "creeper": "v.cross > 0.0 && v.sire == 3"
+            },
+            {
+              "slime": "v.cross > 0.0 && v.sire == 4"
+            },
+            {
+              "ender": "v.cross > 0.0 && v.sire == 5"
+            },
+            {
+              "skeleton": "v.cross > 0.0 && v.sire == 6"
+            },
+            {
+              "goblin": "v.cross > 0.0 && v.sire == 7"
+            },
+            {
+              "bunny": "v.cross > 0.0 && v.sire == 8"
+            },
+            {
+              "spider": "v.cross > 0.0 && v.sire == 9"
+            },
+            {
+              "frog": "v.cross > 0.0 && v.sire == 11"
+            },
+            {
+              "puppy": "v.cross > 0.0 && v.sire == 12"
+            },
+            {
+              "kitten": "v.cross > 0.0 && v.sire == 13"
+            },
+            {
+              "lamb": "v.cross > 0.0 && v.sire == 14"
+            },
+            {
+              "dragon": "v.cross > 0.0 && v.sire == 15"
+            },
+            {
+              "chick": "v.cross > 0.0 && v.sire == 16"
+            }
+          ],
+          "blend_transition": 0.3
+        },
+        "frog": {
+          "animations": [
+            {
+              "cross_self_fetal": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
+            },
+            {
+              "cross_fetal_frog": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
+            },
+            {
+              "cross_self_birth": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
+            },
+            {
+              "cross_birth_frog": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
+            },
+            {
+              "cross_self_birth_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_birth_navel_frog": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_self_misc": "v.misc_w"
+            },
+            {
+              "cross_misc_frog": "v.misc_w"
+            },
+            {
+              "cross_clash": "v.kick_w"
+            }
+          ],
+          "transitions": [
+            {
+              "none": "v.cross <= 0.0"
+            },
+            {
+              "baby": "v.cross > 0.0 && v.sire == 1"
+            },
+            {
+              "zombie": "v.cross > 0.0 && v.sire == 2"
+            },
+            {
+              "creeper": "v.cross > 0.0 && v.sire == 3"
+            },
+            {
+              "slime": "v.cross > 0.0 && v.sire == 4"
+            },
+            {
+              "ender": "v.cross > 0.0 && v.sire == 5"
+            },
+            {
+              "skeleton": "v.cross > 0.0 && v.sire == 6"
+            },
+            {
+              "goblin": "v.cross > 0.0 && v.sire == 7"
+            },
+            {
+              "bunny": "v.cross > 0.0 && v.sire == 8"
+            },
+            {
+              "spider": "v.cross > 0.0 && v.sire == 9"
+            },
+            {
+              "piglet": "v.cross > 0.0 && v.sire == 10"
+            },
+            {
+              "puppy": "v.cross > 0.0 && v.sire == 12"
+            },
+            {
+              "kitten": "v.cross > 0.0 && v.sire == 13"
+            },
+            {
+              "lamb": "v.cross > 0.0 && v.sire == 14"
+            },
+            {
+              "dragon": "v.cross > 0.0 && v.sire == 15"
+            },
+            {
+              "chick": "v.cross > 0.0 && v.sire == 16"
+            }
+          ],
+          "blend_transition": 0.3
+        },
+        "puppy": {
+          "animations": [
+            {
+              "cross_self_fetal": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
+            },
+            {
+              "cross_fetal_puppy": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
+            },
+            {
+              "cross_self_birth": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
+            },
+            {
+              "cross_birth_puppy": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
+            },
+            {
+              "cross_self_birth_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_birth_navel_puppy": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_self_misc": "v.misc_w"
+            },
+            {
+              "cross_misc_puppy": "v.misc_w"
+            },
+            {
+              "cross_clash": "v.kick_w"
+            }
+          ],
+          "transitions": [
+            {
+              "none": "v.cross <= 0.0"
+            },
+            {
+              "baby": "v.cross > 0.0 && v.sire == 1"
+            },
+            {
+              "zombie": "v.cross > 0.0 && v.sire == 2"
+            },
+            {
+              "creeper": "v.cross > 0.0 && v.sire == 3"
+            },
+            {
+              "slime": "v.cross > 0.0 && v.sire == 4"
+            },
+            {
+              "ender": "v.cross > 0.0 && v.sire == 5"
+            },
+            {
+              "skeleton": "v.cross > 0.0 && v.sire == 6"
+            },
+            {
+              "goblin": "v.cross > 0.0 && v.sire == 7"
+            },
+            {
+              "bunny": "v.cross > 0.0 && v.sire == 8"
+            },
+            {
+              "spider": "v.cross > 0.0 && v.sire == 9"
+            },
+            {
+              "piglet": "v.cross > 0.0 && v.sire == 10"
+            },
+            {
+              "frog": "v.cross > 0.0 && v.sire == 11"
+            },
+            {
+              "kitten": "v.cross > 0.0 && v.sire == 13"
+            },
+            {
+              "lamb": "v.cross > 0.0 && v.sire == 14"
+            },
+            {
+              "dragon": "v.cross > 0.0 && v.sire == 15"
+            },
+            {
+              "chick": "v.cross > 0.0 && v.sire == 16"
+            }
+          ],
+          "blend_transition": 0.3
+        },
+        "kitten": {
+          "animations": [
+            {
+              "cross_self_fetal": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
+            },
+            {
+              "cross_fetal_kitten": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
+            },
+            {
+              "cross_self_birth": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
+            },
+            {
+              "cross_birth_kitten": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
+            },
+            {
+              "cross_self_birth_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_birth_navel_kitten": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_self_misc": "v.misc_w"
+            },
+            {
+              "cross_misc_kitten": "v.misc_w"
+            },
+            {
+              "cross_clash": "v.kick_w"
+            }
+          ],
+          "transitions": [
+            {
+              "none": "v.cross <= 0.0"
+            },
+            {
+              "baby": "v.cross > 0.0 && v.sire == 1"
+            },
+            {
+              "zombie": "v.cross > 0.0 && v.sire == 2"
+            },
+            {
+              "creeper": "v.cross > 0.0 && v.sire == 3"
+            },
+            {
+              "slime": "v.cross > 0.0 && v.sire == 4"
+            },
+            {
+              "ender": "v.cross > 0.0 && v.sire == 5"
+            },
+            {
+              "skeleton": "v.cross > 0.0 && v.sire == 6"
+            },
+            {
+              "goblin": "v.cross > 0.0 && v.sire == 7"
+            },
+            {
+              "bunny": "v.cross > 0.0 && v.sire == 8"
+            },
+            {
+              "spider": "v.cross > 0.0 && v.sire == 9"
+            },
+            {
+              "piglet": "v.cross > 0.0 && v.sire == 10"
+            },
+            {
+              "frog": "v.cross > 0.0 && v.sire == 11"
+            },
+            {
+              "puppy": "v.cross > 0.0 && v.sire == 12"
+            },
+            {
+              "lamb": "v.cross > 0.0 && v.sire == 14"
+            },
+            {
+              "dragon": "v.cross > 0.0 && v.sire == 15"
+            },
+            {
+              "chick": "v.cross > 0.0 && v.sire == 16"
+            }
+          ],
+          "blend_transition": 0.3
+        },
+        "lamb": {
+          "animations": [
+            {
+              "cross_self_fetal": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
+            },
+            {
+              "cross_fetal_lamb": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
+            },
+            {
+              "cross_self_birth": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
+            },
+            {
+              "cross_birth_lamb": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
+            },
+            {
+              "cross_self_birth_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_birth_navel_lamb": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_self_misc": "v.misc_w"
+            },
+            {
+              "cross_misc_lamb": "v.misc_w"
+            },
+            {
+              "cross_clash": "v.kick_w"
+            }
+          ],
+          "transitions": [
+            {
+              "none": "v.cross <= 0.0"
+            },
+            {
+              "baby": "v.cross > 0.0 && v.sire == 1"
+            },
+            {
+              "zombie": "v.cross > 0.0 && v.sire == 2"
+            },
+            {
+              "creeper": "v.cross > 0.0 && v.sire == 3"
+            },
+            {
+              "slime": "v.cross > 0.0 && v.sire == 4"
+            },
+            {
+              "ender": "v.cross > 0.0 && v.sire == 5"
+            },
+            {
+              "skeleton": "v.cross > 0.0 && v.sire == 6"
+            },
+            {
+              "goblin": "v.cross > 0.0 && v.sire == 7"
+            },
+            {
+              "bunny": "v.cross > 0.0 && v.sire == 8"
+            },
+            {
+              "spider": "v.cross > 0.0 && v.sire == 9"
+            },
+            {
+              "piglet": "v.cross > 0.0 && v.sire == 10"
+            },
+            {
+              "frog": "v.cross > 0.0 && v.sire == 11"
+            },
+            {
+              "puppy": "v.cross > 0.0 && v.sire == 12"
+            },
+            {
+              "kitten": "v.cross > 0.0 && v.sire == 13"
+            },
+            {
+              "dragon": "v.cross > 0.0 && v.sire == 15"
+            },
+            {
+              "chick": "v.cross > 0.0 && v.sire == 16"
+            }
+          ],
+          "blend_transition": 0.3
+        },
+        "dragon": {
+          "animations": [
+            {
+              "cross_self_fetal": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
+            },
+            {
+              "cross_fetal_dragon": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
+            },
+            {
+              "cross_self_birth": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
+            },
+            {
+              "cross_birth_dragon": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
+            },
+            {
+              "cross_self_birth_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_birth_navel_dragon": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_self_misc": "v.misc_w"
+            },
+            {
+              "cross_misc_dragon": "v.misc_w"
+            },
+            {
+              "cross_clash": "v.kick_w"
+            }
+          ],
+          "transitions": [
+            {
+              "none": "v.cross <= 0.0"
+            },
+            {
+              "baby": "v.cross > 0.0 && v.sire == 1"
+            },
+            {
+              "zombie": "v.cross > 0.0 && v.sire == 2"
+            },
+            {
+              "creeper": "v.cross > 0.0 && v.sire == 3"
+            },
+            {
+              "slime": "v.cross > 0.0 && v.sire == 4"
+            },
+            {
+              "ender": "v.cross > 0.0 && v.sire == 5"
+            },
+            {
+              "skeleton": "v.cross > 0.0 && v.sire == 6"
+            },
+            {
+              "goblin": "v.cross > 0.0 && v.sire == 7"
+            },
+            {
+              "bunny": "v.cross > 0.0 && v.sire == 8"
+            },
+            {
+              "spider": "v.cross > 0.0 && v.sire == 9"
+            },
+            {
+              "piglet": "v.cross > 0.0 && v.sire == 10"
+            },
+            {
+              "frog": "v.cross > 0.0 && v.sire == 11"
+            },
+            {
+              "puppy": "v.cross > 0.0 && v.sire == 12"
+            },
+            {
+              "kitten": "v.cross > 0.0 && v.sire == 13"
+            },
+            {
+              "lamb": "v.cross > 0.0 && v.sire == 14"
+            },
+            {
+              "chick": "v.cross > 0.0 && v.sire == 16"
+            }
+          ],
+          "blend_transition": 0.3
+        },
+        "chick": {
+          "animations": [
+            {
+              "cross_self_fetal": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
+            },
+            {
+              "cross_fetal_chick": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
+            },
+            {
+              "cross_self_birth": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
+            },
+            {
+              "cross_birth_chick": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
+            },
+            {
+              "cross_self_birth_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_birth_navel_chick": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_self_misc": "v.misc_w"
+            },
+            {
+              "cross_misc_chick": "v.misc_w"
+            },
+            {
+              "cross_clash": "v.kick_w"
+            }
+          ],
+          "transitions": [
+            {
+              "none": "v.cross <= 0.0"
+            },
+            {
+              "baby": "v.cross > 0.0 && v.sire == 1"
+            },
+            {
+              "zombie": "v.cross > 0.0 && v.sire == 2"
+            },
+            {
+              "creeper": "v.cross > 0.0 && v.sire == 3"
+            },
+            {
+              "slime": "v.cross > 0.0 && v.sire == 4"
+            },
+            {
+              "ender": "v.cross > 0.0 && v.sire == 5"
+            },
+            {
+              "skeleton": "v.cross > 0.0 && v.sire == 6"
+            },
+            {
+              "goblin": "v.cross > 0.0 && v.sire == 7"
+            },
+            {
+              "bunny": "v.cross > 0.0 && v.sire == 8"
+            },
+            {
+              "spider": "v.cross > 0.0 && v.sire == 9"
+            },
+            {
+              "piglet": "v.cross > 0.0 && v.sire == 10"
+            },
+            {
+              "frog": "v.cross > 0.0 && v.sire == 11"
+            },
+            {
+              "puppy": "v.cross > 0.0 && v.sire == 12"
+            },
+            {
+              "kitten": "v.cross > 0.0 && v.sire == 13"
+            },
+            {
+              "lamb": "v.cross > 0.0 && v.sire == 14"
+            },
+            {
+              "dragon": "v.cross > 0.0 && v.sire == 15"
+            }
+          ],
+          "blend_transition": 0.3
+        }
+      }
+    }
+  }
+}
