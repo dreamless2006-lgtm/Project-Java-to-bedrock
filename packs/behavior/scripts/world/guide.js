@@ -1,6 +1,7 @@
 // The Minepreggo guide book: an item that opens a chapter menu (a Bedrock addition; the mod
 // documents itself through its wiki and GUIs). New players get one on their first join.
 
+import { KIND_NAMES } from '../generated/kinds.js';
 import { ItemStack, Player, system, world } from '@minecraft/server';
 import { ActionFormData, ModalFormData } from '@minecraft/server-ui';
 import { setSettings, settingsOf } from '../player/compat.js';
@@ -46,6 +47,8 @@ export const CHAPTERS = [
       'From P3 the baby kicks now and then: you hear it, the action bar says so and the belly animates with the kick strength (I, II or III). Late in the pregnancy the kicks bulge out of the belly.\n\n' +
       'Every baby moves as what it is: a girl\'s own presses out a little foot, a hand and the round crown of its head; a zombie\'s reaching hand; a creeper\'s four square feet and its face; a slime\'s soft blobs and a little cube; an ender baby\'s long thin fingers and its band of eyes; a skeleton\'s bony fingers, its skull and its ribs; a goblin\'s claws and pointed ears; a bunny\'s long paw and ears; a spiderling\'s bent legs; a piglet\'s hooves and snout; a froglet\'s webbed foot; the furry girls\' puppies, kittens, lambs, dragons and chicks their own prints and heads.\n\n' +
       'In labor they move their own way too: a girl\'s baby turns head-down, its crown pressing low with every push and its feet pushing off the top; a zombie baby gropes and twitches; a creeper baby swells all over as if about to blow; a slime bounces; an ender baby teleports from spot to spot; a skeleton rattles; a goblin scrabbles with its claws; a bunny thumps; a spiderling skitters around; a piglet roots and trots; a froglet hops; a puppy digs; a kitten kneads; a lamb butts and kicks with both hooves; a dragon coils round; a chick pecks and scratches.\n\n' +
+      'In a miscarriage the babies move one last time, each kind its own way, slowing and faltering until they are still.\n\n' +
+      'Crossbreeding: when a litter\'s father is of another kind than the mother, her babies are crossbred. A monster of another kind (a zombie, skeleton, creeper, enderman, slime or piglin) standing next to a free female mob for a few seconds, a species Impregnation potion given to a girl of another kind, or a Potion of Crossbreeding (one for every kind) does it; a Potion of Crossbreeding drunk or given while pregnant crosses the babies she already carries, until her labor. Your own babies by a zombie, creeper, ender or slime father are crossbred too, and some mothers found pregnant in the wild carry a monster\'s. A crossbred belly moves with both natures, swaying between them at the pair\'s own rhythm (no two pairs alike); every few seconds both natures clash and push out at once; labor and a miscarriage mix both kinds\' movements the same way. The father\'s kind shows around her now and then, both show at each birth, and each baby is born with both kinds in its lore.\n\n' +
       'A Potion of Fetal Movement Inducement (I-III) brings a kick on at that strength, for you or for a pregnant mob you use it on.',
   },
   {
@@ -219,6 +222,7 @@ const strengths = (/** @type {string} */ label, /** @type {string} */ base, /** 
 export const GIVE_MENU = [
   { label: 'Potion of Impregnation I-VI', menu: strengths('Potion of Impregnation', 'impregnation_potion', 6) },
   { label: 'Species impregnation potions I-VI', menu: SPECIES.map(([id, name]) => ({ label: `${name} Impregnation I-VI`, menu: strengths(`Potion of ${name} Impregnation`, `${id}_impregnation_potion`, 6) })) },
+  { label: 'Potions of Crossbreeding', menu: Object.entries(KIND_NAMES).map(([kind, name]) => giver(`Crossbreeding: ${name}`, `minepreggo:crossbreeding_potion_${kind}`)) },
   { label: 'Pregnancy Acceleration I-V', menu: strengths('Pregnancy Acceleration', 'pregnancy_acceleration_potion', 5) },
   { label: 'Gradual Pregnancy Acceleration I-V', menu: strengths('Gradual Pregnancy Acceleration', 'gradual_pregnancy_acceleration_potion', 5) },
   { label: 'Fetal Movement Inducement I-III', menu: strengths('Fetal Movement Inducement', 'fetal_movement_inducer_potion', 3) },

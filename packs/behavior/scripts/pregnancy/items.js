@@ -26,6 +26,7 @@
 import { system, world, Player } from '@minecraft/server';
 import { promptGender } from '../player/gender.js';
 import { POTION_SPECIES } from './data.js';
+import { crossFlourish, isCross, isKind, kindText } from './crossbreed.js';
 import { gradualAccelerationSpeed } from './math.js';
 import { applyPotionEffect, curePotionEffects, delayPregnancy, duplicateBabies, EFFECT_LANG, harmPregnancy, healPregnancy } from './potions.js';
 import { accelerate, accelerateGradually, actionbar, getRecord, induceFetalMovement, isLaborOrMisbirth, message } from './system.js';
@@ -76,6 +77,44 @@ system.beforeEvents.startup.subscribe(({ itemComponentRegistry }) => {
       record.pending = { amplifier: numberParam(params, 'amplifier'), father, endTime: world.getAbsoluteTime() + IMPREGNATION_TICKS, ticksLeft: IMPREGNATION_TICKS };
       record.save();
       message(record.player, 'minepreggo.potion.impregnation', [IMPREGNATION_TICKS / 20]);
+    },
+  });
+
+  // Potion of Crossbreeding (crossbreed.js): the babies she carries are crossed with its kind (until
+  // her labor), or she becomes pregnant with crossbred ones, as with a Potion of Impregnation.
+  itemComponentRegistry.registerCustomComponent('minepreggo:crossbreeding_potion', {
+    onConsume: ({ source }, { params }) => {
+      const record = drinker(source);
+      if (!record) return;
+      const kind = /** @type {Record<string, unknown> | undefined} */ (params)?.sire;
+      if (!isKind(kind)) return;
+      const sire = /** @type {string} */ (kind);
+      if (!record.gender) {
+        message(record.player, 'minepreggo.potion.choose_gender');
+        promptGender(record.player);
+        return;
+      }
+      if (!record.isFemale()) return message(record.player, 'minepreggo.potion.male');
+      if (!isCross('baby', sire)) return message(record.player, 'minepreggo.mob.potion.same_kind', [record.player.name]);
+      if (record.pending) {
+        record.pending.sire = sire;
+        record.save();
+        crossFlourish(record.player, 'baby', sire);
+        return message(record.player, 'minepreggo.cross.pending', [kindText(sire)]);
+      }
+      const p = record.pregnancy;
+      if (p) {
+        if (isLaborOrMisbirth(p) || p.pain?.type === 'WATER_BREAKING') return message(record.player, 'minepreggo.cross.labor');
+        p.sire = sire;
+        record.save();
+        crossFlourish(record.player, 'baby', sire, 6);
+        return message(record.player, 'minepreggo.cross.crossed', [kindText(sire)]);
+      }
+      if (record.female.post) return message(record.player, 'minepreggo.potion.recovering');
+      record.pending = { amplifier: 0, father: 'HUMAN', sire, endTime: world.getAbsoluteTime() + IMPREGNATION_TICKS, ticksLeft: IMPREGNATION_TICKS };
+      record.save();
+      crossFlourish(record.player, 'baby', sire);
+      message(record.player, 'minepreggo.cross.pending', [kindText(sire)]);
     },
   });
 

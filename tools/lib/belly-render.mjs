@@ -4,7 +4,7 @@
 // pre_animation lines every pregnant body needs, the per-size kick room lines the clamped kick
 // animations read, the belly animation controller, and the set_property-only phase events.
 import { KICK_BONES, kickRoom } from './kick-clamp.mjs';
-import { LABOR, NOT_LABOR, birthMovesId } from './birth-moves.mjs';
+import { LABOR, NOT_LABOR, birthMovesId, miscarriageMovesId } from './birth-moves.mjs';
 
 export const MOD = 'minepreggo';
 export const FAMILY_TAG = 'minepreggo_preggo_mob';
@@ -54,6 +54,8 @@ export const BELLY_ANIMATIONS = {
   // unless her importer says otherwise).
   birth_moves: birthMovesId('baby'),
   birth_moves_navel: birthMovesId('baby', true),
+  // her babies' last movements in a miscarriage (tools/gen/crossbreed.mjs gives every mother her kind's)
+  misc_moves: miscarriageMovesId('baby'),
 };
 
 /** Molang: the belly size as a number from the enum property, -1 when none. */
@@ -169,9 +171,10 @@ export function kickShareLines(prefix = 'v', style = undefined) {
   return KICK_BONES.map((bone) => {
     const has = Object.values(PULSES).map((bones) => (bones.some(([name]) => name === bone) ? '1.0' : '0.0'));
     const pick = has.every((h) => h === has[0]) ? has[0] : `(${prefix}.kick_shown == 0 ? ${has[0]} : (${prefix}.kick_shown == 1 ? ${has[1]} : ${has[2]}))`;
-    // (in labor her babies' own movements move every kick: the keyframed kicks give way wholly)
+    // (in labor her babies' own movements move every kick, and a crossbred litter's always: the
+    // keyframed kicks give way wholly)
     const pose = prefix === 'variable' ? 'variable.mp_pose' : `${prefix}.pose`;
-    return `${prefix}.kp_${bone} = ${prefix}.kick_w > 0.0 ? ((${pose} == 'prebirth' || ${pose} == 'birth') ? 1.0 : ${pick}) : 0.0;`;
+    return `${prefix}.kp_${bone} = ${prefix}.kick_w > 0.0 ? ((${pose} == 'prebirth' || ${pose} == 'birth'${prefix === 'v' ? ' || v.cross > 0.0' : ''}) ? 1.0 : ${pick}) : 0.0;`;
   });
 }
 
@@ -310,8 +313,10 @@ export function bellyController(/** @type {boolean} */ navel) {
       'belly_growth',
       { [p <= 2 ? 'belly_low' : p <= 6 ? 'belly_medium' : 'belly_high']: p <= 2 ? 'true' : 'q.is_tamed ? 1.0 : 1.0 - v.kick_w' },
       ...(p >= 3 ? [{ [`fetal_p${p}_i`]: 'v.kick_w * (v.kick_shown == 0)' }, { [`fetal_p${p}_ii`]: 'v.kick_w * (v.kick_shown == 1)' }, { [`fetal_p${p}_iii`]: 'v.kick_w * (v.kick_shown == 2)' }] : []),
-      // (the everyday kicks give way in labor to her babies' own movements)
-      ...(p >= 3 ? [{ kick_i: `v.kick_w * (v.kick_shown == 0) * ${NOT_LABOR}` }, { kick_ii: `v.kick_w * (v.kick_shown == 1) * ${NOT_LABOR}` }, { kick_iii: `v.kick_w * (v.kick_shown == 2) * ${NOT_LABOR}` }, { [navel ? 'birth_moves_navel' : 'birth_moves']: `v.kick_w * ${LABOR}` }] : []),
+      // (the everyday kicks give way in labor to her babies' own movements, and to a crossbred
+      // litter's both natures (tools/lib/crossbreed.mjs, the cross controller); in a miscarriage her
+      // babies' last movements fade)
+      ...(p >= 3 ? [{ kick_i: `v.kick_w * (v.kick_shown == 0) * ${NOT_LABOR} * (1.0 - v.cross)` }, { kick_ii: `v.kick_w * (v.kick_shown == 1) * ${NOT_LABOR} * (1.0 - v.cross)` }, { kick_iii: `v.kick_w * (v.kick_shown == 2) * ${NOT_LABOR} * (1.0 - v.cross)` }, { [navel ? 'birth_moves_navel' : 'birth_moves']: `v.kick_w * ${LABOR} * (1.0 - v.tug)` }, { misc_moves: 'v.misc_w * (1.0 - v.tug)' }] : []),
       ...(p >= 2 ? ['contraction_wave'] : []),
       { fetal_push: 'v.kick_w' },
       { birth_push: "v.pose == 'birth'" },

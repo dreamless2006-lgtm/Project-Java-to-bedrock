@@ -40,6 +40,7 @@ import { daysByPhase, finalPhaseForBabies } from './math.js';
  * @property {import('./data.js').Species[]} womb babies still inside
  * @property {number} originalBabies
  * @property {import('./data.js').Species} father species of the father
+ * @property {string} [sire] a Potion of Crossbreeding's kind: her babies are crossbred with it (crossbreed.js)
  * @property {number} craving
  * @property {number} cravingTimer
  * @property {Craving | null} cravingType
@@ -66,6 +67,7 @@ import { daysByPhase, finalPhaseForBabies } from './math.js';
  * @typedef {object} PendingImpregnation the 15 s Impregnation effect
  * @property {number} amplifier
  * @property {import('./data.js').Species} father
+ * @property {string} [sire] a Potion of Crossbreeding's kind, for the pregnancy it starts
  * @property {number} endTime absolute world time (older saves count on it)
  * @property {number} [ticksLeft] game ticks left, counted by the tick loop (robust to a frozen daylight cycle)
  */

@@ -18,6 +18,7 @@ import { openPregnancyMenu } from '../jenny/belly_scenes.js';
 import { openWahooMenu, ripe } from '../jenny/bed.js';
 import { CHESTPLATES, canWearArmor, wearArmor } from './armor.js';
 import { ellieAction } from '../story/ellie.js';
+import { CROSS_POTION, SPECIES_KIND, crossFlourish, isCross, isKind, kindText, motherKind } from '../pregnancy/crossbreed.js';
 import { accelerate, accelerateGradually, calmDown, delayPregnancy, duplicateBabies, familyOf, getRecord, harmPregnancy, healPregnancy, induceFetalMovement, isIncapacitated, isTamed, nameOf, onEatSpicyFood, particles, playSound } from './system.js';
 
 /** @typedef {import('@minecraft/server').Player} Player */
@@ -35,7 +36,7 @@ const DUPLICATION = /^minepreggo:baby_duplication_potion_(\d)$/;
 const HEALING = 'minepreggo:pregnancy_healing_potion';
 const HARMING = 'minepreggo:pregnancy_harming_potion';
 /** Any of the mod's potions (so a potion tapped onto a mob is never also drunk). */
-const OUR_POTION = /^minepreggo:[a-z_]*potion(_\d)?$/;
+const OUR_POTION = /^minepreggo:[a-z_]*potion(_\d|_[a-z]+)?$/;
 
 /** Uses up one of the item in the player's main hand (not in creative), optionally leaving `remainder`. */
 function consumeHeld(/** @type {Player} */ player, /** @type {string | undefined} */ remainder = undefined) {
@@ -135,10 +136,13 @@ function ownerMessage(/** @type {MobRecord} */ record, /** @type {string} */ key
   }
 }
 
-/** Potion of Impregnation: like Java's Impregnation effect, the pregnancy starts 15 s later. */
-function givePotion(/** @type {MobRecord} */ record, /** @type {Player} */ player, /** @type {number} */ amplifier) {
+/**
+ * Potion of Impregnation: like Java's Impregnation effect, the pregnancy starts 15 s later; `sire`,
+ * a father of another kind (a species potion not hers, a Potion of Crossbreeding), crossbreeds it.
+ */
+function givePotion(/** @type {MobRecord} */ record, /** @type {Player} */ player, /** @type {number} */ amplifier, /** @type {string | undefined} */ sire = undefined) {
   consumeHeld(player, 'minecraft:glass_bottle');
-  record.data.pending = { endTick: system.currentTick + IMPREGNATION_TICKS, amplifier };
+  record.data.pending = { endTick: system.currentTick + IMPREGNATION_TICKS, amplifier, ...(sire ? { sire } : {}) };
   playSound(record.entity, 'random.drink', 0.8);
   particles(record.entity, 'minecraft:mobspell_emitter', 4);
   record.save();
@@ -191,14 +195,36 @@ export function chooseAction(player, target, item) {
   if (potion) {
     if (data.pregnancy || data.wild || data.pending) return explain('minepreggo.mob.potion.already_pregnant');
     if (data.post) return explain('minepreggo.mob.potion.recovering');
-    if (potion[1] && potion[1] !== POTION_SPECIES[family.species]) {
+    // (a species not hers fathers a crossbred litter: pregnancy/crossbreed.js)
+    const sire = potion[1] && potion[1] !== POTION_SPECIES[family.species] ? SPECIES_KIND[potion[1].toUpperCase()] : undefined;
+    return () => givePotion(record, player, Number(potion[2]), sire);
+  }
+  // Potion of Crossbreeding: the babies she carries are crossed with its kind (until her labor), or
+  // she becomes pregnant with crossbred ones.
+  const cross = id?.match(CROSS_POTION);
+  if (cross && isKind(cross[1])) {
+    const kind = cross[1];
+    const mother = motherKind(target.typeId);
+    if (!isCross(mother, kind)) return explain('minepreggo.mob.potion.same_kind');
+    if (data.post) return explain('minepreggo.mob.potion.recovering');
+    if (data.pending) {
       return () => {
-        consumeHeld(player, 'minecraft:glass_bottle');
-        target.applyDamage(1);
-        particles(target, 'minecraft:villager_angry', 2);
+        drink();
+        if (data.pending) data.pending.sire = kind;
+        crossFlourish(target, mother, kind);
+        record.save();
       };
     }
-    return () => givePotion(record, player, Number(potion[2]));
+    if (!data.pregnancy && !data.wild) return () => givePotion(record, player, 0, kind);
+    const labor = data.pregnancy?.pain && ['WATER_BREAKING', 'PREBIRTH', 'BIRTH', 'POSTBIRTH', 'MISCARRIAGE'].includes(data.pregnancy.pain.type);
+    if (labor) return explain('minepreggo.cross.labor');
+    return () => {
+      drink();
+      data.sire = kind;
+      crossFlourish(target, mother, kind, 6);
+      player.sendMessage({ translate: 'minepreggo.cross.mob.crossed', with: { rawtext: [nameOf(target), kindText(kind)] } });
+      record.save();
+    };
   }
   const acceleration = id?.match(ACCELERATION);
   if (acceleration) {

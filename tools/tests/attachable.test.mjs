@@ -42,6 +42,10 @@ function animationIndex() {
     }
   };
   walk(join(RP, 'animations'));
+  // (animation controllers are played the same way)
+  for (const name of readdirSync(join(RP, 'animation_controllers'))) {
+    if (name.endsWith('.json')) for (const [id, def] of Object.entries(json(join(RP, 'animation_controllers', name)).animation_controllers ?? {})) index.set(id, def);
+  }
   return index;
 }
 const ANIMATIONS = animationIndex();
@@ -95,8 +99,10 @@ test('every animate entry is defined, and every animation it plays exists', () =
     const names = d.scripts.animate.map((/** @type {string | Record<string, string>} */ a) => (typeof a === 'string' ? a : Object.keys(a)[0]));
     assert.equal(new Set(names).size, names.length, `${id}: no animate name twice`);
     for (const name of names) assert.ok(d.animations[name], `${id}: animate ${name} is defined`);
+    // (and whatever the controllers it plays play: a crossbred litter's, tools/lib/crossbreed.mjs)
+    const viaControllers = names.flatMap((n) => Object.values(ANIMATIONS.get(d.animations[n])?.states ?? {}).flatMap((s) => (s.animations ?? []).map((a) => (typeof a === 'string' ? a : Object.keys(a)[0]))));
     for (const [name, anim] of Object.entries(d.animations)) {
-      assert.ok(names.includes(name), `${id}: ${name} is played`);
+      assert.ok(names.includes(name) || viaControllers.includes(name), `${id}: ${name} is played`);
       if (!IMPORTED && fromJar(/** @type {string} */ (anim))) continue;
       assert.ok(ANIMATIONS.has(/** @type {string} */ (anim)), `${id}: ${anim} exists`);
     }
@@ -108,7 +114,7 @@ test('kicks from P3, the navel birth from P4, as on our own player model', () =>
     const d = attachables.get(id);
     const names = Object.keys(d.animations);
     const kicks = names.filter((n) => /^(fetal|kick)_i+$/.test(n));
-    const navel = names.filter((n) => /navel/.test(n) && !n.startsWith('birth_moves'));
+    const navel = names.filter((n) => /navel/.test(n) && !n.startsWith('birth_moves') && !n.startsWith('cross_'));
     if (p < 3) assert.deepEqual(kicks, [], `${id}: no kick entries`);
     else {
       assert.deepEqual(kicks.sort(), ['fetal_i', 'fetal_ii', 'fetal_iii', 'kick_i', 'kick_ii', 'kick_iii'], id);
@@ -118,11 +124,11 @@ test('kicks from P3, the navel birth from P4, as on our own player model', () =>
       }
       const weight = (/** @type {string} */ name) => d.scripts.animate.find((/** @type {any} */ a) => typeof a === 'object' && name in a)?.[name];
       assert.equal(weight('fetal_ii'), 'v.kick_w * (v.kick_shown == 1)');
-      assert.equal(weight('kick_iii'), `v.kick_w * (v.kick_shown == 2) * ${NOT_LABOR}`);
+      assert.equal(weight('kick_iii'), `v.kick_w * (v.kick_shown == 2) * ${NOT_LABOR} * (1.0 - v.cross)`);
       // in labor the baby's own movements (a navel birth leaves the front kick to the navel)
       assert.equal(d.animations.birth_moves, 'animation.minepreggo.birth_moves.baby');
-      assert.equal(weight('birth_moves'), `v.kick_w * ${LABOR} * !v.navel`);
-      assert.equal(weight('birth_moves_navel'), `v.kick_w * ${LABOR} * v.navel`);
+      assert.equal(weight('birth_moves'), `v.kick_w * ${LABOR} * !v.navel * (1.0 - v.tug)`);
+      assert.equal(weight('birth_moves_navel'), `v.kick_w * ${LABOR} * v.navel * (1.0 - v.tug)`);
     }
     if (p < 4) assert.deepEqual(navel, [], `${id}: no navel birth below P4`);
     else {
@@ -232,7 +238,7 @@ test('the generated geometry holds every bone the attachable animates (once impo
     const d = attachables.get(`minepreggo:belly_p${p}`);
     for (const anim of Object.values(d.animations)) {
       const def = ANIMATIONS.get(/** @type {string} */ (anim));
-      if (def) assert.ok(Object.keys(def.bones ?? {}).some((b) => bones.has(b)), `P${p}: ${anim} moves one of its bones`);
+      if (def && !def.states) assert.ok(Object.keys(def.bones ?? {}).some((b) => bones.has(b)), `P${p}: ${anim} moves one of its bones`);
     }
   }
   if (!checked) t.skip('no attachable geometry with the crowning mounts yet (tools/import-jar.mjs)');

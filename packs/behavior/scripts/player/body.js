@@ -5,6 +5,7 @@
 // file keeps them in sync with the PlayerRecord; packs/resource/entity/player.entity.json renders
 // the converted body layers from them.
 
+import { crossAmbient, playerSire, sireIndex } from '../pregnancy/crossbreed.js';
 import { system, world } from '@minecraft/server';
 import { CONFIG } from '../pregnancy/data.js';
 import { getRecord, pushProgress } from '../pregnancy/system.js';
@@ -33,7 +34,7 @@ let warned = false;
 export function playerVisuals(/** @type {PlayerRecord} */ record) {
   const p = record.pregnancy;
   const gender = record.gender ?? 'unset';
-  if (!p || gender !== 'female') return { phase: -1, belly: 'none', pose: 'none', kick: 0, growth: 0, gender, skin: record.skin, navel: false, baby: 'none' };
+  if (!p || gender !== 'female') return { phase: -1, belly: 'none', pose: 'none', kick: 0, growth: 0, gender, skin: record.skin, navel: false, baby: 'none', sire: 0 };
   const pain = p.pain;
   // Rubbing (crouch + look down) plays Java's BELLY_RUBBING_Px arm animation; the belly-rub need
   // shows the belly animation; pains map to the labor/pain body animations.
@@ -49,7 +50,9 @@ export function playerVisuals(/** @type {PlayerRecord} */ record) {
   const navel = p.womb.includes('ENDER') || p.father === 'ENDER';
   // The baby being born: its head crowns during the birth, in the model and texture of its species.
   const baby = pain?.type === 'BIRTH' && p.birth ? p.birth.baby.toLowerCase() : 'none';
-  return { phase: p.phase, belly: `p${p.phase}`, pose, kick, growth: Math.round(growth * 100) / 100, gender, skin: record.skin, navel, baby };
+  // a crossbred litter: the father's kind, for her belly to move with both natures (pregnancy/crossbreed.js)
+  const sire = sireIndex('baby', playerSire(p));
+  return { phase: p.phase, belly: `p${p.phase}`, pose, kick, growth: Math.round(growth * 100) / 100, gender, skin: record.skin, navel, baby, sire };
 }
 
 /** Writes the visuals to the player's entity properties, only the ones that changed. */
@@ -94,5 +97,9 @@ export function syncBody(/** @type {PlayerRecord} */ record) {
 }
 
 system.runInterval(() => {
-  for (const player of world.getPlayers()) syncBody(getRecord(player));
+  for (const player of world.getPlayers()) {
+    const record = getRecord(player);
+    syncBody(record);
+    if (record.pregnancy) crossAmbient(player, 'baby', playerSire(record.pregnancy), 80 / SYNC_TICKS);
+  }
 }, SYNC_TICKS);

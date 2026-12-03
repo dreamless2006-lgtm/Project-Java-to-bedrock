@@ -205,16 +205,19 @@
               "fetal_p3_iii": "v.kick_w * (v.kick_shown == 2)"
             },
             {
-              "kick_i": "v.kick_w * (v.kick_shown == 0) * (v.pose != 'prebirth' && v.pose != 'birth')"
+              "kick_i": "v.kick_w * (v.kick_shown == 0) * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.cross)"
             },
             {
-              "kick_ii": "v.kick_w * (v.kick_shown == 1) * (v.pose != 'prebirth' && v.pose != 'birth')"
+              "kick_ii": "v.kick_w * (v.kick_shown == 1) * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.cross)"
             },
             {
-              "kick_iii": "v.kick_w * (v.kick_shown == 2) * (v.pose != 'prebirth' && v.pose != 'birth')"
+              "kick_iii": "v.kick_w * (v.kick_shown == 2) * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.cross)"
             },
             {
-              "birth_moves": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth')"
+              "birth_moves": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.tug)"
+            },
+            {
+              "misc_moves": "v.misc_w * (1.0 - v.tug)"
             },
             "contraction_wave",
             {
@@ -277,16 +280,19 @@
               "fetal_p4_iii": "v.kick_w * (v.kick_shown == 2)"
             },
             {
-              "kick_i": "v.kick_w * (v.kick_shown == 0) * (v.pose != 'prebirth' && v.pose != 'birth')"
+              "kick_i": "v.kick_w * (v.kick_shown == 0) * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.cross)"
             },
             {
-              "kick_ii": "v.kick_w * (v.kick_shown == 1) * (v.pose != 'prebirth' && v.pose != 'birth')"
+              "kick_ii": "v.kick_w * (v.kick_shown == 1) * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.cross)"
             },
             {
-              "kick_iii": "v.kick_w * (v.kick_shown == 2) * (v.pose != 'prebirth' && v.pose != 'birth')"
+              "kick_iii": "v.kick_w * (v.kick_shown == 2) * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.cross)"
             },
             {
-              "birth_moves": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth')"
+              "birth_moves": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.tug)"
+            },
+            {
+              "misc_moves": "v.misc_w * (1.0 - v.tug)"
             },
             "contraction_wave",
             {
@@ -349,16 +355,19 @@
               "fetal_p5_iii": "v.kick_w * (v.kick_shown == 2)"
             },
             {
-              "kick_i": "v.kick_w * (v.kick_shown == 0) * (v.pose != 'prebirth' && v.pose != 'birth')"
+              "kick_i": "v.kick_w * (v.kick_shown == 0) * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.cross)"
             },
             {
-              "kick_ii": "v.kick_w * (v.kick_shown == 1) * (v.pose != 'prebirth' && v.pose != 'birth')"
+              "kick_ii": "v.kick_w * (v.kick_shown == 1) * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.cross)"
             },
             {
-              "kick_iii": "v.kick_w * (v.kick_shown == 2) * (v.pose != 'prebirth' && v.pose != 'birth')"
+              "kick_iii": "v.kick_w * (v.kick_shown == 2) * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.cross)"
             },
             {
-              "birth_moves": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth')"
+              "birth_moves": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.tug)"
+            },
+            {
+              "misc_moves": "v.misc_w * (1.0 - v.tug)"
             },
             "contraction_wave",
             {
@@ -421,16 +430,19 @@
               "fetal_p6_iii": "v.kick_w * (v.kick_shown == 2)"
             },
             {
-              "kick_i": "v.kick_w * (v.kick_shown == 0) * (v.pose != 'prebirth' && v.pose != 'birth')"
+              "kick_i": "v.kick_w * (v.kick_shown == 0) * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.cross)"
             },
             {
-              "kick_ii": "v.kick_w * (v.kick_shown == 1) * (v.pose != 'prebirth' && v.pose != 'birth')"
+              "kick_ii": "v.kick_w * (v.kick_shown == 1) * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.cross)"
             },
             {
-              "kick_iii": "v.kick_w * (v.kick_shown == 2) * (v.pose != 'prebirth' && v.pose != 'birth')"
+              "kick_iii": "v.kick_w * (v.kick_shown == 2) * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.cross)"
             },
             {
-              "birth_moves": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth')"
+              "birth_moves": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.tug)"
+            },
+            {
+              "misc_moves": "v.misc_w * (1.0 - v.tug)"
             },
             "contraction_wave",
             {
@@ -493,16 +505,19 @@
               "fetal_p7_iii": "v.kick_w * (v.kick_shown == 2)"
             },
             {
-              "kick_i": "v.kick_w * (v.kick_shown == 0) * (v.pose != 'prebirth' && v.pose != 'birth')"
+              "kick_i": "v.kick_w * (v.kick_shown == 0) * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.cross)"
             },
             {
-              "kick_ii": "v.kick_w * (v.kick_shown == 1) * (v.pose != 'prebirth' && v.pose != 'birth')"
+              "kick_ii": "v.kick_w * (v.kick_shown == 1) * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.cross)"
             },
             {
-              "kick_iii": "v.kick_w * (v.kick_shown == 2) * (v.pose != 'prebirth' && v.pose != 'birth')"
+              "kick_iii": "v.kick_w * (v.kick_shown == 2) * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.cross)"
             },
             {
-              "birth_moves": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth')"
+              "birth_moves": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.tug)"
+            },
+            {
+              "misc_moves": "v.misc_w * (1.0 - v.tug)"
             },
             "contraction_wave",
             {
@@ -565,16 +580,19 @@
               "fetal_p8_iii": "v.kick_w * (v.kick_shown == 2)"
             },
             {
-              "kick_i": "v.kick_w * (v.kick_shown == 0) * (v.pose != 'prebirth' && v.pose != 'birth')"
+              "kick_i": "v.kick_w * (v.kick_shown == 0) * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.cross)"
             },
             {
-              "kick_ii": "v.kick_w * (v.kick_shown == 1) * (v.pose != 'prebirth' && v.pose != 'birth')"
+              "kick_ii": "v.kick_w * (v.kick_shown == 1) * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.cross)"
             },
             {
-              "kick_iii": "v.kick_w * (v.kick_shown == 2) * (v.pose != 'prebirth' && v.pose != 'birth')"
+              "kick_iii": "v.kick_w * (v.kick_shown == 2) * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.cross)"
             },
             {
-              "birth_moves": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth')"
+              "birth_moves": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.tug)"
+            },
+            {
+              "misc_moves": "v.misc_w * (1.0 - v.tug)"
             },
             "contraction_wave",
             {
@@ -637,16 +655,19 @@
               "fetal_p9_iii": "v.kick_w * (v.kick_shown == 2)"
             },
             {
-              "kick_i": "v.kick_w * (v.kick_shown == 0) * (v.pose != 'prebirth' && v.pose != 'birth')"
+              "kick_i": "v.kick_w * (v.kick_shown == 0) * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.cross)"
             },
             {
-              "kick_ii": "v.kick_w * (v.kick_shown == 1) * (v.pose != 'prebirth' && v.pose != 'birth')"
+              "kick_ii": "v.kick_w * (v.kick_shown == 1) * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.cross)"
             },
             {
-              "kick_iii": "v.kick_w * (v.kick_shown == 2) * (v.pose != 'prebirth' && v.pose != 'birth')"
+              "kick_iii": "v.kick_w * (v.kick_shown == 2) * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.cross)"
             },
             {
-              "birth_moves": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth')"
+              "birth_moves": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.tug)"
+            },
+            {
+              "misc_moves": "v.misc_w * (1.0 - v.tug)"
             },
             "contraction_wave",
             {
@@ -917,16 +938,19 @@
               "fetal_p3_iii": "v.kick_w * (v.kick_shown == 2)"
             },
             {
-              "kick_i": "v.kick_w * (v.kick_shown == 0) * (v.pose != 'prebirth' && v.pose != 'birth')"
+              "kick_i": "v.kick_w * (v.kick_shown == 0) * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.cross)"
             },
             {
-              "kick_ii": "v.kick_w * (v.kick_shown == 1) * (v.pose != 'prebirth' && v.pose != 'birth')"
+              "kick_ii": "v.kick_w * (v.kick_shown == 1) * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.cross)"
             },
             {
-              "kick_iii": "v.kick_w * (v.kick_shown == 2) * (v.pose != 'prebirth' && v.pose != 'birth')"
+              "kick_iii": "v.kick_w * (v.kick_shown == 2) * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.cross)"
             },
             {
-              "birth_moves_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth')"
+              "birth_moves_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.tug)"
+            },
+            {
+              "misc_moves": "v.misc_w * (1.0 - v.tug)"
             },
             "contraction_wave",
             {
@@ -995,16 +1019,19 @@
               "fetal_p4_iii": "v.kick_w * (v.kick_shown == 2)"
             },
             {
-              "kick_i": "v.kick_w * (v.kick_shown == 0) * (v.pose != 'prebirth' && v.pose != 'birth')"
+              "kick_i": "v.kick_w * (v.kick_shown == 0) * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.cross)"
             },
             {
-              "kick_ii": "v.kick_w * (v.kick_shown == 1) * (v.pose != 'prebirth' && v.pose != 'birth')"
+              "kick_ii": "v.kick_w * (v.kick_shown == 1) * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.cross)"
             },
             {
-              "kick_iii": "v.kick_w * (v.kick_shown == 2) * (v.pose != 'prebirth' && v.pose != 'birth')"
+              "kick_iii": "v.kick_w * (v.kick_shown == 2) * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.cross)"
             },
             {
-              "birth_moves_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth')"
+              "birth_moves_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.tug)"
+            },
+            {
+              "misc_moves": "v.misc_w * (1.0 - v.tug)"
             },
             "contraction_wave",
             {
@@ -1073,16 +1100,19 @@
               "fetal_p5_iii": "v.kick_w * (v.kick_shown == 2)"
             },
             {
-              "kick_i": "v.kick_w * (v.kick_shown == 0) * (v.pose != 'prebirth' && v.pose != 'birth')"
+              "kick_i": "v.kick_w * (v.kick_shown == 0) * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.cross)"
             },
             {
-              "kick_ii": "v.kick_w * (v.kick_shown == 1) * (v.pose != 'prebirth' && v.pose != 'birth')"
+              "kick_ii": "v.kick_w * (v.kick_shown == 1) * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.cross)"
             },
             {
-              "kick_iii": "v.kick_w * (v.kick_shown == 2) * (v.pose != 'prebirth' && v.pose != 'birth')"
+              "kick_iii": "v.kick_w * (v.kick_shown == 2) * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.cross)"
             },
             {
-              "birth_moves_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth')"
+              "birth_moves_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.tug)"
+            },
+            {
+              "misc_moves": "v.misc_w * (1.0 - v.tug)"
             },
             "contraction_wave",
             {
@@ -1151,16 +1181,19 @@
               "fetal_p6_iii": "v.kick_w * (v.kick_shown == 2)"
             },
             {
-              "kick_i": "v.kick_w * (v.kick_shown == 0) * (v.pose != 'prebirth' && v.pose != 'birth')"
+              "kick_i": "v.kick_w * (v.kick_shown == 0) * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.cross)"
             },
             {
-              "kick_ii": "v.kick_w * (v.kick_shown == 1) * (v.pose != 'prebirth' && v.pose != 'birth')"
+              "kick_ii": "v.kick_w * (v.kick_shown == 1) * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.cross)"
             },
             {
-              "kick_iii": "v.kick_w * (v.kick_shown == 2) * (v.pose != 'prebirth' && v.pose != 'birth')"
+              "kick_iii": "v.kick_w * (v.kick_shown == 2) * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.cross)"
             },
             {
-              "birth_moves_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth')"
+              "birth_moves_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.tug)"
+            },
+            {
+              "misc_moves": "v.misc_w * (1.0 - v.tug)"
             },
             "contraction_wave",
             {
@@ -1229,16 +1262,19 @@
               "fetal_p7_iii": "v.kick_w * (v.kick_shown == 2)"
             },
             {
-              "kick_i": "v.kick_w * (v.kick_shown == 0) * (v.pose != 'prebirth' && v.pose != 'birth')"
+              "kick_i": "v.kick_w * (v.kick_shown == 0) * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.cross)"
             },
             {
-              "kick_ii": "v.kick_w * (v.kick_shown == 1) * (v.pose != 'prebirth' && v.pose != 'birth')"
+              "kick_ii": "v.kick_w * (v.kick_shown == 1) * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.cross)"
             },
             {
-              "kick_iii": "v.kick_w * (v.kick_shown == 2) * (v.pose != 'prebirth' && v.pose != 'birth')"
+              "kick_iii": "v.kick_w * (v.kick_shown == 2) * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.cross)"
             },
             {
-              "birth_moves_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth')"
+              "birth_moves_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.tug)"
+            },
+            {
+              "misc_moves": "v.misc_w * (1.0 - v.tug)"
             },
             "contraction_wave",
             {
@@ -1307,16 +1343,19 @@
               "fetal_p8_iii": "v.kick_w * (v.kick_shown == 2)"
             },
             {
-              "kick_i": "v.kick_w * (v.kick_shown == 0) * (v.pose != 'prebirth' && v.pose != 'birth')"
+              "kick_i": "v.kick_w * (v.kick_shown == 0) * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.cross)"
             },
             {
-              "kick_ii": "v.kick_w * (v.kick_shown == 1) * (v.pose != 'prebirth' && v.pose != 'birth')"
+              "kick_ii": "v.kick_w * (v.kick_shown == 1) * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.cross)"
             },
             {
-              "kick_iii": "v.kick_w * (v.kick_shown == 2) * (v.pose != 'prebirth' && v.pose != 'birth')"
+              "kick_iii": "v.kick_w * (v.kick_shown == 2) * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.cross)"
             },
             {
-              "birth_moves_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth')"
+              "birth_moves_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.tug)"
+            },
+            {
+              "misc_moves": "v.misc_w * (1.0 - v.tug)"
             },
             "contraction_wave",
             {
@@ -1385,16 +1424,19 @@
               "fetal_p9_iii": "v.kick_w * (v.kick_shown == 2)"
             },
             {
-              "kick_i": "v.kick_w * (v.kick_shown == 0) * (v.pose != 'prebirth' && v.pose != 'birth')"
+              "kick_i": "v.kick_w * (v.kick_shown == 0) * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.cross)"
             },
             {
-              "kick_ii": "v.kick_w * (v.kick_shown == 1) * (v.pose != 'prebirth' && v.pose != 'birth')"
+              "kick_ii": "v.kick_w * (v.kick_shown == 1) * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.cross)"
             },
             {
-              "kick_iii": "v.kick_w * (v.kick_shown == 2) * (v.pose != 'prebirth' && v.pose != 'birth')"
+              "kick_iii": "v.kick_w * (v.kick_shown == 2) * (v.pose != 'prebirth' && v.pose != 'birth') * (1.0 - v.cross)"
             },
             {
-              "birth_moves_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth')"
+              "birth_moves_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.tug)"
+            },
+            {
+              "misc_moves": "v.misc_w * (1.0 - v.tug)"
             },
             "contraction_wave",
             {

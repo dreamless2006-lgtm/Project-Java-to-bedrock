@@ -15,6 +15,7 @@ import { clampLevel, newPregnancy } from '../pregnancy/state.js';
 import { COURTERS, COURTING_RANGE, COURTING_TICKS, FAMILIES, FULLNESS, COMPAT_WOMAN, birthItemOf, birthTicks, hungerTicks, postBirthTicks } from './families.js';
 import { MobRecord } from './state.js';
 import { stampBirth } from '../items/babies.js';
+import { crossAmbient, crossFlourish, isCross, monsterSire, motherKind, randomMonsterKind, sireIndex, stampCross } from '../pregnancy/crossbreed.js';
 
 /** @typedef {import('@minecraft/server').Entity} Entity */
 /** @typedef {import('@minecraft/server').Player} Player */
@@ -191,11 +192,16 @@ function deliverBaby(record, item) {
   if (BIRTH_HOOKS.some((hook) => hook(record, item))) return;
   const egg = familyOf(record.entity)?.eggItem === item;
   const { entity } = record;
+  // a crossbred litter's baby: both kinds in its lore, both natures shown as it comes
+  const mother = motherKind(entity.typeId);
+  const sire = record.data.sire;
+  const born = () => stampCross(stampBirth(stackOf(item)), mother, sire);
+  if (isCross(mother, sire)) crossFlourish(entity, mother, /** @type {string} */ (sire), 3);
   const helper = record.birthHelper ? world.getEntity(record.birthHelper) : undefined;
   if (helper?.isValid && helper.typeId === 'minecraft:player' && helper.dimension.id === entity.dimension.id) {
     const d = Math.hypot(helper.location.x - entity.location.x, helper.location.y - entity.location.y, helper.location.z - entity.location.z);
     if (d <= 8) {
-      const stack = stampBirth(stackOf(item));
+      const stack = born();
       const leftover = /** @type {any} */ (helper.getComponent('minecraft:inventory'))?.container?.addItem(stack);
       if (leftover) helper.dimension.spawnItem(leftover, helper.location);
       /** @type {Player} */ (helper).sendMessage({ translate: egg ? 'minepreggo.egg.caught' : 'minepreggo.birth.caught', with: { rawtext: [nameOf(entity)] } });
@@ -203,7 +209,7 @@ function deliverBaby(record, item) {
       return;
     }
   }
-  dropItem(entity, stampBirth(stackOf(item)), true);
+  dropItem(entity, born(), true);
 }
 
 /**
@@ -268,7 +274,7 @@ function setWomb(/** @type {Pregnancy} */ p, /** @type {Family} */ family, /** @
  * @param {MobRecord} record
  * @param {number} babies
  */
-export function startPregnancy(record, babies) {
+export function startPregnancy(record, babies, sire = /** @type {string | undefined} */ (undefined)) {
   const { data, entity } = record;
   const family = familyOf(entity);
   if (!family || data.pregnancy || data.wild || data.post) return false;
@@ -276,10 +282,16 @@ export function startPregnancy(record, babies) {
   setWomb(p, family, babies);
   data.pregnancy = p;
   data.lactation = null;
+  // the father's kind, when it is not hers: a crossbred litter (pregnancy/crossbreed.js)
+  data.sire = isCross(motherKind(entity.typeId), sire) ? sire : undefined;
   setPhaseProperty(entity, 0);
   fireEvent(entity, 'minepreggo:set_phase_0');
   particles(entity, 'minecraft:heart_particle', 5);
   tellOwner(record, 'minepreggo.mob.pregnancy.started');
+  if (data.sire) {
+    crossFlourish(entity, motherKind(entity.typeId), data.sire);
+    tellOwner(record, 'minepreggo.cross.mob.conceived');
+  }
   record.save();
   return true;
 }
@@ -327,6 +339,8 @@ export function initWild(/** @type {MobRecord} */ record, /** @type {number} */ 
     painTimer: 0,
     incapacitated: false,
   };
+  // one in five found pregnant in the wild carries a monster's crossbred litter
+  record.data.sire = Math.random() < 0.2 ? randomMonsterKind(motherKind(record.entity.typeId)) : undefined;
   setPhaseProperty(record.entity, phase);
   fireEvent(record.entity, 'minepreggo:hostile_pregnant_init');
   record.save();
@@ -942,6 +956,18 @@ function syncClient(/** @type {MobRecord} */ record) {
   if (sent.pose !== state.pose) entity.setProperty('minepreggo:pose', (sent.pose = state.pose));
   if (sent.kick !== state.kick) entity.setProperty('minepreggo:kick', (sent.kick = state.kick));
   if (sent.growth !== state.growth) entity.setProperty('minepreggo:growth', (sent.growth = state.growth));
+  // a crossbred litter: the father's kind, for her belly to move with both natures
+  const mother = motherKind(entity.typeId);
+  const sire = record.data.pregnancy || record.data.wild ? sireIndex(mother, record.data.sire) : 0;
+  if (sent.sire !== sire) {
+    sent.sire = sire;
+    try {
+      entity.setProperty('minepreggo:sire', sire);
+    } catch {
+      // an entity without the property (another add-on's own file): her belly moves as her own kind's
+    }
+  }
+  if (sire) crossAmbient(entity, mother, record.data.sire);
   if (sent.scene !== scene) {
     sent.scene = scene;
     try {
@@ -968,7 +994,11 @@ function updateMovement(/** @type {MobRecord} */ record) {
   record.lastPosition = { x, z };
 }
 
-/** A vanilla counterpart (zombie, creeper, enderman, slime) next to her for 3 s gets her pregnant. */
+/**
+ * A vanilla counterpart (zombie, creeper, enderman, slime) next to her for 3 s gets her pregnant;
+ * a monster of another kind than hers (pregnancy/crossbreed.js MONSTER_SIRES) does too, with a
+ * crossbred litter.
+ */
 function tickCourting(/** @type {MobRecord} */ record) {
   const { entity, data } = record;
   const family = familyOf(entity);
@@ -984,6 +1014,20 @@ function tickCourting(/** @type {MobRecord} */ record) {
       // unloaded
     }
   }
+  /** @type {string | undefined} */
+  let sire;
+  if (!near) {
+    const mine = motherKind(entity.typeId);
+    try {
+      const suitor = entity.dimension.getEntities({ families: ['monster'], location: entity.location, maxDistance: COURTING_RANGE }).find((m) => isCross(mine, monsterSire(m.typeId)) && !m.getComponent('minecraft:is_baby'));
+      if (suitor) {
+        near = true;
+        sire = monsterSire(suitor.typeId);
+      }
+    } catch {
+      // unloaded
+    }
+  }
   if (!near) {
     data.courting = 0;
     return;
@@ -992,7 +1036,7 @@ function tickCourting(/** @type {MobRecord} */ record) {
   if (data.courting % 20 === 0) particles(entity, 'minecraft:heart_particle', 1);
   if (data.courting < COURTING_TICKS) return;
   data.courting = 0;
-  data.pending = { endTick: system.currentTick + 300, amplifier: Math.random() < 0.5 ? 0 : 1 };
+  data.pending = { endTick: system.currentTick + 300, amplifier: Math.random() < 0.5 ? 0 : 1, ...(sire ? { sire } : {}) };
   particles(entity, 'minecraft:heart_particle', 6);
   tellOwner(record, 'minepreggo.mob_courted');
   record.save();
@@ -1018,10 +1062,10 @@ export function tickMob(/** @type {Entity} */ entity) {
   }
 
   if (data.pending && system.currentTick >= data.pending.endTick) {
-    const { amplifier } = data.pending;
+    const { amplifier, sire } = data.pending;
     data.pending = null;
     record.dirty = true;
-    startPregnancy(record, babiesFromPotion(amplifier));
+    startPregnancy(record, babiesFromPotion(amplifier), sire);
   }
   if (!data.pregnancy && !data.wild && !data.post && !data.pending) tickCourting(record);
   if (data.wild) tickWild(record);

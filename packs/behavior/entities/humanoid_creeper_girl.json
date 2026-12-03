@@ -89,6 +89,15 @@
           ],
           "default": "none",
           "client_sync": true
+        },
+        "minepreggo:sire": {
+          "type": "int",
+          "range": [
+            0,
+            16
+          ],
+          "default": 0,
+          "client_sync": true
         }
       }
     },

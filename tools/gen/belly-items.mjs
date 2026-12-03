@@ -35,6 +35,7 @@ import { MOD, PHASES, initializers, kickShareLines } from '../lib/belly-render.m
 import { PLAYER_BABIES, crowningAnimations, crowningLines } from '../lib/crowning.mjs';
 import { MINEPREGGO_JIGGLE_BONES, OWNER_WALK_LINES, walkJiggleAnimation } from '../lib/walk-jiggle.mjs';
 import { LABOR, NOT_LABOR, birthMovesId } from '../lib/birth-moves.mjs';
+import { crossAnimationKeys, crossLines } from '../lib/crossbreed.mjs';
 
 const ROOT = new URL('../../', import.meta.url).pathname;
 const RP = `${ROOT}packs/resource/`;
@@ -159,6 +160,8 @@ function preAnimation(/** @type {number} */ p) {
     ...KICK_BONES.flatMap((bone) => /** @type {const} */ (['x', 'y', 'z']).map((axis) => `v.k_${bone}_${axis} = ${p >= 3 ? (room[bone]?.[axis] ?? 0).toFixed(2) : '0.0'};`)),
     'v.kr_f = v.k_front_kick_z;',
     ...attachableCrowningLines(),
+    // the father's kind, when her litter is crossbred (the player's own kind is the human baby)
+    ...crossLines({ sire: property('sire'), self: 'baby', navel: 'v.navel', dt: DT }),
   ];
 }
 
@@ -198,11 +201,14 @@ function animationsOf(/** @type {number} */ p) {
     // (the everyday kicks give way in labor to the baby's own movements: tools/lib/birth-moves.mjs)
     strengths.forEach((s, k) => {
       animations[`kick_${s}`] = `animation.${MOD}.kick_${s}`;
-      animate.push({ [`kick_${s}`]: `v.kick_w * (v.kick_shown == ${k}) * ${NOT_LABOR}` });
+      animate.push({ [`kick_${s}`]: `v.kick_w * (v.kick_shown == ${k}) * ${NOT_LABOR} * (1.0 - v.cross)` });
     });
     animations.birth_moves = birthMovesId('baby');
     animations.birth_moves_navel = birthMovesId('baby', true);
-    animate.push({ birth_moves: `v.kick_w * ${LABOR} * !v.navel` }, { birth_moves_navel: `v.kick_w * ${LABOR} * v.navel` });
+    animate.push({ birth_moves: `v.kick_w * ${LABOR} * !v.navel * (1.0 - v.tug)` }, { birth_moves_navel: `v.kick_w * ${LABOR} * v.navel * (1.0 - v.tug)` });
+    // her babies' last movements in a miscarriage, and a crossbred litter's both natures (tools/lib/crossbreed.mjs)
+    Object.assign(animations, crossAnimationKeys('baby'));
+    animate.push({ misc_moves: 'v.misc_w * (1.0 - v.tug)' }, 'cross_controller');
   }
   // a navel birth out of the front of the belly, from the size with a navel mount
   if (p >= 4) {

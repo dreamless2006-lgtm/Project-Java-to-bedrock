@@ -303,7 +303,7 @@ test('every entity, item and block the scripts name exists in the pack', () => {
   const named = new Set(scripts.match(/minepreggo:[a-z0-9_]+/g));
   const known = new Set([...ItemTypes.getAll(), ...BlockTypes.getAll(), ...EntityTypes.getAll()].map((t) => t.id));
   // Properties, dynamic properties, events, components, sounds and command ids are not game objects.
-  const notObjects = /^minepreggo:(phase|pose|kick|growth|gender|skin|savage|age|mob|crop|food_effects|impregnation_potion|pregnancy_acceleration|gradual_pregnancy_acceleration|breast_milk|pregnancy|female|pending|set_|on_tame|become_savage|calm_down|spawn_natural|hostile|tamed|tameable|fetal_movement_inducer|guide_given|guide$|belly$|forced|zero_gravity_belly$|metabolism_control$|eternal_pregnancy$|potion_effects$|debug|attack_impregnation|mob_courted|belly_touch|stomach_growls|pregnant_preggo_mob_death|player_|preggo_mob|loaded|selfcheck|hud|gender_|facing|scene$|scene_locked|go_to_bed|leave_bed|bed_reached|jenny_scene|bed\.|port\.|baby$|eggs$|cracks$|egg\.|as_viewer|as_belly|as_tone|as_hint|rub_gesture|belly_p$|compat\.|undressed$|navel_scene$|navel_burst$|navel_birth$|armor$|peoples$|born$|line$|daughter$)/;
+  const notObjects = /^minepreggo:(phase|pose|kick|growth|gender|skin|savage|age|mob|crop|food_effects|impregnation_potion|pregnancy_acceleration|gradual_pregnancy_acceleration|breast_milk|pregnancy|female|pending|set_|on_tame|become_savage|calm_down|spawn_natural|hostile|tamed|tameable|fetal_movement_inducer|guide_given|guide$|belly$|forced|zero_gravity_belly$|metabolism_control$|eternal_pregnancy$|potion_effects$|debug|attack_impregnation|mob_courted|belly_touch|stomach_growls|pregnant_preggo_mob_death|player_|preggo_mob|loaded|selfcheck|hud|gender_|facing|scene$|scene_locked|go_to_bed|leave_bed|bed_reached|jenny_scene|bed\.|port\.|baby$|eggs$|cracks$|egg\.|as_viewer|as_belly|as_tone|as_hint|rub_gesture|belly_p$|compat\.|undressed$|navel_scene$|navel_burst$|navel_birth$|armor$|peoples$|born$|line$|daughter$|sire$|crossbreeding_potion_?$)/;
   const missing = [...named].filter((id) => !notObjects.test(id) && !known.has(id) && !id.startsWith('minepreggo:baby_'));
   assert.deepEqual(missing, [], 'ids used by the scripts that no JSON defines');
 });
@@ -1020,10 +1020,10 @@ test('kicks and contractions are smooth: five kinds of fetal movement taking tur
     for (const [n, strength] of [['i', 0], ['ii', 1], ['iii', 2]]) {
       // weighted by the strength last kicked with, so a burst fades out in the strength it had; in
       // labor they give way to the babies' own movements (tools/lib/birth-moves.mjs)
-      assert.deepEqual(state.find(([a]) => a === `kick_${n}`), [`kick_${n}`, `v.kick_w * (v.kick_shown == ${strength}) * ${NOT_LABOR}`], `p${phase}`);
+      assert.deepEqual(state.find(([a]) => a === `kick_${n}`), [`kick_${n}`, `v.kick_w * (v.kick_shown == ${strength}) * ${NOT_LABOR} * (1.0 - v.cross)`], `p${phase}`);
       assert.deepEqual(state.find(([a]) => a === `fetal_p${phase}_${n}`), [`fetal_p${phase}_${n}`, `v.kick_w * (v.kick_shown == ${strength})`], `p${phase}`);
     }
-    assert.deepEqual(state.find(([a]) => a === 'birth_moves'), ['birth_moves', `v.kick_w * ${LABOR}`], `p${phase} labor movements`);
+    assert.deepEqual(state.find(([a]) => a === 'birth_moves'), ['birth_moves', `v.kick_w * ${LABOR} * (1.0 - v.tug)`], `p${phase} labor movements`);
     assert.ok(state.some(([a]) => a === 'contraction_wave'), `p${phase} contraction wave`);
     assert.ok(controller.states[`p${phase}`].blend_transition >= 0.3, 'sizes cross-fade');
   }
@@ -1420,7 +1420,7 @@ test('the merged Jenny Mod Java Port: patched entities, bellies under every body
   assert.deepEqual(poseController.states.default.transitions.find((/** @type {any} */ t) => 'birth' in t), { birth: "v.jp_normal && v.pose == 'birth'" });
   assert.ok(client.scripts.pre_animation.includes('v.jp_normal = q.skin_id == 0;'));
   // (the shared newborn slide drives her scene births; her own birth pose brings its own crowning)
-  assert.deepEqual(client.scripts.animate.slice(-3), ['mp_pose_controller', { newborn: "!(v.jp_normal && v.pose == 'birth')" }, 'belly_controller']);
+  assert.deepEqual(client.scripts.animate.slice(-4), ['mp_pose_controller', { newborn: "!(v.jp_normal && v.pose == 'birth')" }, 'belly_controller', 'cross_controller']);
   // Her own interactions are hers as the port wrote them (our pregnancy menu answers sneak-use with an empty hand from a script).
   const interact = jenny.components['minecraft:interact'].interactions[0].on_interact;
   assert.ok(!JSON.stringify(interact.filters ?? {}).includes('"test":"is_sneaking","subject":"other","value":false'));

@@ -121,30 +121,74 @@ const MOVERS = {
   },
 };
 
+/**
+ * A kind's movements as bones: its labor movements, or (slowed and softened) its everyday ones, or
+ * its last ones in a miscarriage, faltering as they fade (the controller's v.misc_w fades them out).
+ * @param {string} kind
+ * @param {{ navel?: boolean, tempo?: number, amp?: number, falter?: boolean }} [how]
+ */
+function bonesOf(kind, { navel = false, tempo = 1, amp = 1, falter = false } = {}) {
+  const mover = MOVERS[kind] ?? MOVERS.baby;
+  const slow = (/** @type {string} */ e) => (tempo === 1 ? e : e.replaceAll(T, `(${T} * ${tempo.toFixed(2)})`));
+  /** @type {Record<string, unknown>} */
+  const bones = {};
+  BONES.forEach((where, i) => {
+    if (navel && where === 'front') return;
+    const bone = `${where}_kick`;
+    const side = `math.clamp(v.k_${bone}_x + 0.4, 0.15, 1.2)`;
+    const rise = `math.clamp(v.k_${bone}_y + 0.4, 0.15, 1.2)`;
+    const move = mover(where, i, side, rise);
+    let out = slow(move.out);
+    if (amp !== 1) out = `(${out}) * ${amp.toFixed(2)}`;
+    if (falter) out = `(${out}) * (0.3 + 0.7 * math.abs(math.sin(${T} * 19.0 + ${n(i * 50)})))`;
+    bones[bone] = {
+      position: [slow(move.x ?? '0.0'), slow(move.y ?? '0.0'), `-(v.k_${bone}_z + 1.0) * (${out})`],
+      ...(move.grow ? { scale: Array(3).fill(`1.0 + (${slow(move.grow)}) * ${amp === 1 ? '' : `${amp.toFixed(2)} * `}v.kick_grow`) } : {}),
+      ...(move.turn ? { rotation: [0, 0, slow(move.turn)] } : {}),
+    };
+  });
+  return bones;
+}
+
 /** Every kind's labor movements, by animation id. */
 export function birthMoveAnimations() {
   /** @type {Record<string, unknown>} */
   const out = {};
   for (const kind of Object.keys(KINDS)) {
-    const mover = MOVERS[kind] ?? MOVERS.baby;
-    /** @type {Record<string, unknown>} */
-    const bones = {};
-    /** @type {Record<string, unknown>} */
-    const navelBones = {};
-    BONES.forEach((where, i) => {
-      const bone = `${where}_kick`;
-      const side = `math.clamp(v.k_${bone}_x + 0.4, 0.15, 1.2)`;
-      const rise = `math.clamp(v.k_${bone}_y + 0.4, 0.15, 1.2)`;
-      const move = mover(where, i, side, rise);
-      bones[bone] = {
-        position: [move.x ?? '0.0', move.y ?? '0.0', `-(v.k_${bone}_z + 1.0) * (${move.out})`],
-        ...(move.grow ? { scale: Array(3).fill(`1.0 + (${move.grow}) * v.kick_grow`) } : {}),
-        ...(move.turn ? { rotation: [0, 0, move.turn] } : {}),
-      };
-      if (where !== 'front') navelBones[bone] = bones[bone];
-    });
-    out[birthMovesId(kind)] = { loop: true, bones };
-    out[birthMovesId(kind, true)] = { loop: true, bones: navelBones };
+    out[birthMovesId(kind)] = { loop: true, bones: bonesOf(kind) };
+    out[birthMovesId(kind, true)] = { loop: true, bones: bonesOf(kind, { navel: true }) };
   }
+  return out;
+}
+
+/** A kind's everyday movements (a crossbred litter's: tools/lib/crossbreed.mjs). */
+export const fetalMovesId = (/** @type {string} */ kind) => `animation.${MOD}.fetal_moves.${KINDS[kind] ? kind : 'baby'}`;
+/** A kind's last movements, in a miscarriage. */
+export const miscarriageMovesId = (/** @type {string} */ kind) => `animation.${MOD}.miscarriage_moves.${KINDS[kind] ? kind : 'baby'}`;
+/** A crossbred litter's two natures clashing: every kick at once, shaking and twisting. */
+export const CLASH_ID = `animation.${MOD}.cross_clash`;
+
+/**
+ * Every kind's everyday movements (its labor movements at a little over half the speed and three
+ * quarters of the reach), every kind's miscarriage movements (a third of the speed, half the reach,
+ * faltering) and the crossbred clash (v.clash, its pair's own rhythm: tools/lib/crossbreed.mjs).
+ */
+export function crossMoveAnimations() {
+  /** @type {Record<string, unknown>} */
+  const out = {};
+  for (const kind of Object.keys(KINDS)) {
+    out[fetalMovesId(kind)] = { loop: true, bones: bonesOf(kind, { tempo: 0.6, amp: 0.75 }) };
+    out[miscarriageMovesId(kind)] = { loop: true, bones: bonesOf(kind, { tempo: 0.35, amp: 0.5, falter: true }) };
+  }
+  /** @type {Record<string, unknown>} */
+  const clash = {};
+  BONES.forEach((where, i) => {
+    const bone = `${where}_kick`;
+    clash[bone] = {
+      position: [`0.25 * math.sin(${T} * 1900.0 + ${n(i * 72)}) * v.clash`, `0.15 * math.cos(${T} * 1500.0 + ${n(i * 40)}) * v.clash`, `-(v.k_${bone}_z + 1.0) * 0.7 * v.clash`],
+      rotation: [0, 0, `${i % 2 ? '-' : ''}22.0 * v.clash`],
+    };
+  });
+  out[CLASH_ID] = { loop: true, bones: clash };
   return out;
 }

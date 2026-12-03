@@ -2,6 +2,7 @@
 // effect's colour, so the port draws its own bottle (textures/port/impregnation_potion.png) and
 // tints the liquid with the mod's effect colours (MinepreggoMobEffects). Run: node tools/gen/potion-icons.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 import { decodePng, encodePng } from '../lib/png.mjs';
 
 const DIR = new URL('../../packs/resource/textures/port/', import.meta.url);
@@ -37,8 +38,13 @@ export function tintedIcon(/** @type {{width:number,height:number,data:Uint8Arra
   return { width: template.width, height: template.height, data };
 }
 
-const template = decodePng(new Uint8Array(readFileSync(new URL('impregnation_potion.png', DIR))));
-for (const [name, colour] of Object.entries(POTION_COLOURS)) {
-  writeFileSync(new URL(`${name}_potion.png`, DIR), encodePng(tintedIcon(template, colour)));
-  console.log(`${name}_potion.png rgb(${colour.join(',')})`);
+/** The bottle the icons are drawn from. */
+export const potionTemplate = () => decodePng(new Uint8Array(readFileSync(new URL('impregnation_potion.png', DIR))));
+
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
+  const template = potionTemplate();
+  for (const [name, colour] of Object.entries(POTION_COLOURS)) {
+    writeFileSync(new URL(`${name}_potion.png`, DIR), encodePng(tintedIcon(template, colour)));
+    console.log(`${name}_potion.png rgb(${colour.join(',')})`);
+  }
 }

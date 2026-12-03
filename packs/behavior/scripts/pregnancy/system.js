@@ -20,6 +20,7 @@ import {
 import { accelerationDays, advancePhases, babiesFromPotion, createCommonPain, gradualAccelerationSpeed, randomCraving, symptomSeverity } from './math.js';
 import { PlayerRecord, clampLevel, newPregnancy } from './state.js';
 import { stampBirth } from '../items/babies.js';
+import { crossFlourish, isCross, playerSire, stampCross } from './crossbreed.js';
 
 /** @typedef {import('@minecraft/server').Player} Player */
 /** @typedef {import('./state.js').Pregnancy} Pregnancy */
@@ -504,8 +505,9 @@ function evaluateBirth(/** @type {PlayerRecord} */ record) {
       tryHurt(record);
       const view = player.getViewDirection();
       const { x, y, z } = player.location;
-      player.dimension.spawnItem(stampBirth(new ItemStack(SPECIES[birth.baby].babyItem, 1)), { x: x + view.x * 0.4, y: y + 0.5, z: z + view.z * 0.4 });
+      player.dimension.spawnItem(stampCross(stampBirth(new ItemStack(SPECIES[birth.baby].babyItem, 1)), 'baby', playerSire(p)), { x: x + view.x * 0.4, y: y + 0.5, z: z + view.z * 0.4 });
       for (let i = 0; i < 5; i++) particle(player, 'minecraft:redstone_ore_dust_particle', 0.35);
+      if (isCross('baby', playerSire(p))) crossFlourish(player, 'baby', /** @type {string} */ (playerSire(p)), 3);
       playSound(player, 'minepreggo.player_birth');
       playSound(player, 'minepreggo.splash', 0.3);
       nextBaby(record, birth.babiesBorn + 1);
@@ -781,9 +783,10 @@ export function tickPlayer(player) {
     const pending = record.pending;
     pending.ticksLeft = (pending.ticksLeft ?? Math.max(0, pending.endTime - world.getAbsoluteTime())) - 1;
     if (pending.ticksLeft <= 0) {
-      const { amplifier, father } = pending;
+      const { amplifier, father, sire } = pending;
       record.pending = null;
       startPregnancyFromPotion(record, amplifier, father ?? 'HUMAN');
+      if (sire && record.pregnancy) record.pregnancy.sire = sire;
       record.dirty = true;
     } else if (pending.ticksLeft % 20 === 0) {
       actionbar(player, 'minepreggo.potion.impregnation.countdown', [pending.ticksLeft / 20]);
