@@ -122,7 +122,7 @@ export const KIND_OF = [
   [/spider/, 'spider'],
   [/pig|hoglin/, 'piglet'],
   [/greninja|frog|ribbit/, 'frog'],
-  [/fox|wolf|husky|lucario|lycanroc|allie|manglelie/, 'puppy'],
+  [/fox|wolf|husky|raccoon|lucario|lycanroc|allie|manglelie/, 'puppy'],
   [/(^|[_./])cat_|luna/, 'kitten'],
   [/sheep|(^|[_./])cow|goat|ram_/, 'lamb'],
   [/dragon|kobold|galath|nidoqueen|reptil/, 'dragon'],

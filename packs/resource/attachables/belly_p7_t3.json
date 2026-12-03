@@ -81,11 +81,11 @@
           "v.cw = v.contracting ? math.max(0.5, v.cw) : v.cw;",
           "v.kl = 1.0 + v.kick;",
           "v.kick_grow = 1.0;",
-          "v.kp_front_kick = v.kick_w > 0.0 ? 1.0 : 0.0;",
-          "v.kp_left_kick = v.kick_w > 0.0 ? (v.kick_shown == 0 ? 0.0 : (v.kick_shown == 1 ? 1.0 : 1.0)) : 0.0;",
-          "v.kp_right_kick = v.kick_w > 0.0 ? 1.0 : 0.0;",
-          "v.kp_top_kick = v.kick_w > 0.0 ? (v.kick_shown == 0 ? 0.0 : (v.kick_shown == 1 ? 0.0 : 1.0)) : 0.0;",
-          "v.kp_bottom_kick = v.kick_w > 0.0 ? (v.kick_shown == 0 ? 0.0 : (v.kick_shown == 1 ? 0.0 : 1.0)) : 0.0;",
+          "v.kp_front_kick = v.kick_w > 0.0 ? ((v.pose == 'prebirth' || v.pose == 'birth') ? 1.0 : 1.0) : 0.0;",
+          "v.kp_left_kick = v.kick_w > 0.0 ? ((v.pose == 'prebirth' || v.pose == 'birth') ? 1.0 : (v.kick_shown == 0 ? 0.0 : (v.kick_shown == 1 ? 1.0 : 1.0))) : 0.0;",
+          "v.kp_right_kick = v.kick_w > 0.0 ? ((v.pose == 'prebirth' || v.pose == 'birth') ? 1.0 : 1.0) : 0.0;",
+          "v.kp_top_kick = v.kick_w > 0.0 ? ((v.pose == 'prebirth' || v.pose == 'birth') ? 1.0 : (v.kick_shown == 0 ? 0.0 : (v.kick_shown == 1 ? 0.0 : 1.0))) : 0.0;",
+          "v.kp_bottom_kick = v.kick_w > 0.0 ? ((v.pose == 'prebirth' || v.pose == 'birth') ? 1.0 : (v.kick_shown == 0 ? 0.0 : (v.kick_shown == 1 ? 0.0 : 1.0))) : 0.0;",
           "v.growth_target = 0.7 * v.growth;",
           "v.belly_growth = math.abs(v.belly_growth - v.growth_target) > 0.2 ? v.growth_target : v.belly_growth + (v.growth_target - v.belly_growth) * math.min(1.0, 3.0 * math.clamp(q.delta_time, 0.0, 0.1));",
           "v.k_front_kick_x = 4.88;",
@@ -143,13 +143,19 @@
             "fetal_iii": "v.kick_w * (v.kick_shown == 2)"
           },
           {
-            "kick_i": "v.kick_w * (v.kick_shown == 0)"
+            "kick_i": "v.kick_w * (v.kick_shown == 0) * (v.pose != 'prebirth' && v.pose != 'birth')"
           },
           {
-            "kick_ii": "v.kick_w * (v.kick_shown == 1)"
+            "kick_ii": "v.kick_w * (v.kick_shown == 1) * (v.pose != 'prebirth' && v.pose != 'birth')"
           },
           {
-            "kick_iii": "v.kick_w * (v.kick_shown == 2)"
+            "kick_iii": "v.kick_w * (v.kick_shown == 2) * (v.pose != 'prebirth' && v.pose != 'birth')"
+          },
+          {
+            "birth_moves": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * !v.navel"
+          },
+          {
+            "birth_moves_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel"
           },
           {
             "navel_prebirth": "v.navel && v.pose == 'prebirth'"
@@ -180,6 +186,8 @@
         "kick_i": "animation.minepreggo.kick_i",
         "kick_ii": "animation.minepreggo.kick_ii",
         "kick_iii": "animation.minepreggo.kick_iii",
+        "birth_moves": "animation.minepreggo.birth_moves.baby",
+        "birth_moves_navel": "animation.minepreggo.birth_moves.baby_navel",
         "navel_prebirth": "animation.minepreggo.navel_prebirth",
         "navel_birth": "animation.minepreggo.navel_birth",
         "crowning_navel": "animation.minepreggo.belly_attachable.crowning_navel"

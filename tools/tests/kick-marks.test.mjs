@@ -4,6 +4,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { KINDS, PARTS, kindOf, markKicks } from '../lib/kick-marks.mjs';
+import { birthMoveAnimations, birthMovesId } from '../lib/birth-moves.mjs';
 
 const RP = new URL('../../packs/resource/', import.meta.url).pathname;
 
@@ -37,4 +38,23 @@ test('the imported bellies carry their marks', () => {
     const g = JSON.parse(readFileSync(join(RP, file), 'utf8'))['minecraft:geometry'][0];
     assert.ok(g.bones.find((/** @type {any} */ b) => b.name === bone)?.cubes?.length >= 4, `${file}: ${bone}`);
   }
+});
+
+test('every kind of baby moves its own way in labor, within its room', () => {
+  const all = /** @type {Record<string, any>} */ (birthMoveAnimations());
+  const seen = new Set();
+  for (const kind of Object.keys(KINDS)) {
+    const anim = all[birthMovesId(kind)];
+    const navel = all[birthMovesId(kind, true)];
+    assert.ok(anim?.loop && Object.keys(anim.bones).length === 5, kind);
+    assert.ok(navel && !navel.bones.front_kick && Object.keys(navel.bones).length === 4, `${kind}: a navel birth leaves the front kick to the navel`);
+    for (const [bone, ch] of Object.entries(anim.bones)) assert.ok(String(ch.position[2]).startsWith(`-(v.k_${bone}_z + 1.0) * (`), `${kind} ${bone} crosses its room`);
+    const text = JSON.stringify(anim.bones);
+    assert.ok(!seen.has(text), `${kind} moves like another kind`);
+    seen.add(text);
+  }
+  // the importers' entities play their kind's
+  const entity = (/** @type {string} */ f) => JSON.parse(readFileSync(join(RP, 'entity', f), 'utf8'))['minecraft:client_entity'].description.animations;
+  if (existsSync(join(RP, 'entity/zombie_girl.entity.json'))) assert.equal(entity('zombie_girl.entity.json').birth_moves, birthMovesId('zombie'));
+  if (existsSync(join(RP, 'entity/monster_creeper_girl.entity.json'))) assert.equal(entity('monster_creeper_girl.entity.json').birth_moves_navel, birthMovesId('creeper', true));
 });

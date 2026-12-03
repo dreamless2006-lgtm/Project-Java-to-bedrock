@@ -468,6 +468,1354 @@
           ]
         }
       }
+    },
+    "animation.minepreggo.birth_moves.baby": {
+      "loop": true,
+      "bones": {
+        "front_kick": {
+          "position": [
+            "0.0",
+            "0.0",
+            "-(v.k_front_kick_z + 1.0) * (0.7 * math.pow(math.max(0.0, math.sin(q.life_time * 60.0 + 90.0)), 2.0))"
+          ]
+        },
+        "left_kick": {
+          "position": [
+            "0.0",
+            "-math.clamp(v.k_left_kick_y + 0.4, 0.15, 1.2) * (math.mod(q.life_time * 0.25 + 0.50, 1.0) * 2.0 - 1.0)",
+            "-(v.k_left_kick_z + 1.0) * (0.6 * math.pow(math.max(0.0, math.sin(q.life_time * 70.0 + 210.0)), 3.0))"
+          ]
+        },
+        "right_kick": {
+          "position": [
+            "0.0",
+            "-math.clamp(v.k_right_kick_y + 0.4, 0.15, 1.2) * (math.mod(q.life_time * 0.25 + 1.00, 1.0) * 2.0 - 1.0)",
+            "-(v.k_right_kick_z + 1.0) * (0.6 * math.pow(math.max(0.0, math.sin(q.life_time * 70.0 + 390.0)), 3.0))"
+          ]
+        },
+        "top_kick": {
+          "position": [
+            "0.0",
+            "0.0",
+            "-(v.k_top_kick_z + 1.0) * (math.pow(math.max(0.0, math.sin(q.life_time * 150.0 + 0.0)), 8.0))"
+          ]
+        },
+        "bottom_kick": {
+          "position": [
+            "0.0",
+            "-math.clamp(v.k_bottom_kick_y + 0.4, 0.15, 1.2) * 0.5 * math.pow(math.max(0.0, math.sin(q.life_time * 40.0 + 0.0)), 2.0)",
+            "-(v.k_bottom_kick_z + 1.0) * (0.55 + 0.45 * math.pow(math.max(0.0, math.sin(q.life_time * 40.0 + 0.0)), 2.0))"
+          ]
+        }
+      }
+    },
+    "animation.minepreggo.birth_moves.baby_navel": {
+      "loop": true,
+      "bones": {
+        "left_kick": {
+          "position": [
+            "0.0",
+            "-math.clamp(v.k_left_kick_y + 0.4, 0.15, 1.2) * (math.mod(q.life_time * 0.25 + 0.50, 1.0) * 2.0 - 1.0)",
+            "-(v.k_left_kick_z + 1.0) * (0.6 * math.pow(math.max(0.0, math.sin(q.life_time * 70.0 + 210.0)), 3.0))"
+          ]
+        },
+        "right_kick": {
+          "position": [
+            "0.0",
+            "-math.clamp(v.k_right_kick_y + 0.4, 0.15, 1.2) * (math.mod(q.life_time * 0.25 + 1.00, 1.0) * 2.0 - 1.0)",
+            "-(v.k_right_kick_z + 1.0) * (0.6 * math.pow(math.max(0.0, math.sin(q.life_time * 70.0 + 390.0)), 3.0))"
+          ]
+        },
+        "top_kick": {
+          "position": [
+            "0.0",
+            "0.0",
+            "-(v.k_top_kick_z + 1.0) * (math.pow(math.max(0.0, math.sin(q.life_time * 150.0 + 0.0)), 8.0))"
+          ]
+        },
+        "bottom_kick": {
+          "position": [
+            "0.0",
+            "-math.clamp(v.k_bottom_kick_y + 0.4, 0.15, 1.2) * 0.5 * math.pow(math.max(0.0, math.sin(q.life_time * 40.0 + 0.0)), 2.0)",
+            "-(v.k_bottom_kick_z + 1.0) * (0.55 + 0.45 * math.pow(math.max(0.0, math.sin(q.life_time * 40.0 + 0.0)), 2.0))"
+          ]
+        }
+      }
+    },
+    "animation.minepreggo.birth_moves.zombie": {
+      "loop": true,
+      "bones": {
+        "front_kick": {
+          "position": [
+            "math.clamp(v.k_front_kick_x + 0.4, 0.15, 1.2) * math.sin(q.life_time * 25.0 + 0.0)",
+            "0.0",
+            "-(v.k_front_kick_z + 1.0) * (0.55 * math.pow(math.max(0.0, math.sin(q.life_time * 35.0 + 0.0)), 2.0) + 0.45 * math.pow(math.max(0.0, math.sin(q.life_time * 23.0 + 0.0)), 60.0))"
+          ]
+        },
+        "left_kick": {
+          "position": [
+            "math.clamp(v.k_left_kick_x + 0.4, 0.15, 1.2) * math.sin(q.life_time * 25.0 + 90.0)",
+            "0.0",
+            "-(v.k_left_kick_z + 1.0) * (0.55 * math.pow(math.max(0.0, math.sin(q.life_time * 35.0 + 80.0)), 2.0) + 0.45 * math.pow(math.max(0.0, math.sin(q.life_time * 23.0 + 130.0)), 60.0))"
+          ]
+        },
+        "right_kick": {
+          "position": [
+            "math.clamp(v.k_right_kick_x + 0.4, 0.15, 1.2) * math.sin(q.life_time * 25.0 + 180.0)",
+            "0.0",
+            "-(v.k_right_kick_z + 1.0) * (0.55 * math.pow(math.max(0.0, math.sin(q.life_time * 35.0 + 160.0)), 2.0) + 0.45 * math.pow(math.max(0.0, math.sin(q.life_time * 23.0 + 260.0)), 60.0))"
+          ]
+        },
+        "top_kick": {
+          "position": [
+            "0.0",
+            "0.0",
+            "-(v.k_top_kick_z + 1.0) * (0.5 * math.pow(math.max(0.0, math.sin(q.life_time * 50.0 + 200.0)), 3.0))"
+          ]
+        },
+        "bottom_kick": {
+          "position": [
+            "0.0",
+            "0.0",
+            "-(v.k_bottom_kick_z + 1.0) * (math.pow(math.max(0.0, math.sin(q.life_time * 30.0 + 0.0)), 4.0))"
+          ]
+        }
+      }
+    },
+    "animation.minepreggo.birth_moves.zombie_navel": {
+      "loop": true,
+      "bones": {
+        "left_kick": {
+          "position": [
+            "math.clamp(v.k_left_kick_x + 0.4, 0.15, 1.2) * math.sin(q.life_time * 25.0 + 90.0)",
+            "0.0",
+            "-(v.k_left_kick_z + 1.0) * (0.55 * math.pow(math.max(0.0, math.sin(q.life_time * 35.0 + 80.0)), 2.0) + 0.45 * math.pow(math.max(0.0, math.sin(q.life_time * 23.0 + 130.0)), 60.0))"
+          ]
+        },
+        "right_kick": {
+          "position": [
+            "math.clamp(v.k_right_kick_x + 0.4, 0.15, 1.2) * math.sin(q.life_time * 25.0 + 180.0)",
+            "0.0",
+            "-(v.k_right_kick_z + 1.0) * (0.55 * math.pow(math.max(0.0, math.sin(q.life_time * 35.0 + 160.0)), 2.0) + 0.45 * math.pow(math.max(0.0, math.sin(q.life_time * 23.0 + 260.0)), 60.0))"
+          ]
+        },
+        "top_kick": {
+          "position": [
+            "0.0",
+            "0.0",
+            "-(v.k_top_kick_z + 1.0) * (0.5 * math.pow(math.max(0.0, math.sin(q.life_time * 50.0 + 200.0)), 3.0))"
+          ]
+        },
+        "bottom_kick": {
+          "position": [
+            "0.0",
+            "0.0",
+            "-(v.k_bottom_kick_z + 1.0) * (math.pow(math.max(0.0, math.sin(q.life_time * 30.0 + 0.0)), 4.0))"
+          ]
+        }
+      }
+    },
+    "animation.minepreggo.birth_moves.creeper": {
+      "loop": true,
+      "bones": {
+        "front_kick": {
+          "position": [
+            "0.15 * math.pow(math.mod(q.life_time / 3.0, 1.0), 2.0) * math.sin(q.life_time * 2200.0 + 0.0)",
+            "0.0",
+            "-(v.k_front_kick_z + 1.0) * (math.pow(math.mod(q.life_time / 3.0, 1.0), 2.0))"
+          ],
+          "scale": [
+            "1.0 + (0.35 * math.pow(math.mod(q.life_time / 3.0, 1.0), 2.0)) * v.kick_grow",
+            "1.0 + (0.35 * math.pow(math.mod(q.life_time / 3.0, 1.0), 2.0)) * v.kick_grow",
+            "1.0 + (0.35 * math.pow(math.mod(q.life_time / 3.0, 1.0), 2.0)) * v.kick_grow"
+          ]
+        },
+        "left_kick": {
+          "position": [
+            "0.15 * math.pow(math.mod(q.life_time / 3.0, 1.0), 2.0) * math.sin(q.life_time * 2200.0 + 60.0)",
+            "0.0",
+            "-(v.k_left_kick_z + 1.0) * (math.pow(math.mod(q.life_time / 3.0, 1.0), 2.0))"
+          ],
+          "scale": [
+            "1.0 + (0.35 * math.pow(math.mod(q.life_time / 3.0, 1.0), 2.0)) * v.kick_grow",
+            "1.0 + (0.35 * math.pow(math.mod(q.life_time / 3.0, 1.0), 2.0)) * v.kick_grow",
+            "1.0 + (0.35 * math.pow(math.mod(q.life_time / 3.0, 1.0), 2.0)) * v.kick_grow"
+          ]
+        },
+        "right_kick": {
+          "position": [
+            "0.15 * math.pow(math.mod(q.life_time / 3.0, 1.0), 2.0) * math.sin(q.life_time * 2200.0 + 120.0)",
+            "0.0",
+            "-(v.k_right_kick_z + 1.0) * (math.pow(math.mod(q.life_time / 3.0, 1.0), 2.0))"
+          ],
+          "scale": [
+            "1.0 + (0.35 * math.pow(math.mod(q.life_time / 3.0, 1.0), 2.0)) * v.kick_grow",
+            "1.0 + (0.35 * math.pow(math.mod(q.life_time / 3.0, 1.0), 2.0)) * v.kick_grow",
+            "1.0 + (0.35 * math.pow(math.mod(q.life_time / 3.0, 1.0), 2.0)) * v.kick_grow"
+          ]
+        },
+        "top_kick": {
+          "position": [
+            "0.15 * math.pow(math.mod(q.life_time / 3.0, 1.0), 2.0) * math.sin(q.life_time * 2200.0 + 180.0)",
+            "0.0",
+            "-(v.k_top_kick_z + 1.0) * (math.pow(math.mod(q.life_time / 3.0, 1.0), 2.0))"
+          ],
+          "scale": [
+            "1.0 + (0.35 * math.pow(math.mod(q.life_time / 3.0, 1.0), 2.0)) * v.kick_grow",
+            "1.0 + (0.35 * math.pow(math.mod(q.life_time / 3.0, 1.0), 2.0)) * v.kick_grow",
+            "1.0 + (0.35 * math.pow(math.mod(q.life_time / 3.0, 1.0), 2.0)) * v.kick_grow"
+          ]
+        },
+        "bottom_kick": {
+          "position": [
+            "0.15 * math.pow(math.mod(q.life_time / 3.0, 1.0), 2.0) * math.sin(q.life_time * 2200.0 + 240.0)",
+            "0.0",
+            "-(v.k_bottom_kick_z + 1.0) * (math.pow(math.mod(q.life_time / 3.0, 1.0), 2.0))"
+          ],
+          "scale": [
+            "1.0 + (0.35 * math.pow(math.mod(q.life_time / 3.0, 1.0), 2.0)) * v.kick_grow",
+            "1.0 + (0.35 * math.pow(math.mod(q.life_time / 3.0, 1.0), 2.0)) * v.kick_grow",
+            "1.0 + (0.35 * math.pow(math.mod(q.life_time / 3.0, 1.0), 2.0)) * v.kick_grow"
+          ]
+        }
+      }
+    },
+    "animation.minepreggo.birth_moves.creeper_navel": {
+      "loop": true,
+      "bones": {
+        "left_kick": {
+          "position": [
+            "0.15 * math.pow(math.mod(q.life_time / 3.0, 1.0), 2.0) * math.sin(q.life_time * 2200.0 + 60.0)",
+            "0.0",
+            "-(v.k_left_kick_z + 1.0) * (math.pow(math.mod(q.life_time / 3.0, 1.0), 2.0))"
+          ],
+          "scale": [
+            "1.0 + (0.35 * math.pow(math.mod(q.life_time / 3.0, 1.0), 2.0)) * v.kick_grow",
+            "1.0 + (0.35 * math.pow(math.mod(q.life_time / 3.0, 1.0), 2.0)) * v.kick_grow",
+            "1.0 + (0.35 * math.pow(math.mod(q.life_time / 3.0, 1.0), 2.0)) * v.kick_grow"
+          ]
+        },
+        "right_kick": {
+          "position": [
+            "0.15 * math.pow(math.mod(q.life_time / 3.0, 1.0), 2.0) * math.sin(q.life_time * 2200.0 + 120.0)",
+            "0.0",
+            "-(v.k_right_kick_z + 1.0) * (math.pow(math.mod(q.life_time / 3.0, 1.0), 2.0))"
+          ],
+          "scale": [
+            "1.0 + (0.35 * math.pow(math.mod(q.life_time / 3.0, 1.0), 2.0)) * v.kick_grow",
+            "1.0 + (0.35 * math.pow(math.mod(q.life_time / 3.0, 1.0), 2.0)) * v.kick_grow",
+            "1.0 + (0.35 * math.pow(math.mod(q.life_time / 3.0, 1.0), 2.0)) * v.kick_grow"
+          ]
+        },
+        "top_kick": {
+          "position": [
+            "0.15 * math.pow(math.mod(q.life_time / 3.0, 1.0), 2.0) * math.sin(q.life_time * 2200.0 + 180.0)",
+            "0.0",
+            "-(v.k_top_kick_z + 1.0) * (math.pow(math.mod(q.life_time / 3.0, 1.0), 2.0))"
+          ],
+          "scale": [
+            "1.0 + (0.35 * math.pow(math.mod(q.life_time / 3.0, 1.0), 2.0)) * v.kick_grow",
+            "1.0 + (0.35 * math.pow(math.mod(q.life_time / 3.0, 1.0), 2.0)) * v.kick_grow",
+            "1.0 + (0.35 * math.pow(math.mod(q.life_time / 3.0, 1.0), 2.0)) * v.kick_grow"
+          ]
+        },
+        "bottom_kick": {
+          "position": [
+            "0.15 * math.pow(math.mod(q.life_time / 3.0, 1.0), 2.0) * math.sin(q.life_time * 2200.0 + 240.0)",
+            "0.0",
+            "-(v.k_bottom_kick_z + 1.0) * (math.pow(math.mod(q.life_time / 3.0, 1.0), 2.0))"
+          ],
+          "scale": [
+            "1.0 + (0.35 * math.pow(math.mod(q.life_time / 3.0, 1.0), 2.0)) * v.kick_grow",
+            "1.0 + (0.35 * math.pow(math.mod(q.life_time / 3.0, 1.0), 2.0)) * v.kick_grow",
+            "1.0 + (0.35 * math.pow(math.mod(q.life_time / 3.0, 1.0), 2.0)) * v.kick_grow"
+          ]
+        }
+      }
+    },
+    "animation.minepreggo.birth_moves.slime": {
+      "loop": true,
+      "bones": {
+        "front_kick": {
+          "position": [
+            "0.0",
+            "0.0",
+            "-(v.k_front_kick_z + 1.0) * (math.pow(math.abs(math.sin(q.life_time * 120.0 + 0.0)), 0.6))"
+          ],
+          "scale": [
+            "1.0 + (0.25 * (1.0 - math.pow(math.abs(math.sin(q.life_time * 120.0 + 0.0)), 0.6))) * v.kick_grow",
+            "1.0 + (0.25 * (1.0 - math.pow(math.abs(math.sin(q.life_time * 120.0 + 0.0)), 0.6))) * v.kick_grow",
+            "1.0 + (0.25 * (1.0 - math.pow(math.abs(math.sin(q.life_time * 120.0 + 0.0)), 0.6))) * v.kick_grow"
+          ]
+        },
+        "left_kick": {
+          "position": [
+            "0.0",
+            "0.0",
+            "-(v.k_left_kick_z + 1.0) * (math.pow(math.abs(math.sin(q.life_time * 120.0 + 25.0)), 0.6))"
+          ],
+          "scale": [
+            "1.0 + (0.25 * (1.0 - math.pow(math.abs(math.sin(q.life_time * 120.0 + 25.0)), 0.6))) * v.kick_grow",
+            "1.0 + (0.25 * (1.0 - math.pow(math.abs(math.sin(q.life_time * 120.0 + 25.0)), 0.6))) * v.kick_grow",
+            "1.0 + (0.25 * (1.0 - math.pow(math.abs(math.sin(q.life_time * 120.0 + 25.0)), 0.6))) * v.kick_grow"
+          ]
+        },
+        "right_kick": {
+          "position": [
+            "0.0",
+            "0.0",
+            "-(v.k_right_kick_z + 1.0) * (math.pow(math.abs(math.sin(q.life_time * 120.0 + 50.0)), 0.6))"
+          ],
+          "scale": [
+            "1.0 + (0.25 * (1.0 - math.pow(math.abs(math.sin(q.life_time * 120.0 + 50.0)), 0.6))) * v.kick_grow",
+            "1.0 + (0.25 * (1.0 - math.pow(math.abs(math.sin(q.life_time * 120.0 + 50.0)), 0.6))) * v.kick_grow",
+            "1.0 + (0.25 * (1.0 - math.pow(math.abs(math.sin(q.life_time * 120.0 + 50.0)), 0.6))) * v.kick_grow"
+          ]
+        },
+        "top_kick": {
+          "position": [
+            "0.0",
+            "0.0",
+            "-(v.k_top_kick_z + 1.0) * (math.pow(math.abs(math.sin(q.life_time * 120.0 + 75.0)), 0.6))"
+          ],
+          "scale": [
+            "1.0 + (0.25 * (1.0 - math.pow(math.abs(math.sin(q.life_time * 120.0 + 75.0)), 0.6))) * v.kick_grow",
+            "1.0 + (0.25 * (1.0 - math.pow(math.abs(math.sin(q.life_time * 120.0 + 75.0)), 0.6))) * v.kick_grow",
+            "1.0 + (0.25 * (1.0 - math.pow(math.abs(math.sin(q.life_time * 120.0 + 75.0)), 0.6))) * v.kick_grow"
+          ]
+        },
+        "bottom_kick": {
+          "position": [
+            "0.0",
+            "0.0",
+            "-(v.k_bottom_kick_z + 1.0) * (math.pow(math.abs(math.sin(q.life_time * 120.0 + 100.0)), 0.6))"
+          ],
+          "scale": [
+            "1.0 + (0.25 * (1.0 - math.pow(math.abs(math.sin(q.life_time * 120.0 + 100.0)), 0.6))) * v.kick_grow",
+            "1.0 + (0.25 * (1.0 - math.pow(math.abs(math.sin(q.life_time * 120.0 + 100.0)), 0.6))) * v.kick_grow",
+            "1.0 + (0.25 * (1.0 - math.pow(math.abs(math.sin(q.life_time * 120.0 + 100.0)), 0.6))) * v.kick_grow"
+          ]
+        }
+      }
+    },
+    "animation.minepreggo.birth_moves.slime_navel": {
+      "loop": true,
+      "bones": {
+        "left_kick": {
+          "position": [
+            "0.0",
+            "0.0",
+            "-(v.k_left_kick_z + 1.0) * (math.pow(math.abs(math.sin(q.life_time * 120.0 + 25.0)), 0.6))"
+          ],
+          "scale": [
+            "1.0 + (0.25 * (1.0 - math.pow(math.abs(math.sin(q.life_time * 120.0 + 25.0)), 0.6))) * v.kick_grow",
+            "1.0 + (0.25 * (1.0 - math.pow(math.abs(math.sin(q.life_time * 120.0 + 25.0)), 0.6))) * v.kick_grow",
+            "1.0 + (0.25 * (1.0 - math.pow(math.abs(math.sin(q.life_time * 120.0 + 25.0)), 0.6))) * v.kick_grow"
+          ]
+        },
+        "right_kick": {
+          "position": [
+            "0.0",
+            "0.0",
+            "-(v.k_right_kick_z + 1.0) * (math.pow(math.abs(math.sin(q.life_time * 120.0 + 50.0)), 0.6))"
+          ],
+          "scale": [
+            "1.0 + (0.25 * (1.0 - math.pow(math.abs(math.sin(q.life_time * 120.0 + 50.0)), 0.6))) * v.kick_grow",
+            "1.0 + (0.25 * (1.0 - math.pow(math.abs(math.sin(q.life_time * 120.0 + 50.0)), 0.6))) * v.kick_grow",
+            "1.0 + (0.25 * (1.0 - math.pow(math.abs(math.sin(q.life_time * 120.0 + 50.0)), 0.6))) * v.kick_grow"
+          ]
+        },
+        "top_kick": {
+          "position": [
+            "0.0",
+            "0.0",
+            "-(v.k_top_kick_z + 1.0) * (math.pow(math.abs(math.sin(q.life_time * 120.0 + 75.0)), 0.6))"
+          ],
+          "scale": [
+            "1.0 + (0.25 * (1.0 - math.pow(math.abs(math.sin(q.life_time * 120.0 + 75.0)), 0.6))) * v.kick_grow",
+            "1.0 + (0.25 * (1.0 - math.pow(math.abs(math.sin(q.life_time * 120.0 + 75.0)), 0.6))) * v.kick_grow",
+            "1.0 + (0.25 * (1.0 - math.pow(math.abs(math.sin(q.life_time * 120.0 + 75.0)), 0.6))) * v.kick_grow"
+          ]
+        },
+        "bottom_kick": {
+          "position": [
+            "0.0",
+            "0.0",
+            "-(v.k_bottom_kick_z + 1.0) * (math.pow(math.abs(math.sin(q.life_time * 120.0 + 100.0)), 0.6))"
+          ],
+          "scale": [
+            "1.0 + (0.25 * (1.0 - math.pow(math.abs(math.sin(q.life_time * 120.0 + 100.0)), 0.6))) * v.kick_grow",
+            "1.0 + (0.25 * (1.0 - math.pow(math.abs(math.sin(q.life_time * 120.0 + 100.0)), 0.6))) * v.kick_grow",
+            "1.0 + (0.25 * (1.0 - math.pow(math.abs(math.sin(q.life_time * 120.0 + 100.0)), 0.6))) * v.kick_grow"
+          ]
+        }
+      }
+    },
+    "animation.minepreggo.birth_moves.ender": {
+      "loop": true,
+      "bones": {
+        "front_kick": {
+          "position": [
+            "math.clamp(v.k_front_kick_x + 0.4, 0.15, 1.2) * math.sin(math.floor(q.life_time * 1.5) * 137.0)",
+            "math.clamp(v.k_front_kick_y + 0.4, 0.15, 1.2) * math.cos(math.floor(q.life_time * 1.5) * 211.0)",
+            "-(v.k_front_kick_z + 1.0) * ((math.mod(math.floor(q.life_time * 1.5), 5) == 0))"
+          ]
+        },
+        "left_kick": {
+          "position": [
+            "math.clamp(v.k_left_kick_x + 0.4, 0.15, 1.2) * math.sin(math.floor(q.life_time * 1.5) * 137.0)",
+            "math.clamp(v.k_left_kick_y + 0.4, 0.15, 1.2) * math.cos(math.floor(q.life_time * 1.5) * 211.0)",
+            "-(v.k_left_kick_z + 1.0) * ((math.mod(math.floor(q.life_time * 1.5), 5) == 1))"
+          ]
+        },
+        "right_kick": {
+          "position": [
+            "math.clamp(v.k_right_kick_x + 0.4, 0.15, 1.2) * math.sin(math.floor(q.life_time * 1.5) * 137.0)",
+            "math.clamp(v.k_right_kick_y + 0.4, 0.15, 1.2) * math.cos(math.floor(q.life_time * 1.5) * 211.0)",
+            "-(v.k_right_kick_z + 1.0) * ((math.mod(math.floor(q.life_time * 1.5), 5) == 2))"
+          ]
+        },
+        "top_kick": {
+          "position": [
+            "math.clamp(v.k_top_kick_x + 0.4, 0.15, 1.2) * math.sin(math.floor(q.life_time * 1.5) * 137.0)",
+            "math.clamp(v.k_top_kick_y + 0.4, 0.15, 1.2) * math.cos(math.floor(q.life_time * 1.5) * 211.0)",
+            "-(v.k_top_kick_z + 1.0) * ((math.mod(math.floor(q.life_time * 1.5), 5) == 3))"
+          ]
+        },
+        "bottom_kick": {
+          "position": [
+            "math.clamp(v.k_bottom_kick_x + 0.4, 0.15, 1.2) * math.sin(math.floor(q.life_time * 1.5) * 137.0)",
+            "math.clamp(v.k_bottom_kick_y + 0.4, 0.15, 1.2) * math.cos(math.floor(q.life_time * 1.5) * 211.0)",
+            "-(v.k_bottom_kick_z + 1.0) * ((math.mod(math.floor(q.life_time * 1.5), 5) == 4))"
+          ]
+        }
+      }
+    },
+    "animation.minepreggo.birth_moves.ender_navel": {
+      "loop": true,
+      "bones": {
+        "left_kick": {
+          "position": [
+            "math.clamp(v.k_left_kick_x + 0.4, 0.15, 1.2) * math.sin(math.floor(q.life_time * 1.5) * 137.0)",
+            "math.clamp(v.k_left_kick_y + 0.4, 0.15, 1.2) * math.cos(math.floor(q.life_time * 1.5) * 211.0)",
+            "-(v.k_left_kick_z + 1.0) * ((math.mod(math.floor(q.life_time * 1.5), 5) == 1))"
+          ]
+        },
+        "right_kick": {
+          "position": [
+            "math.clamp(v.k_right_kick_x + 0.4, 0.15, 1.2) * math.sin(math.floor(q.life_time * 1.5) * 137.0)",
+            "math.clamp(v.k_right_kick_y + 0.4, 0.15, 1.2) * math.cos(math.floor(q.life_time * 1.5) * 211.0)",
+            "-(v.k_right_kick_z + 1.0) * ((math.mod(math.floor(q.life_time * 1.5), 5) == 2))"
+          ]
+        },
+        "top_kick": {
+          "position": [
+            "math.clamp(v.k_top_kick_x + 0.4, 0.15, 1.2) * math.sin(math.floor(q.life_time * 1.5) * 137.0)",
+            "math.clamp(v.k_top_kick_y + 0.4, 0.15, 1.2) * math.cos(math.floor(q.life_time * 1.5) * 211.0)",
+            "-(v.k_top_kick_z + 1.0) * ((math.mod(math.floor(q.life_time * 1.5), 5) == 3))"
+          ]
+        },
+        "bottom_kick": {
+          "position": [
+            "math.clamp(v.k_bottom_kick_x + 0.4, 0.15, 1.2) * math.sin(math.floor(q.life_time * 1.5) * 137.0)",
+            "math.clamp(v.k_bottom_kick_y + 0.4, 0.15, 1.2) * math.cos(math.floor(q.life_time * 1.5) * 211.0)",
+            "-(v.k_bottom_kick_z + 1.0) * ((math.mod(math.floor(q.life_time * 1.5), 5) == 4))"
+          ]
+        }
+      }
+    },
+    "animation.minepreggo.birth_moves.skeleton": {
+      "loop": true,
+      "bones": {
+        "front_kick": {
+          "position": [
+            "0.25 * math.clamp(v.k_front_kick_x + 0.4, 0.15, 1.2) * math.sin(q.life_time * 1700.0 + 0.0) * math.pow(math.max(0.0, math.sin(q.life_time * 45.0 + 0.0)), 4.0)",
+            "0.0",
+            "-(v.k_front_kick_z + 1.0) * (math.pow(math.max(0.0, math.sin(q.life_time * 45.0 + 0.0)), 4.0) * (0.65 + 0.35 * math.sin(q.life_time * 2000.0 + 0.0)))"
+          ]
+        },
+        "left_kick": {
+          "position": [
+            "0.25 * math.clamp(v.k_left_kick_x + 0.4, 0.15, 1.2) * math.sin(q.life_time * 1700.0 + 50.0) * math.pow(math.max(0.0, math.sin(q.life_time * 45.0 + 72.0)), 4.0)",
+            "0.0",
+            "-(v.k_left_kick_z + 1.0) * (math.pow(math.max(0.0, math.sin(q.life_time * 45.0 + 72.0)), 4.0) * (0.65 + 0.35 * math.sin(q.life_time * 2000.0 + 90.0)))"
+          ]
+        },
+        "right_kick": {
+          "position": [
+            "0.25 * math.clamp(v.k_right_kick_x + 0.4, 0.15, 1.2) * math.sin(q.life_time * 1700.0 + 100.0) * math.pow(math.max(0.0, math.sin(q.life_time * 45.0 + 144.0)), 4.0)",
+            "0.0",
+            "-(v.k_right_kick_z + 1.0) * (math.pow(math.max(0.0, math.sin(q.life_time * 45.0 + 144.0)), 4.0) * (0.65 + 0.35 * math.sin(q.life_time * 2000.0 + 180.0)))"
+          ]
+        },
+        "top_kick": {
+          "position": [
+            "0.25 * math.clamp(v.k_top_kick_x + 0.4, 0.15, 1.2) * math.sin(q.life_time * 1700.0 + 150.0) * math.pow(math.max(0.0, math.sin(q.life_time * 45.0 + 216.0)), 4.0)",
+            "0.0",
+            "-(v.k_top_kick_z + 1.0) * (math.pow(math.max(0.0, math.sin(q.life_time * 45.0 + 216.0)), 4.0) * (0.65 + 0.35 * math.sin(q.life_time * 2000.0 + 270.0)))"
+          ]
+        },
+        "bottom_kick": {
+          "position": [
+            "0.25 * math.clamp(v.k_bottom_kick_x + 0.4, 0.15, 1.2) * math.sin(q.life_time * 1700.0 + 200.0) * math.pow(math.max(0.0, math.sin(q.life_time * 45.0 + 288.0)), 4.0)",
+            "0.0",
+            "-(v.k_bottom_kick_z + 1.0) * (math.pow(math.max(0.0, math.sin(q.life_time * 45.0 + 288.0)), 4.0) * (0.65 + 0.35 * math.sin(q.life_time * 2000.0 + 360.0)))"
+          ]
+        }
+      }
+    },
+    "animation.minepreggo.birth_moves.skeleton_navel": {
+      "loop": true,
+      "bones": {
+        "left_kick": {
+          "position": [
+            "0.25 * math.clamp(v.k_left_kick_x + 0.4, 0.15, 1.2) * math.sin(q.life_time * 1700.0 + 50.0) * math.pow(math.max(0.0, math.sin(q.life_time * 45.0 + 72.0)), 4.0)",
+            "0.0",
+            "-(v.k_left_kick_z + 1.0) * (math.pow(math.max(0.0, math.sin(q.life_time * 45.0 + 72.0)), 4.0) * (0.65 + 0.35 * math.sin(q.life_time * 2000.0 + 90.0)))"
+          ]
+        },
+        "right_kick": {
+          "position": [
+            "0.25 * math.clamp(v.k_right_kick_x + 0.4, 0.15, 1.2) * math.sin(q.life_time * 1700.0 + 100.0) * math.pow(math.max(0.0, math.sin(q.life_time * 45.0 + 144.0)), 4.0)",
+            "0.0",
+            "-(v.k_right_kick_z + 1.0) * (math.pow(math.max(0.0, math.sin(q.life_time * 45.0 + 144.0)), 4.0) * (0.65 + 0.35 * math.sin(q.life_time * 2000.0 + 180.0)))"
+          ]
+        },
+        "top_kick": {
+          "position": [
+            "0.25 * math.clamp(v.k_top_kick_x + 0.4, 0.15, 1.2) * math.sin(q.life_time * 1700.0 + 150.0) * math.pow(math.max(0.0, math.sin(q.life_time * 45.0 + 216.0)), 4.0)",
+            "0.0",
+            "-(v.k_top_kick_z + 1.0) * (math.pow(math.max(0.0, math.sin(q.life_time * 45.0 + 216.0)), 4.0) * (0.65 + 0.35 * math.sin(q.life_time * 2000.0 + 270.0)))"
+          ]
+        },
+        "bottom_kick": {
+          "position": [
+            "0.25 * math.clamp(v.k_bottom_kick_x + 0.4, 0.15, 1.2) * math.sin(q.life_time * 1700.0 + 200.0) * math.pow(math.max(0.0, math.sin(q.life_time * 45.0 + 288.0)), 4.0)",
+            "0.0",
+            "-(v.k_bottom_kick_z + 1.0) * (math.pow(math.max(0.0, math.sin(q.life_time * 45.0 + 288.0)), 4.0) * (0.65 + 0.35 * math.sin(q.life_time * 2000.0 + 360.0)))"
+          ]
+        }
+      }
+    },
+    "animation.minepreggo.birth_moves.goblin": {
+      "loop": true,
+      "bones": {
+        "front_kick": {
+          "position": [
+            "0.0",
+            "0.0",
+            "-(v.k_front_kick_z + 1.0) * (math.pow(math.max(0.0, math.sin(q.life_time * 60.0 + 0.0)), 3.0))"
+          ]
+        },
+        "left_kick": {
+          "position": [
+            "0.0",
+            "-math.clamp(v.k_left_kick_y + 0.4, 0.15, 1.2) * (math.mod(q.life_time * 2.00 + 0.30, 1.0) * 2.0 - 1.0) * math.pow(math.max(0.0, math.sin(q.life_time * 28.0 + 72.0)), 1.0)",
+            "-(v.k_left_kick_z + 1.0) * (math.pow(math.max(0.0, math.sin(q.life_time * 28.0 + 72.0)), 1.0) * (0.7 + 0.3 * math.pow(math.max(0.0, math.sin(q.life_time * 300.0 + 50.0)), 4.0)))"
+          ]
+        },
+        "right_kick": {
+          "position": [
+            "0.0",
+            "-math.clamp(v.k_right_kick_y + 0.4, 0.15, 1.2) * (math.mod(q.life_time * 2.00 + 0.60, 1.0) * 2.0 - 1.0) * math.pow(math.max(0.0, math.sin(q.life_time * 28.0 + 144.0)), 1.0)",
+            "-(v.k_right_kick_z + 1.0) * (math.pow(math.max(0.0, math.sin(q.life_time * 28.0 + 144.0)), 1.0) * (0.7 + 0.3 * math.pow(math.max(0.0, math.sin(q.life_time * 300.0 + 100.0)), 4.0)))"
+          ]
+        },
+        "top_kick": {
+          "position": [
+            "0.0",
+            "-math.clamp(v.k_top_kick_y + 0.4, 0.15, 1.2) * (math.mod(q.life_time * 2.00 + 0.90, 1.0) * 2.0 - 1.0) * math.pow(math.max(0.0, math.sin(q.life_time * 28.0 + 216.0)), 1.0)",
+            "-(v.k_top_kick_z + 1.0) * (math.pow(math.max(0.0, math.sin(q.life_time * 28.0 + 216.0)), 1.0) * (0.7 + 0.3 * math.pow(math.max(0.0, math.sin(q.life_time * 300.0 + 150.0)), 4.0)))"
+          ]
+        },
+        "bottom_kick": {
+          "position": [
+            "0.0",
+            "0.0",
+            "-(v.k_bottom_kick_z + 1.0) * (math.pow(math.max(0.0, math.sin(q.life_time * 60.0 + 360.0)), 3.0))"
+          ]
+        }
+      }
+    },
+    "animation.minepreggo.birth_moves.goblin_navel": {
+      "loop": true,
+      "bones": {
+        "left_kick": {
+          "position": [
+            "0.0",
+            "-math.clamp(v.k_left_kick_y + 0.4, 0.15, 1.2) * (math.mod(q.life_time * 2.00 + 0.30, 1.0) * 2.0 - 1.0) * math.pow(math.max(0.0, math.sin(q.life_time * 28.0 + 72.0)), 1.0)",
+            "-(v.k_left_kick_z + 1.0) * (math.pow(math.max(0.0, math.sin(q.life_time * 28.0 + 72.0)), 1.0) * (0.7 + 0.3 * math.pow(math.max(0.0, math.sin(q.life_time * 300.0 + 50.0)), 4.0)))"
+          ]
+        },
+        "right_kick": {
+          "position": [
+            "0.0",
+            "-math.clamp(v.k_right_kick_y + 0.4, 0.15, 1.2) * (math.mod(q.life_time * 2.00 + 0.60, 1.0) * 2.0 - 1.0) * math.pow(math.max(0.0, math.sin(q.life_time * 28.0 + 144.0)), 1.0)",
+            "-(v.k_right_kick_z + 1.0) * (math.pow(math.max(0.0, math.sin(q.life_time * 28.0 + 144.0)), 1.0) * (0.7 + 0.3 * math.pow(math.max(0.0, math.sin(q.life_time * 300.0 + 100.0)), 4.0)))"
+          ]
+        },
+        "top_kick": {
+          "position": [
+            "0.0",
+            "-math.clamp(v.k_top_kick_y + 0.4, 0.15, 1.2) * (math.mod(q.life_time * 2.00 + 0.90, 1.0) * 2.0 - 1.0) * math.pow(math.max(0.0, math.sin(q.life_time * 28.0 + 216.0)), 1.0)",
+            "-(v.k_top_kick_z + 1.0) * (math.pow(math.max(0.0, math.sin(q.life_time * 28.0 + 216.0)), 1.0) * (0.7 + 0.3 * math.pow(math.max(0.0, math.sin(q.life_time * 300.0 + 150.0)), 4.0)))"
+          ]
+        },
+        "bottom_kick": {
+          "position": [
+            "0.0",
+            "0.0",
+            "-(v.k_bottom_kick_z + 1.0) * (math.pow(math.max(0.0, math.sin(q.life_time * 60.0 + 360.0)), 3.0))"
+          ]
+        }
+      }
+    },
+    "animation.minepreggo.birth_moves.bunny": {
+      "loop": true,
+      "bones": {
+        "front_kick": {
+          "position": [
+            "0.0",
+            "0.0",
+            "-(v.k_front_kick_z + 1.0) * (0.4 * math.pow(math.max(0.0, math.sin(q.life_time * 40.0 + 0.0)), 2.0))"
+          ]
+        },
+        "left_kick": {
+          "position": [
+            "0.0",
+            "0.0",
+            "-(v.k_left_kick_z + 1.0) * (math.min(1.0, math.pow(math.max(0.0, math.sin(q.life_time * 70.0 + 40.0)), 24.0) + math.pow(math.max(0.0, math.sin(q.life_time * 70.0 + 18.0)), 24.0)))"
+          ]
+        },
+        "right_kick": {
+          "position": [
+            "0.0",
+            "0.0",
+            "-(v.k_right_kick_z + 1.0) * (math.min(1.0, math.pow(math.max(0.0, math.sin(q.life_time * 70.0 + 80.0)), 24.0) + math.pow(math.max(0.0, math.sin(q.life_time * 70.0 + 58.0)), 24.0)))"
+          ]
+        },
+        "top_kick": {
+          "position": [
+            "0.0",
+            "0.0",
+            "-(v.k_top_kick_z + 1.0) * (math.min(1.0, math.pow(math.max(0.0, math.sin(q.life_time * 70.0 + 120.0)), 24.0) + math.pow(math.max(0.0, math.sin(q.life_time * 70.0 + 98.0)), 24.0)))"
+          ]
+        },
+        "bottom_kick": {
+          "position": [
+            "0.0",
+            "0.0",
+            "-(v.k_bottom_kick_z + 1.0) * (0.4 * math.pow(math.max(0.0, math.sin(q.life_time * 40.0 + 360.0)), 2.0))"
+          ]
+        }
+      }
+    },
+    "animation.minepreggo.birth_moves.bunny_navel": {
+      "loop": true,
+      "bones": {
+        "left_kick": {
+          "position": [
+            "0.0",
+            "0.0",
+            "-(v.k_left_kick_z + 1.0) * (math.min(1.0, math.pow(math.max(0.0, math.sin(q.life_time * 70.0 + 40.0)), 24.0) + math.pow(math.max(0.0, math.sin(q.life_time * 70.0 + 18.0)), 24.0)))"
+          ]
+        },
+        "right_kick": {
+          "position": [
+            "0.0",
+            "0.0",
+            "-(v.k_right_kick_z + 1.0) * (math.min(1.0, math.pow(math.max(0.0, math.sin(q.life_time * 70.0 + 80.0)), 24.0) + math.pow(math.max(0.0, math.sin(q.life_time * 70.0 + 58.0)), 24.0)))"
+          ]
+        },
+        "top_kick": {
+          "position": [
+            "0.0",
+            "0.0",
+            "-(v.k_top_kick_z + 1.0) * (math.min(1.0, math.pow(math.max(0.0, math.sin(q.life_time * 70.0 + 120.0)), 24.0) + math.pow(math.max(0.0, math.sin(q.life_time * 70.0 + 98.0)), 24.0)))"
+          ]
+        },
+        "bottom_kick": {
+          "position": [
+            "0.0",
+            "0.0",
+            "-(v.k_bottom_kick_z + 1.0) * (0.4 * math.pow(math.max(0.0, math.sin(q.life_time * 40.0 + 360.0)), 2.0))"
+          ]
+        }
+      }
+    },
+    "animation.minepreggo.birth_moves.spider": {
+      "loop": true,
+      "bones": {
+        "front_kick": {
+          "position": [
+            "0.5 * math.clamp(v.k_front_kick_x + 0.4, 0.15, 1.2) * math.sin(q.life_time * 900.0 + 0.0)",
+            "0.0",
+            "-(v.k_front_kick_z + 1.0) * (math.clamp(1.0 - math.abs(math.mod(q.life_time * 8.0, 5.0) - 0) * 1.5, 0.0, 1.0))"
+          ]
+        },
+        "left_kick": {
+          "position": [
+            "0.5 * math.clamp(v.k_left_kick_x + 0.4, 0.15, 1.2) * math.sin(q.life_time * 900.0 + 70.0)",
+            "0.0",
+            "-(v.k_left_kick_z + 1.0) * (math.clamp(1.0 - math.abs(math.mod(q.life_time * 8.0, 5.0) - 1) * 1.5, 0.0, 1.0))"
+          ]
+        },
+        "right_kick": {
+          "position": [
+            "0.5 * math.clamp(v.k_right_kick_x + 0.4, 0.15, 1.2) * math.sin(q.life_time * 900.0 + 140.0)",
+            "0.0",
+            "-(v.k_right_kick_z + 1.0) * (math.clamp(1.0 - math.abs(math.mod(q.life_time * 8.0, 5.0) - 2) * 1.5, 0.0, 1.0))"
+          ]
+        },
+        "top_kick": {
+          "position": [
+            "0.5 * math.clamp(v.k_top_kick_x + 0.4, 0.15, 1.2) * math.sin(q.life_time * 900.0 + 210.0)",
+            "0.0",
+            "-(v.k_top_kick_z + 1.0) * (math.clamp(1.0 - math.abs(math.mod(q.life_time * 8.0, 5.0) - 3) * 1.5, 0.0, 1.0))"
+          ]
+        },
+        "bottom_kick": {
+          "position": [
+            "0.5 * math.clamp(v.k_bottom_kick_x + 0.4, 0.15, 1.2) * math.sin(q.life_time * 900.0 + 280.0)",
+            "0.0",
+            "-(v.k_bottom_kick_z + 1.0) * (math.clamp(1.0 - math.abs(math.mod(q.life_time * 8.0, 5.0) - 4) * 1.5, 0.0, 1.0))"
+          ]
+        }
+      }
+    },
+    "animation.minepreggo.birth_moves.spider_navel": {
+      "loop": true,
+      "bones": {
+        "left_kick": {
+          "position": [
+            "0.5 * math.clamp(v.k_left_kick_x + 0.4, 0.15, 1.2) * math.sin(q.life_time * 900.0 + 70.0)",
+            "0.0",
+            "-(v.k_left_kick_z + 1.0) * (math.clamp(1.0 - math.abs(math.mod(q.life_time * 8.0, 5.0) - 1) * 1.5, 0.0, 1.0))"
+          ]
+        },
+        "right_kick": {
+          "position": [
+            "0.5 * math.clamp(v.k_right_kick_x + 0.4, 0.15, 1.2) * math.sin(q.life_time * 900.0 + 140.0)",
+            "0.0",
+            "-(v.k_right_kick_z + 1.0) * (math.clamp(1.0 - math.abs(math.mod(q.life_time * 8.0, 5.0) - 2) * 1.5, 0.0, 1.0))"
+          ]
+        },
+        "top_kick": {
+          "position": [
+            "0.5 * math.clamp(v.k_top_kick_x + 0.4, 0.15, 1.2) * math.sin(q.life_time * 900.0 + 210.0)",
+            "0.0",
+            "-(v.k_top_kick_z + 1.0) * (math.clamp(1.0 - math.abs(math.mod(q.life_time * 8.0, 5.0) - 3) * 1.5, 0.0, 1.0))"
+          ]
+        },
+        "bottom_kick": {
+          "position": [
+            "0.5 * math.clamp(v.k_bottom_kick_x + 0.4, 0.15, 1.2) * math.sin(q.life_time * 900.0 + 280.0)",
+            "0.0",
+            "-(v.k_bottom_kick_z + 1.0) * (math.clamp(1.0 - math.abs(math.mod(q.life_time * 8.0, 5.0) - 4) * 1.5, 0.0, 1.0))"
+          ]
+        }
+      }
+    },
+    "animation.minepreggo.birth_moves.piglet": {
+      "loop": true,
+      "bones": {
+        "front_kick": {
+          "position": [
+            "0.6 * math.clamp(v.k_front_kick_x + 0.4, 0.15, 1.2) * math.sin(q.life_time * 400.0)",
+            "0.0",
+            "-(v.k_front_kick_z + 1.0) * (0.5 + 0.5 * math.pow(math.max(0.0, math.sin(q.life_time * 80.0 + 0.0)), 2.0))"
+          ]
+        },
+        "left_kick": {
+          "position": [
+            "0.0",
+            "0.0",
+            "-(v.k_left_kick_z + 1.0) * (0.6 * math.pow(math.max(0.0, math.sin(q.life_time * 240.0 + 90.0)), 4.0))"
+          ]
+        },
+        "right_kick": {
+          "position": [
+            "0.0",
+            "0.0",
+            "-(v.k_right_kick_z + 1.0) * (0.6 * math.pow(math.max(0.0, math.sin(q.life_time * 240.0 + 180.0)), 4.0))"
+          ]
+        },
+        "top_kick": {
+          "position": [
+            "0.0",
+            "0.0",
+            "-(v.k_top_kick_z + 1.0) * (0.6 * math.pow(math.max(0.0, math.sin(q.life_time * 240.0 + 270.0)), 4.0))"
+          ]
+        },
+        "bottom_kick": {
+          "position": [
+            "0.6 * math.clamp(v.k_bottom_kick_x + 0.4, 0.15, 1.2) * math.sin(q.life_time * 400.0)",
+            "0.0",
+            "-(v.k_bottom_kick_z + 1.0) * (0.5 + 0.5 * math.pow(math.max(0.0, math.sin(q.life_time * 80.0 + 360.0)), 2.0))"
+          ]
+        }
+      }
+    },
+    "animation.minepreggo.birth_moves.piglet_navel": {
+      "loop": true,
+      "bones": {
+        "left_kick": {
+          "position": [
+            "0.0",
+            "0.0",
+            "-(v.k_left_kick_z + 1.0) * (0.6 * math.pow(math.max(0.0, math.sin(q.life_time * 240.0 + 90.0)), 4.0))"
+          ]
+        },
+        "right_kick": {
+          "position": [
+            "0.0",
+            "0.0",
+            "-(v.k_right_kick_z + 1.0) * (0.6 * math.pow(math.max(0.0, math.sin(q.life_time * 240.0 + 180.0)), 4.0))"
+          ]
+        },
+        "top_kick": {
+          "position": [
+            "0.0",
+            "0.0",
+            "-(v.k_top_kick_z + 1.0) * (0.6 * math.pow(math.max(0.0, math.sin(q.life_time * 240.0 + 270.0)), 4.0))"
+          ]
+        },
+        "bottom_kick": {
+          "position": [
+            "0.6 * math.clamp(v.k_bottom_kick_x + 0.4, 0.15, 1.2) * math.sin(q.life_time * 400.0)",
+            "0.0",
+            "-(v.k_bottom_kick_z + 1.0) * (0.5 + 0.5 * math.pow(math.max(0.0, math.sin(q.life_time * 80.0 + 360.0)), 2.0))"
+          ]
+        }
+      }
+    },
+    "animation.minepreggo.birth_moves.frog": {
+      "loop": true,
+      "bones": {
+        "front_kick": {
+          "position": [
+            "0.0",
+            "math.clamp(v.k_front_kick_y + 0.4, 0.15, 1.2) * (math.mod(q.life_time / 1.2, 1.0) * 2.0 - 1.0) * (math.mod(math.floor(q.life_time / 1.2), 5) == 0)",
+            "-(v.k_front_kick_z + 1.0) * ((math.mod(math.floor(q.life_time / 1.2), 5) == 0) * math.sin(math.mod(q.life_time / 1.2, 1.0) * 180.0))"
+          ]
+        },
+        "left_kick": {
+          "position": [
+            "0.0",
+            "math.clamp(v.k_left_kick_y + 0.4, 0.15, 1.2) * (math.mod(q.life_time / 1.2, 1.0) * 2.0 - 1.0) * (math.mod(math.floor(q.life_time / 1.2), 5) == 3)",
+            "-(v.k_left_kick_z + 1.0) * ((math.mod(math.floor(q.life_time / 1.2), 5) == 3) * math.sin(math.mod(q.life_time / 1.2, 1.0) * 180.0))"
+          ]
+        },
+        "right_kick": {
+          "position": [
+            "0.0",
+            "math.clamp(v.k_right_kick_y + 0.4, 0.15, 1.2) * (math.mod(q.life_time / 1.2, 1.0) * 2.0 - 1.0) * (math.mod(math.floor(q.life_time / 1.2), 5) == 1)",
+            "-(v.k_right_kick_z + 1.0) * ((math.mod(math.floor(q.life_time / 1.2), 5) == 1) * math.sin(math.mod(q.life_time / 1.2, 1.0) * 180.0))"
+          ]
+        },
+        "top_kick": {
+          "position": [
+            "0.0",
+            "math.clamp(v.k_top_kick_y + 0.4, 0.15, 1.2) * (math.mod(q.life_time / 1.2, 1.0) * 2.0 - 1.0) * (math.mod(math.floor(q.life_time / 1.2), 5) == 4)",
+            "-(v.k_top_kick_z + 1.0) * ((math.mod(math.floor(q.life_time / 1.2), 5) == 4) * math.sin(math.mod(q.life_time / 1.2, 1.0) * 180.0))"
+          ]
+        },
+        "bottom_kick": {
+          "position": [
+            "0.0",
+            "math.clamp(v.k_bottom_kick_y + 0.4, 0.15, 1.2) * (math.mod(q.life_time / 1.2, 1.0) * 2.0 - 1.0) * (math.mod(math.floor(q.life_time / 1.2), 5) == 2)",
+            "-(v.k_bottom_kick_z + 1.0) * ((math.mod(math.floor(q.life_time / 1.2), 5) == 2) * math.sin(math.mod(q.life_time / 1.2, 1.0) * 180.0))"
+          ]
+        }
+      }
+    },
+    "animation.minepreggo.birth_moves.frog_navel": {
+      "loop": true,
+      "bones": {
+        "left_kick": {
+          "position": [
+            "0.0",
+            "math.clamp(v.k_left_kick_y + 0.4, 0.15, 1.2) * (math.mod(q.life_time / 1.2, 1.0) * 2.0 - 1.0) * (math.mod(math.floor(q.life_time / 1.2), 5) == 3)",
+            "-(v.k_left_kick_z + 1.0) * ((math.mod(math.floor(q.life_time / 1.2), 5) == 3) * math.sin(math.mod(q.life_time / 1.2, 1.0) * 180.0))"
+          ]
+        },
+        "right_kick": {
+          "position": [
+            "0.0",
+            "math.clamp(v.k_right_kick_y + 0.4, 0.15, 1.2) * (math.mod(q.life_time / 1.2, 1.0) * 2.0 - 1.0) * (math.mod(math.floor(q.life_time / 1.2), 5) == 1)",
+            "-(v.k_right_kick_z + 1.0) * ((math.mod(math.floor(q.life_time / 1.2), 5) == 1) * math.sin(math.mod(q.life_time / 1.2, 1.0) * 180.0))"
+          ]
+        },
+        "top_kick": {
+          "position": [
+            "0.0",
+            "math.clamp(v.k_top_kick_y + 0.4, 0.15, 1.2) * (math.mod(q.life_time / 1.2, 1.0) * 2.0 - 1.0) * (math.mod(math.floor(q.life_time / 1.2), 5) == 4)",
+            "-(v.k_top_kick_z + 1.0) * ((math.mod(math.floor(q.life_time / 1.2), 5) == 4) * math.sin(math.mod(q.life_time / 1.2, 1.0) * 180.0))"
+          ]
+        },
+        "bottom_kick": {
+          "position": [
+            "0.0",
+            "math.clamp(v.k_bottom_kick_y + 0.4, 0.15, 1.2) * (math.mod(q.life_time / 1.2, 1.0) * 2.0 - 1.0) * (math.mod(math.floor(q.life_time / 1.2), 5) == 2)",
+            "-(v.k_bottom_kick_z + 1.0) * ((math.mod(math.floor(q.life_time / 1.2), 5) == 2) * math.sin(math.mod(q.life_time / 1.2, 1.0) * 180.0))"
+          ]
+        }
+      }
+    },
+    "animation.minepreggo.birth_moves.puppy": {
+      "loop": true,
+      "bones": {
+        "front_kick": {
+          "position": [
+            "0.5 * math.clamp(v.k_front_kick_x + 0.4, 0.15, 1.2) * math.sin(q.life_time * 90.0 + 0.0)",
+            "0.0",
+            "-(v.k_front_kick_z + 1.0) * (0.7 * math.pow(math.max(0.0, math.sin(q.life_time * 70.0 + 0.0)), 2.0))"
+          ]
+        },
+        "left_kick": {
+          "position": [
+            "0.0",
+            "-math.clamp(v.k_left_kick_y + 0.4, 0.15, 1.2) * (math.mod(q.life_time * 3.00 + 0.50, 1.0) * 2.0 - 1.0)",
+            "-(v.k_left_kick_z + 1.0) * (0.8 * math.pow(math.max(0.0, math.sin(q.life_time * 360.0 + 30.0)), 3.0))"
+          ]
+        },
+        "right_kick": {
+          "position": [
+            "0.0",
+            "-math.clamp(v.k_right_kick_y + 0.4, 0.15, 1.2) * (math.mod(q.life_time * 3.00 + 1.00, 1.0) * 2.0 - 1.0)",
+            "-(v.k_right_kick_z + 1.0) * (0.8 * math.pow(math.max(0.0, math.sin(q.life_time * 360.0 + 240.0)), 3.0))"
+          ]
+        },
+        "top_kick": {
+          "position": [
+            "0.0",
+            "-math.clamp(v.k_top_kick_y + 0.4, 0.15, 1.2) * (math.mod(q.life_time * 3.00 + 1.50, 1.0) * 2.0 - 1.0)",
+            "-(v.k_top_kick_z + 1.0) * (0.8 * math.pow(math.max(0.0, math.sin(q.life_time * 360.0 + 90.0)), 3.0))"
+          ]
+        },
+        "bottom_kick": {
+          "position": [
+            "0.5 * math.clamp(v.k_bottom_kick_x + 0.4, 0.15, 1.2) * math.sin(q.life_time * 90.0 + 160.0)",
+            "0.0",
+            "-(v.k_bottom_kick_z + 1.0) * (0.7 * math.pow(math.max(0.0, math.sin(q.life_time * 70.0 + 480.0)), 2.0))"
+          ]
+        }
+      }
+    },
+    "animation.minepreggo.birth_moves.puppy_navel": {
+      "loop": true,
+      "bones": {
+        "left_kick": {
+          "position": [
+            "0.0",
+            "-math.clamp(v.k_left_kick_y + 0.4, 0.15, 1.2) * (math.mod(q.life_time * 3.00 + 0.50, 1.0) * 2.0 - 1.0)",
+            "-(v.k_left_kick_z + 1.0) * (0.8 * math.pow(math.max(0.0, math.sin(q.life_time * 360.0 + 30.0)), 3.0))"
+          ]
+        },
+        "right_kick": {
+          "position": [
+            "0.0",
+            "-math.clamp(v.k_right_kick_y + 0.4, 0.15, 1.2) * (math.mod(q.life_time * 3.00 + 1.00, 1.0) * 2.0 - 1.0)",
+            "-(v.k_right_kick_z + 1.0) * (0.8 * math.pow(math.max(0.0, math.sin(q.life_time * 360.0 + 240.0)), 3.0))"
+          ]
+        },
+        "top_kick": {
+          "position": [
+            "0.0",
+            "-math.clamp(v.k_top_kick_y + 0.4, 0.15, 1.2) * (math.mod(q.life_time * 3.00 + 1.50, 1.0) * 2.0 - 1.0)",
+            "-(v.k_top_kick_z + 1.0) * (0.8 * math.pow(math.max(0.0, math.sin(q.life_time * 360.0 + 90.0)), 3.0))"
+          ]
+        },
+        "bottom_kick": {
+          "position": [
+            "0.5 * math.clamp(v.k_bottom_kick_x + 0.4, 0.15, 1.2) * math.sin(q.life_time * 90.0 + 160.0)",
+            "0.0",
+            "-(v.k_bottom_kick_z + 1.0) * (0.7 * math.pow(math.max(0.0, math.sin(q.life_time * 70.0 + 480.0)), 2.0))"
+          ]
+        }
+      }
+    },
+    "animation.minepreggo.birth_moves.kitten": {
+      "loop": true,
+      "bones": {
+        "front_kick": {
+          "position": [
+            "0.0",
+            "0.0",
+            "-(v.k_front_kick_z + 1.0) * (0.8 * math.pow(math.max(0.0, math.sin(q.life_time * 25.0 + 0.0)), 1.0))"
+          ]
+        },
+        "left_kick": {
+          "position": [
+            "0.0",
+            "0.0",
+            "-(v.k_left_kick_z + 1.0) * (math.pow(math.max(0.0, math.sin(q.life_time * 110.0 + 0.0)), 2.0))"
+          ]
+        },
+        "right_kick": {
+          "position": [
+            "0.0",
+            "0.0",
+            "-(v.k_right_kick_z + 1.0) * (math.pow(math.max(0.0, math.sin(q.life_time * 110.0 + 180.0)), 2.0))"
+          ]
+        },
+        "top_kick": {
+          "position": [
+            "math.clamp(v.k_top_kick_x + 0.4, 0.15, 1.2) * math.sin(q.life_time * 40.0)",
+            "0.0",
+            "-(v.k_top_kick_z + 1.0) * (0.5 * math.pow(math.max(0.0, math.sin(q.life_time * 60.0 + 90.0)), 2.0))"
+          ]
+        },
+        "bottom_kick": {
+          "position": [
+            "0.0",
+            "0.0",
+            "-(v.k_bottom_kick_z + 1.0) * (0.6 * math.pow(math.max(0.0, math.sin(q.life_time * 35.0 + 200.0)), 2.0))"
+          ]
+        }
+      }
+    },
+    "animation.minepreggo.birth_moves.kitten_navel": {
+      "loop": true,
+      "bones": {
+        "left_kick": {
+          "position": [
+            "0.0",
+            "0.0",
+            "-(v.k_left_kick_z + 1.0) * (math.pow(math.max(0.0, math.sin(q.life_time * 110.0 + 0.0)), 2.0))"
+          ]
+        },
+        "right_kick": {
+          "position": [
+            "0.0",
+            "0.0",
+            "-(v.k_right_kick_z + 1.0) * (math.pow(math.max(0.0, math.sin(q.life_time * 110.0 + 180.0)), 2.0))"
+          ]
+        },
+        "top_kick": {
+          "position": [
+            "math.clamp(v.k_top_kick_x + 0.4, 0.15, 1.2) * math.sin(q.life_time * 40.0)",
+            "0.0",
+            "-(v.k_top_kick_z + 1.0) * (0.5 * math.pow(math.max(0.0, math.sin(q.life_time * 60.0 + 90.0)), 2.0))"
+          ]
+        },
+        "bottom_kick": {
+          "position": [
+            "0.0",
+            "0.0",
+            "-(v.k_bottom_kick_z + 1.0) * (0.6 * math.pow(math.max(0.0, math.sin(q.life_time * 35.0 + 200.0)), 2.0))"
+          ]
+        }
+      }
+    },
+    "animation.minepreggo.birth_moves.lamb": {
+      "loop": true,
+      "bones": {
+        "front_kick": {
+          "position": [
+            "0.0",
+            "0.0",
+            "-(v.k_front_kick_z + 1.0) * (math.pow(math.max(0.0, math.sin(q.life_time * 55.0 + 0.0)), 10.0) - 0.15 * math.pow(math.max(0.0, math.sin(q.life_time * 55.0 + -40.0)), 4.0))"
+          ]
+        },
+        "left_kick": {
+          "position": [
+            "0.0",
+            "0.0",
+            "-(v.k_left_kick_z + 1.0) * (math.pow(math.max(0.0, math.sin(q.life_time * 130.0 + 90.0)), 6.0))"
+          ]
+        },
+        "right_kick": {
+          "position": [
+            "0.0",
+            "0.0",
+            "-(v.k_right_kick_z + 1.0) * (math.pow(math.max(0.0, math.sin(q.life_time * 130.0 + 90.0)), 6.0))"
+          ]
+        },
+        "top_kick": {
+          "position": [
+            "0.0",
+            "0.0",
+            "-(v.k_top_kick_z + 1.0) * (math.pow(math.max(0.0, math.sin(q.life_time * 130.0 + 90.0)), 6.0))"
+          ]
+        },
+        "bottom_kick": {
+          "position": [
+            "0.0",
+            "0.0",
+            "-(v.k_bottom_kick_z + 1.0) * (math.pow(math.max(0.0, math.sin(q.life_time * 55.0 + 400.0)), 10.0) - 0.15 * math.pow(math.max(0.0, math.sin(q.life_time * 55.0 + 360.0)), 4.0))"
+          ]
+        }
+      }
+    },
+    "animation.minepreggo.birth_moves.lamb_navel": {
+      "loop": true,
+      "bones": {
+        "left_kick": {
+          "position": [
+            "0.0",
+            "0.0",
+            "-(v.k_left_kick_z + 1.0) * (math.pow(math.max(0.0, math.sin(q.life_time * 130.0 + 90.0)), 6.0))"
+          ]
+        },
+        "right_kick": {
+          "position": [
+            "0.0",
+            "0.0",
+            "-(v.k_right_kick_z + 1.0) * (math.pow(math.max(0.0, math.sin(q.life_time * 130.0 + 90.0)), 6.0))"
+          ]
+        },
+        "top_kick": {
+          "position": [
+            "0.0",
+            "0.0",
+            "-(v.k_top_kick_z + 1.0) * (math.pow(math.max(0.0, math.sin(q.life_time * 130.0 + 90.0)), 6.0))"
+          ]
+        },
+        "bottom_kick": {
+          "position": [
+            "0.0",
+            "0.0",
+            "-(v.k_bottom_kick_z + 1.0) * (math.pow(math.max(0.0, math.sin(q.life_time * 55.0 + 400.0)), 10.0) - 0.15 * math.pow(math.max(0.0, math.sin(q.life_time * 55.0 + 360.0)), 4.0))"
+          ]
+        }
+      }
+    },
+    "animation.minepreggo.birth_moves.dragon": {
+      "loop": true,
+      "bones": {
+        "front_kick": {
+          "position": [
+            "math.clamp(v.k_front_kick_x + 0.4, 0.15, 1.2) * math.cos(q.life_time * 45.0 - 0.0)",
+            "0.0",
+            "-(v.k_front_kick_z + 1.0) * (math.pow(math.max(0.0, math.sin(q.life_time * 45.0 - 0.0)), 2.0))"
+          ],
+          "scale": [
+            "1.0 + (0.2 * math.pow(math.max(0.0, math.sin(q.life_time * 45.0 - 0.0)), 2.0)) * v.kick_grow",
+            "1.0 + (0.2 * math.pow(math.max(0.0, math.sin(q.life_time * 45.0 - 0.0)), 2.0)) * v.kick_grow",
+            "1.0 + (0.2 * math.pow(math.max(0.0, math.sin(q.life_time * 45.0 - 0.0)), 2.0)) * v.kick_grow"
+          ],
+          "rotation": [
+            0,
+            0,
+            "25.0 * math.sin(q.life_time * 45.0 - 0.0)"
+          ]
+        },
+        "left_kick": {
+          "position": [
+            "math.clamp(v.k_left_kick_x + 0.4, 0.15, 1.2) * math.cos(q.life_time * 45.0 - 72.0)",
+            "0.0",
+            "-(v.k_left_kick_z + 1.0) * (math.pow(math.max(0.0, math.sin(q.life_time * 45.0 - 72.0)), 2.0))"
+          ],
+          "scale": [
+            "1.0 + (0.2 * math.pow(math.max(0.0, math.sin(q.life_time * 45.0 - 72.0)), 2.0)) * v.kick_grow",
+            "1.0 + (0.2 * math.pow(math.max(0.0, math.sin(q.life_time * 45.0 - 72.0)), 2.0)) * v.kick_grow",
+            "1.0 + (0.2 * math.pow(math.max(0.0, math.sin(q.life_time * 45.0 - 72.0)), 2.0)) * v.kick_grow"
+          ],
+          "rotation": [
+            0,
+            0,
+            "25.0 * math.sin(q.life_time * 45.0 - 72.0)"
+          ]
+        },
+        "right_kick": {
+          "position": [
+            "math.clamp(v.k_right_kick_x + 0.4, 0.15, 1.2) * math.cos(q.life_time * 45.0 - 144.0)",
+            "0.0",
+            "-(v.k_right_kick_z + 1.0) * (math.pow(math.max(0.0, math.sin(q.life_time * 45.0 - 144.0)), 2.0))"
+          ],
+          "scale": [
+            "1.0 + (0.2 * math.pow(math.max(0.0, math.sin(q.life_time * 45.0 - 144.0)), 2.0)) * v.kick_grow",
+            "1.0 + (0.2 * math.pow(math.max(0.0, math.sin(q.life_time * 45.0 - 144.0)), 2.0)) * v.kick_grow",
+            "1.0 + (0.2 * math.pow(math.max(0.0, math.sin(q.life_time * 45.0 - 144.0)), 2.0)) * v.kick_grow"
+          ],
+          "rotation": [
+            0,
+            0,
+            "25.0 * math.sin(q.life_time * 45.0 - 144.0)"
+          ]
+        },
+        "top_kick": {
+          "position": [
+            "math.clamp(v.k_top_kick_x + 0.4, 0.15, 1.2) * math.cos(q.life_time * 45.0 - 216.0)",
+            "0.0",
+            "-(v.k_top_kick_z + 1.0) * (math.pow(math.max(0.0, math.sin(q.life_time * 45.0 - 216.0)), 2.0))"
+          ],
+          "scale": [
+            "1.0 + (0.2 * math.pow(math.max(0.0, math.sin(q.life_time * 45.0 - 216.0)), 2.0)) * v.kick_grow",
+            "1.0 + (0.2 * math.pow(math.max(0.0, math.sin(q.life_time * 45.0 - 216.0)), 2.0)) * v.kick_grow",
+            "1.0 + (0.2 * math.pow(math.max(0.0, math.sin(q.life_time * 45.0 - 216.0)), 2.0)) * v.kick_grow"
+          ],
+          "rotation": [
+            0,
+            0,
+            "25.0 * math.sin(q.life_time * 45.0 - 216.0)"
+          ]
+        },
+        "bottom_kick": {
+          "position": [
+            "math.clamp(v.k_bottom_kick_x + 0.4, 0.15, 1.2) * math.cos(q.life_time * 45.0 - 288.0)",
+            "0.0",
+            "-(v.k_bottom_kick_z + 1.0) * (math.pow(math.max(0.0, math.sin(q.life_time * 45.0 - 288.0)), 2.0))"
+          ],
+          "scale": [
+            "1.0 + (0.2 * math.pow(math.max(0.0, math.sin(q.life_time * 45.0 - 288.0)), 2.0)) * v.kick_grow",
+            "1.0 + (0.2 * math.pow(math.max(0.0, math.sin(q.life_time * 45.0 - 288.0)), 2.0)) * v.kick_grow",
+            "1.0 + (0.2 * math.pow(math.max(0.0, math.sin(q.life_time * 45.0 - 288.0)), 2.0)) * v.kick_grow"
+          ],
+          "rotation": [
+            0,
+            0,
+            "25.0 * math.sin(q.life_time * 45.0 - 288.0)"
+          ]
+        }
+      }
+    },
+    "animation.minepreggo.birth_moves.dragon_navel": {
+      "loop": true,
+      "bones": {
+        "left_kick": {
+          "position": [
+            "math.clamp(v.k_left_kick_x + 0.4, 0.15, 1.2) * math.cos(q.life_time * 45.0 - 72.0)",
+            "0.0",
+            "-(v.k_left_kick_z + 1.0) * (math.pow(math.max(0.0, math.sin(q.life_time * 45.0 - 72.0)), 2.0))"
+          ],
+          "scale": [
+            "1.0 + (0.2 * math.pow(math.max(0.0, math.sin(q.life_time * 45.0 - 72.0)), 2.0)) * v.kick_grow",
+            "1.0 + (0.2 * math.pow(math.max(0.0, math.sin(q.life_time * 45.0 - 72.0)), 2.0)) * v.kick_grow",
+            "1.0 + (0.2 * math.pow(math.max(0.0, math.sin(q.life_time * 45.0 - 72.0)), 2.0)) * v.kick_grow"
+          ],
+          "rotation": [
+            0,
+            0,
+            "25.0 * math.sin(q.life_time * 45.0 - 72.0)"
+          ]
+        },
+        "right_kick": {
+          "position": [
+            "math.clamp(v.k_right_kick_x + 0.4, 0.15, 1.2) * math.cos(q.life_time * 45.0 - 144.0)",
+            "0.0",
+            "-(v.k_right_kick_z + 1.0) * (math.pow(math.max(0.0, math.sin(q.life_time * 45.0 - 144.0)), 2.0))"
+          ],
+          "scale": [
+            "1.0 + (0.2 * math.pow(math.max(0.0, math.sin(q.life_time * 45.0 - 144.0)), 2.0)) * v.kick_grow",
+            "1.0 + (0.2 * math.pow(math.max(0.0, math.sin(q.life_time * 45.0 - 144.0)), 2.0)) * v.kick_grow",
+            "1.0 + (0.2 * math.pow(math.max(0.0, math.sin(q.life_time * 45.0 - 144.0)), 2.0)) * v.kick_grow"
+          ],
+          "rotation": [
+            0,
+            0,
+            "25.0 * math.sin(q.life_time * 45.0 - 144.0)"
+          ]
+        },
+        "top_kick": {
+          "position": [
+            "math.clamp(v.k_top_kick_x + 0.4, 0.15, 1.2) * math.cos(q.life_time * 45.0 - 216.0)",
+            "0.0",
+            "-(v.k_top_kick_z + 1.0) * (math.pow(math.max(0.0, math.sin(q.life_time * 45.0 - 216.0)), 2.0))"
+          ],
+          "scale": [
+            "1.0 + (0.2 * math.pow(math.max(0.0, math.sin(q.life_time * 45.0 - 216.0)), 2.0)) * v.kick_grow",
+            "1.0 + (0.2 * math.pow(math.max(0.0, math.sin(q.life_time * 45.0 - 216.0)), 2.0)) * v.kick_grow",
+            "1.0 + (0.2 * math.pow(math.max(0.0, math.sin(q.life_time * 45.0 - 216.0)), 2.0)) * v.kick_grow"
+          ],
+          "rotation": [
+            0,
+            0,
+            "25.0 * math.sin(q.life_time * 45.0 - 216.0)"
+          ]
+        },
+        "bottom_kick": {
+          "position": [
+            "math.clamp(v.k_bottom_kick_x + 0.4, 0.15, 1.2) * math.cos(q.life_time * 45.0 - 288.0)",
+            "0.0",
+            "-(v.k_bottom_kick_z + 1.0) * (math.pow(math.max(0.0, math.sin(q.life_time * 45.0 - 288.0)), 2.0))"
+          ],
+          "scale": [
+            "1.0 + (0.2 * math.pow(math.max(0.0, math.sin(q.life_time * 45.0 - 288.0)), 2.0)) * v.kick_grow",
+            "1.0 + (0.2 * math.pow(math.max(0.0, math.sin(q.life_time * 45.0 - 288.0)), 2.0)) * v.kick_grow",
+            "1.0 + (0.2 * math.pow(math.max(0.0, math.sin(q.life_time * 45.0 - 288.0)), 2.0)) * v.kick_grow"
+          ],
+          "rotation": [
+            0,
+            0,
+            "25.0 * math.sin(q.life_time * 45.0 - 288.0)"
+          ]
+        }
+      }
+    },
+    "animation.minepreggo.birth_moves.chick": {
+      "loop": true,
+      "bones": {
+        "front_kick": {
+          "position": [
+            "0.0",
+            "0.0",
+            "-(v.k_front_kick_z + 1.0) * (math.pow(math.max(0.0, math.sin(q.life_time * 1500.0)), 6.0) * (math.mod(q.life_time + 0.00, 2.0) < 0.6))"
+          ]
+        },
+        "left_kick": {
+          "position": [
+            "0.0",
+            "-math.clamp(v.k_left_kick_y + 0.4, 0.15, 1.2) * 0.6 * (math.mod(q.life_time * 2.50 + 0.40, 1.0) * 2.0 - 1.0)",
+            "-(v.k_left_kick_z + 1.0) * (0.5 * math.pow(math.max(0.0, math.sin(q.life_time * 300.0 + 120.0)), 4.0))"
+          ]
+        },
+        "right_kick": {
+          "position": [
+            "0.0",
+            "-math.clamp(v.k_right_kick_y + 0.4, 0.15, 1.2) * 0.6 * (math.mod(q.life_time * 2.50 + 0.80, 1.0) * 2.0 - 1.0)",
+            "-(v.k_right_kick_z + 1.0) * (0.5 * math.pow(math.max(0.0, math.sin(q.life_time * 300.0 + 240.0)), 4.0))"
+          ]
+        },
+        "top_kick": {
+          "position": [
+            "0.0",
+            "-math.clamp(v.k_top_kick_y + 0.4, 0.15, 1.2) * 0.6 * (math.mod(q.life_time * 2.50 + 1.20, 1.0) * 2.0 - 1.0)",
+            "-(v.k_top_kick_z + 1.0) * (0.5 * math.pow(math.max(0.0, math.sin(q.life_time * 300.0 + 360.0)), 4.0))"
+          ]
+        },
+        "bottom_kick": {
+          "position": [
+            "0.0",
+            "0.0",
+            "-(v.k_bottom_kick_z + 1.0) * (math.pow(math.max(0.0, math.sin(q.life_time * 1500.0)), 6.0) * (math.mod(q.life_time + 2.80, 2.0) < 0.6))"
+          ]
+        }
+      }
+    },
+    "animation.minepreggo.birth_moves.chick_navel": {
+      "loop": true,
+      "bones": {
+        "left_kick": {
+          "position": [
+            "0.0",
+            "-math.clamp(v.k_left_kick_y + 0.4, 0.15, 1.2) * 0.6 * (math.mod(q.life_time * 2.50 + 0.40, 1.0) * 2.0 - 1.0)",
+            "-(v.k_left_kick_z + 1.0) * (0.5 * math.pow(math.max(0.0, math.sin(q.life_time * 300.0 + 120.0)), 4.0))"
+          ]
+        },
+        "right_kick": {
+          "position": [
+            "0.0",
+            "-math.clamp(v.k_right_kick_y + 0.4, 0.15, 1.2) * 0.6 * (math.mod(q.life_time * 2.50 + 0.80, 1.0) * 2.0 - 1.0)",
+            "-(v.k_right_kick_z + 1.0) * (0.5 * math.pow(math.max(0.0, math.sin(q.life_time * 300.0 + 240.0)), 4.0))"
+          ]
+        },
+        "top_kick": {
+          "position": [
+            "0.0",
+            "-math.clamp(v.k_top_kick_y + 0.4, 0.15, 1.2) * 0.6 * (math.mod(q.life_time * 2.50 + 1.20, 1.0) * 2.0 - 1.0)",
+            "-(v.k_top_kick_z + 1.0) * (0.5 * math.pow(math.max(0.0, math.sin(q.life_time * 300.0 + 360.0)), 4.0))"
+          ]
+        },
+        "bottom_kick": {
+          "position": [
+            "0.0",
+            "0.0",
+            "-(v.k_bottom_kick_z + 1.0) * (math.pow(math.max(0.0, math.sin(q.life_time * 1500.0)), 6.0) * (math.mod(q.life_time + 2.80, 2.0) < 0.6))"
+          ]
+        }
+      }
     }
   }
 }

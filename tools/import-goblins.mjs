@@ -27,6 +27,7 @@ import { poseAt } from './lib/geo-render.mjs';
 import { FAMILY_TAG, MINEPREGGO_PROPERTIES, MOD, POSES, bellyPreAnimation, initializers, phaseEvents, SPAWN_PREGNANT } from './lib/belly-render.mjs';
 import { GOBLIN_RIGS, goblinCrowning, goblinPoseAnimations, ownPose } from './lib/goblins-poses.mjs';
 import { walkJiggleAnimation } from './lib/walk-jiggle.mjs';
+import { LABOR } from './lib/birth-moves.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const BP = join(ROOT, 'packs/behavior');
@@ -224,15 +225,24 @@ function kickAnimation(/** @type {string[]} */ bones) {
   const stretch = `${w(2)} * math.clamp(1.6 * math.sin(q.life_time * 90.0) - 0.5, 0.0, 1.0)`;
   const hiccups = `${w(3)} * math.pow(math.max(0.0, math.sin(q.life_time * 330.0)), 10.0)`;
   const flutter = `${w(4)} * math.pow(math.max(0.0, math.sin(q.life_time * 260.0)), 4.0)`;
-  const k = (/** @type {string} */ when, /** @type {string} */ expr, /** @type {string} */ rest) => `${when} ? ${expr} : ${rest}`;
+  // In labor a goblin baby scrabbles (tools/lib/birth-moves.mjs, its kind's): bouts of quick
+  // clawing jolts, each a scratch sliding down her belly.
+  const bout = 'math.max(0.0, math.sin(q.life_time * 28.0))';
+  const claw = 'math.pow(math.max(0.0, math.sin(q.life_time * 300.0)), 4.0)';
+  const sweep = '(math.mod(q.life_time * 2.0, 1.0) * 2.0 - 1.0)';
+  const k = (/** @type {string} */ when, /** @type {string} */ expr, /** @type {string} */ rest, /** @type {string} */ labor = expr) => `${when} ? (${LABOR} ? ${labor} : ${expr}) : ${rest}`;
   /** @type {Record<string, any>} */
   const out = {};
   /** @param {string} bone @param {string} when */
   const moves = (bone, when) => {
     out[bone] = {
-      position: [k(when, `(0.4 * ${roll} + 0.1 * ${flutter}) * v.kick_w`, '0.0'), k(when, `(0.2 * ${kick} + 0.08 * ${hiccups}) * v.kick_w`, '0.0'), k(when, `-(0.45 * ${kick} + 0.35 * ${stretch} + 0.15 * ${hiccups} + 0.12 * ${flutter}) * v.kick_w`, '0.0')],
-      rotation: [0, 0, k(when, `5.0 * ${roll} * v.kick_w`, '0.0')],
-      scale: [k(when, `1.0 + (0.04 * ${kick} + 0.03 * ${stretch}) * v.kick_w`, '1.0'), k(when, `1.0 + (0.02 * ${kick} + 0.05 * ${stretch}) * v.kick_w`, '1.0'), k(when, `1.0 + (0.07 * ${kick} + 0.05 * ${stretch} + 0.03 * ${hiccups}) * v.kick_w`, '1.0')],
+      position: [
+        k(when, `(0.4 * ${roll} + 0.1 * ${flutter}) * v.kick_w`, '0.0', `0.15 * math.sin(q.life_time * 700.0) * ${bout} * v.kick_w`),
+        k(when, `(0.2 * ${kick} + 0.08 * ${hiccups}) * v.kick_w`, '0.0', `-0.25 * ${sweep} * ${bout} * v.kick_w`),
+        k(when, `-(0.45 * ${kick} + 0.35 * ${stretch} + 0.15 * ${hiccups} + 0.12 * ${flutter}) * v.kick_w`, '0.0', `-(0.35 + 0.2 * ${claw}) * ${bout} * v.kick_w`),
+      ],
+      rotation: [0, 0, k(when, `5.0 * ${roll} * v.kick_w`, '0.0', `3.0 * ${claw} * ${bout} * v.kick_w`)],
+      scale: [k(when, `1.0 + (0.04 * ${kick} + 0.03 * ${stretch}) * v.kick_w`, '1.0'), k(when, `1.0 + (0.02 * ${kick} + 0.05 * ${stretch}) * v.kick_w`, '1.0'), k(when, `1.0 + (0.07 * ${kick} + 0.05 * ${stretch} + 0.03 * ${hiccups}) * v.kick_w`, '1.0', `1.0 + 0.06 * ${bout} * v.kick_w`)],
     };
   };
   if (bones.length === 3) {

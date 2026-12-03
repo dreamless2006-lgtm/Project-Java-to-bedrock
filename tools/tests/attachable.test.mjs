@@ -9,6 +9,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { KICK_BONES, kickRoom } from '../lib/kick-clamp.mjs';
 import { PLAYER_BABIES, crowningAnimations } from '../lib/crowning.mjs';
+import { LABOR, NOT_LABOR } from '../lib/birth-moves.mjs';
 
 const ROOT = new URL('../../', import.meta.url).pathname;
 const RP = join(ROOT, 'packs/resource');
@@ -107,7 +108,7 @@ test('kicks from P3, the navel birth from P4, as on our own player model', () =>
     const d = attachables.get(id);
     const names = Object.keys(d.animations);
     const kicks = names.filter((n) => /^(fetal|kick)_i+$/.test(n));
-    const navel = names.filter((n) => /navel/.test(n));
+    const navel = names.filter((n) => /navel/.test(n) && !n.startsWith('birth_moves'));
     if (p < 3) assert.deepEqual(kicks, [], `${id}: no kick entries`);
     else {
       assert.deepEqual(kicks.sort(), ['fetal_i', 'fetal_ii', 'fetal_iii', 'kick_i', 'kick_ii', 'kick_iii'], id);
@@ -117,7 +118,11 @@ test('kicks from P3, the navel birth from P4, as on our own player model', () =>
       }
       const weight = (/** @type {string} */ name) => d.scripts.animate.find((/** @type {any} */ a) => typeof a === 'object' && name in a)?.[name];
       assert.equal(weight('fetal_ii'), 'v.kick_w * (v.kick_shown == 1)');
-      assert.equal(weight('kick_iii'), 'v.kick_w * (v.kick_shown == 2)');
+      assert.equal(weight('kick_iii'), `v.kick_w * (v.kick_shown == 2) * ${NOT_LABOR}`);
+      // in labor the baby's own movements (a navel birth leaves the front kick to the navel)
+      assert.equal(d.animations.birth_moves, 'animation.minepreggo.birth_moves.baby');
+      assert.equal(weight('birth_moves'), `v.kick_w * ${LABOR} * !v.navel`);
+      assert.equal(weight('birth_moves_navel'), `v.kick_w * ${LABOR} * v.navel`);
     }
     if (p < 4) assert.deepEqual(navel, [], `${id}: no navel birth below P4`);
     else {

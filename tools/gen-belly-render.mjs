@@ -12,6 +12,8 @@ import { BABY_PROPERTY, FAMILY_CROWNING, PLAYER_BABIES, crowningAnimations, crow
 import { mobBirthAnimations, mobBirthPainStates, mobBirthEntity } from './lib/mob-births.mjs';
 import { MINEPREGGO_JIGGLE_BONES, walkJiggleAnimation } from './lib/walk-jiggle.mjs';
 import { HEAVY_WALK_POSE_GATE, LABOR_OVERRIDE_ID, LABOR_OVERRIDE_WHEN, THIRD_PERSON, laborOverrideAnimation, withHeavyWalkArms } from './lib/ours-verify-player-poses.mjs';
+import { birthMoveAnimations, birthMovesId } from './lib/birth-moves.mjs';
+import { kindOf } from './lib/kick-marks.mjs';
 
 const ROOT = new URL('../', import.meta.url).pathname;
 const RP = join(ROOT, 'packs/resource');
@@ -57,7 +59,7 @@ write(join(RP, 'animation_controllers/belly.animation_controllers.json'), {
 {
   const file = join(RP, 'animations/preggo_mob.animation.json');
   const doc = read(file);
-  Object.assign(doc.animations, kickPulseAnimations(), contractionWaveAnimation(), NO_POSE, crowningAnimations());
+  Object.assign(doc.animations, kickPulseAnimations(), birthMoveAnimations(), contractionWaveAnimation(), NO_POSE, crowningAnimations());
   write(file, doc);
 }
 
@@ -190,6 +192,9 @@ for (const [family, texture] of Object.entries(FAMILIES)) {
   }
   d.animations.belly_controller = `controller.animation.${MOD}.${navel ? 'belly_navel' : 'belly'}`;
   for (const [name, id] of Object.entries(BELLY_ANIMATIONS)) d.animations[name] ??= id;
+  // (her babies' movements in labor, their kind's: tools/lib/birth-moves.mjs)
+  d.animations.birth_moves = birthMovesId(kindOf(family));
+  d.animations.birth_moves_navel = birthMovesId(kindOf(family), true);
   // Her scene poses (tools/gen-scene-poses.mjs solves them onto her rig, one per belly size); a
   // monster body (four legs, a jelly) has one of her own for every size (tools/lib/ours-monster-scenes.mjs).
   const monster = family.startsWith('monster_');

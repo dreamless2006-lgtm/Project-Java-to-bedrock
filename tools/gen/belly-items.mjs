@@ -34,6 +34,7 @@ import { KICK_BONES, kickRoom } from '../lib/kick-clamp.mjs';
 import { MOD, PHASES, initializers, kickShareLines } from '../lib/belly-render.mjs';
 import { PLAYER_BABIES, crowningAnimations, crowningLines } from '../lib/crowning.mjs';
 import { MINEPREGGO_JIGGLE_BONES, OWNER_WALK_LINES, walkJiggleAnimation } from '../lib/walk-jiggle.mjs';
+import { LABOR, NOT_LABOR, birthMovesId } from '../lib/birth-moves.mjs';
 
 const ROOT = new URL('../../', import.meta.url).pathname;
 const RP = `${ROOT}packs/resource/`;
@@ -194,10 +195,14 @@ function animationsOf(/** @type {number} */ p) {
       animations[`fetal_${s}`] = `animation.${MOD}.belly.fetal_movement_p${p}_${s}`;
       animate.push({ [`fetal_${s}`]: `v.kick_w * (v.kick_shown == ${k})` });
     });
+    // (the everyday kicks give way in labor to the baby's own movements: tools/lib/birth-moves.mjs)
     strengths.forEach((s, k) => {
       animations[`kick_${s}`] = `animation.${MOD}.kick_${s}`;
-      animate.push({ [`kick_${s}`]: `v.kick_w * (v.kick_shown == ${k})` });
+      animate.push({ [`kick_${s}`]: `v.kick_w * (v.kick_shown == ${k}) * ${NOT_LABOR}` });
     });
+    animations.birth_moves = birthMovesId('baby');
+    animations.birth_moves_navel = birthMovesId('baby', true);
+    animate.push({ birth_moves: `v.kick_w * ${LABOR} * !v.navel` }, { birth_moves_navel: `v.kick_w * ${LABOR} * v.navel` });
   }
   // a navel birth out of the front of the belly, from the size with a navel mount
   if (p >= 4) {

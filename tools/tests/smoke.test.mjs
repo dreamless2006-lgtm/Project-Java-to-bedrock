@@ -21,6 +21,7 @@ import { VERSION } from '../../packs/behavior/scripts/version.js';
 import { finalPhaseForBabies } from '../../packs/behavior/scripts/pregnancy/math.js';
 import { PHASE_SLOWNESS } from '../../packs/behavior/scripts/pregnancy/data.js';
 import { FERTILE_SHARE, PORT_GIRLS, inPortScene } from '../../packs/behavior/scripts/jenny/port.js';
+import { LABOR, NOT_LABOR } from '../lib/birth-moves.mjs';
 
 /** Runs `fn` with every random roll a success (a scene's passion: fertile, inside, twins). */
 const lucky = (/** @type {() => void} */ fn) => {
@@ -1017,10 +1018,12 @@ test('kicks and contractions are smooth: five kinds of fetal movement taking tur
   for (let phase = 3; phase <= 9; phase++) {
     const state = controller.states[`p${phase}`].animations.map((/** @type {any} */ a) => (typeof a === 'string' ? [a, ''] : Object.entries(a)[0]));
     for (const [n, strength] of [['i', 0], ['ii', 1], ['iii', 2]]) {
-      // weighted by the strength last kicked with, so a burst fades out in the strength it had
-      assert.deepEqual(state.find(([a]) => a === `kick_${n}`), [`kick_${n}`, `v.kick_w * (v.kick_shown == ${strength})`], `p${phase}`);
+      // weighted by the strength last kicked with, so a burst fades out in the strength it had; in
+      // labor they give way to the babies' own movements (tools/lib/birth-moves.mjs)
+      assert.deepEqual(state.find(([a]) => a === `kick_${n}`), [`kick_${n}`, `v.kick_w * (v.kick_shown == ${strength}) * ${NOT_LABOR}`], `p${phase}`);
       assert.deepEqual(state.find(([a]) => a === `fetal_p${phase}_${n}`), [`fetal_p${phase}_${n}`, `v.kick_w * (v.kick_shown == ${strength})`], `p${phase}`);
     }
+    assert.deepEqual(state.find(([a]) => a === 'birth_moves'), ['birth_moves', `v.kick_w * ${LABOR}`], `p${phase} labor movements`);
     assert.ok(state.some(([a]) => a === 'contraction_wave'), `p${phase} contraction wave`);
     assert.ok(controller.states[`p${phase}`].blend_transition >= 0.3, 'sizes cross-fade');
   }
