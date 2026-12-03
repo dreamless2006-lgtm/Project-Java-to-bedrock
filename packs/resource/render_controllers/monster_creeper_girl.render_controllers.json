@@ -516,7 +516,13 @@
       ],
       "textures": [
         "Texture.fetus"
-      ]
+      ],
+      "overlay_color": {
+        "r": "v.mut_r ?? 0.0",
+        "g": "v.mut_g ?? 0.0",
+        "b": "v.mut_b ?? 0.0",
+        "a": "v.mut_a ?? 0.0"
+      }
     },
     "controller.render.minepreggo.monster_creeper_girl_crowning_p5": {
       "geometry": "Geometry.crowning_p5",
@@ -527,7 +533,13 @@
       ],
       "textures": [
         "Texture.fetus"
-      ]
+      ],
+      "overlay_color": {
+        "r": "v.mut_r ?? 0.0",
+        "g": "v.mut_g ?? 0.0",
+        "b": "v.mut_b ?? 0.0",
+        "a": "v.mut_a ?? 0.0"
+      }
     },
     "controller.render.minepreggo.monster_creeper_girl_crowning_p6": {
       "geometry": "Geometry.crowning_p6",
@@ -538,7 +550,13 @@
       ],
       "textures": [
         "Texture.fetus"
-      ]
+      ],
+      "overlay_color": {
+        "r": "v.mut_r ?? 0.0",
+        "g": "v.mut_g ?? 0.0",
+        "b": "v.mut_b ?? 0.0",
+        "a": "v.mut_a ?? 0.0"
+      }
     },
     "controller.render.minepreggo.monster_creeper_girl_crowning_p7": {
       "geometry": "Geometry.crowning_p7",
@@ -549,7 +567,13 @@
       ],
       "textures": [
         "Texture.fetus"
-      ]
+      ],
+      "overlay_color": {
+        "r": "v.mut_r ?? 0.0",
+        "g": "v.mut_g ?? 0.0",
+        "b": "v.mut_b ?? 0.0",
+        "a": "v.mut_a ?? 0.0"
+      }
     },
     "controller.render.minepreggo.monster_creeper_girl_crowning_p8": {
       "geometry": "Geometry.crowning_p8",
@@ -560,7 +584,13 @@
       ],
       "textures": [
         "Texture.fetus"
-      ]
+      ],
+      "overlay_color": {
+        "r": "v.mut_r ?? 0.0",
+        "g": "v.mut_g ?? 0.0",
+        "b": "v.mut_b ?? 0.0",
+        "a": "v.mut_a ?? 0.0"
+      }
     },
     "controller.render.minepreggo.monster_creeper_girl_crowning_p9": {
       "geometry": "Geometry.crowning_p9",
@@ -571,7 +601,13 @@
       ],
       "textures": [
         "Texture.fetus"
-      ]
+      ],
+      "overlay_color": {
+        "r": "v.mut_r ?? 0.0",
+        "g": "v.mut_g ?? 0.0",
+        "b": "v.mut_b ?? 0.0",
+        "a": "v.mut_a ?? 0.0"
+      }
     }
   }
 }

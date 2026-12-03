@@ -10,7 +10,13 @@
       ],
       "textures": [
         "Texture.default"
-      ]
+      ],
+      "overlay_color": {
+        "r": "v.mut_r ?? 0.0",
+        "g": "v.mut_g ?? 0.0",
+        "b": "v.mut_b ?? 0.0",
+        "a": "v.mut_a ?? 0.0"
+      }
     },
     "controller.render.minepreggo.monster_slime_girl_p0": {
       "geometry": "Geometry.p0",
@@ -21,7 +27,13 @@
       ],
       "textures": [
         "Texture.p0"
-      ]
+      ],
+      "overlay_color": {
+        "r": "v.mut_r ?? 0.0",
+        "g": "v.mut_g ?? 0.0",
+        "b": "v.mut_b ?? 0.0",
+        "a": "v.mut_a ?? 0.0"
+      }
     },
     "controller.render.minepreggo.monster_slime_girl_p1": {
       "geometry": "Geometry.p1",
@@ -32,7 +44,13 @@
       ],
       "textures": [
         "Texture.p1"
-      ]
+      ],
+      "overlay_color": {
+        "r": "v.mut_r ?? 0.0",
+        "g": "v.mut_g ?? 0.0",
+        "b": "v.mut_b ?? 0.0",
+        "a": "v.mut_a ?? 0.0"
+      }
     },
     "controller.render.minepreggo.monster_slime_girl_p2": {
       "geometry": "Geometry.p2",
@@ -43,7 +61,13 @@
       ],
       "textures": [
         "Texture.p2"
-      ]
+      ],
+      "overlay_color": {
+        "r": "v.mut_r ?? 0.0",
+        "g": "v.mut_g ?? 0.0",
+        "b": "v.mut_b ?? 0.0",
+        "a": "v.mut_a ?? 0.0"
+      }
     },
     "controller.render.minepreggo.monster_slime_girl_p3": {
       "geometry": "Geometry.p3",
@@ -54,7 +78,13 @@
       ],
       "textures": [
         "Texture.p3"
-      ]
+      ],
+      "overlay_color": {
+        "r": "v.mut_r ?? 0.0",
+        "g": "v.mut_g ?? 0.0",
+        "b": "v.mut_b ?? 0.0",
+        "a": "v.mut_a ?? 0.0"
+      }
     },
     "controller.render.minepreggo.monster_slime_girl_p4": {
       "geometry": "Geometry.p4",
@@ -65,7 +95,13 @@
       ],
       "textures": [
         "Texture.p4"
-      ]
+      ],
+      "overlay_color": {
+        "r": "v.mut_r ?? 0.0",
+        "g": "v.mut_g ?? 0.0",
+        "b": "v.mut_b ?? 0.0",
+        "a": "v.mut_a ?? 0.0"
+      }
     },
     "controller.render.minepreggo.monster_slime_girl_p5": {
       "geometry": "Geometry.p5",
@@ -76,7 +112,13 @@
       ],
       "textures": [
         "Texture.p5"
-      ]
+      ],
+      "overlay_color": {
+        "r": "v.mut_r ?? 0.0",
+        "g": "v.mut_g ?? 0.0",
+        "b": "v.mut_b ?? 0.0",
+        "a": "v.mut_a ?? 0.0"
+      }
     },
     "controller.render.minepreggo.monster_slime_girl_p6": {
       "geometry": "Geometry.p6",
@@ -87,7 +129,13 @@
       ],
       "textures": [
         "Texture.p6"
-      ]
+      ],
+      "overlay_color": {
+        "r": "v.mut_r ?? 0.0",
+        "g": "v.mut_g ?? 0.0",
+        "b": "v.mut_b ?? 0.0",
+        "a": "v.mut_a ?? 0.0"
+      }
     },
     "controller.render.minepreggo.monster_slime_girl_p7": {
       "geometry": "Geometry.p7",
@@ -98,7 +146,13 @@
       ],
       "textures": [
         "Texture.p7"
-      ]
+      ],
+      "overlay_color": {
+        "r": "v.mut_r ?? 0.0",
+        "g": "v.mut_g ?? 0.0",
+        "b": "v.mut_b ?? 0.0",
+        "a": "v.mut_a ?? 0.0"
+      }
     },
     "controller.render.minepreggo.monster_slime_girl_p8": {
       "geometry": "Geometry.p8",
@@ -109,7 +163,13 @@
       ],
       "textures": [
         "Texture.p8"
-      ]
+      ],
+      "overlay_color": {
+        "r": "v.mut_r ?? 0.0",
+        "g": "v.mut_g ?? 0.0",
+        "b": "v.mut_b ?? 0.0",
+        "a": "v.mut_a ?? 0.0"
+      }
     },
     "controller.render.minepreggo.monster_slime_girl_p9": {
       "geometry": "Geometry.p9",
@@ -120,7 +180,13 @@
       ],
       "textures": [
         "Texture.p9"
-      ]
+      ],
+      "overlay_color": {
+        "r": "v.mut_r ?? 0.0",
+        "g": "v.mut_g ?? 0.0",
+        "b": "v.mut_b ?? 0.0",
+        "a": "v.mut_a ?? 0.0"
+      }
     },
     "controller.render.minepreggo.monster_slime_girl_crowning": {
       "geometry": "Geometry.crowning",
@@ -131,7 +197,13 @@
       ],
       "textures": [
         "Texture.fetus"
-      ]
+      ],
+      "overlay_color": {
+        "r": "v.mut_r ?? 0.0",
+        "g": "v.mut_g ?? 0.0",
+        "b": "v.mut_b ?? 0.0",
+        "a": "v.mut_a ?? 0.0"
+      }
     }
   }
 }

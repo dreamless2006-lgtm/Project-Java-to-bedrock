@@ -516,7 +516,13 @@
       ],
       "textures": [
         "Texture.fetus"
-      ]
+      ],
+      "overlay_color": {
+        "r": "v.mut_r ?? 0.0",
+        "g": "v.mut_g ?? 0.0",
+        "b": "v.mut_b ?? 0.0",
+        "a": "v.mut_a ?? 0.0"
+      }
     }
   }
 }

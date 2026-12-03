@@ -37,8 +37,40 @@ export const kindIndex = (/** @type {string} */ kind) => KIND_LIST.indexOf(KINDS
 export const CROSS_CONTROLLER = `controller.animation.${MOD}.cross`;
 /** The behavior property the scripts set. */
 export const SIRE_PROPERTY = { type: 'int', range: [0, KIND_LIST.length], default: 0, client_sync: true };
+/** The version of her a crossbred litter made (packs/behavior/scripts/pregnancy/cross_births.js): its kind's index, 0 for none. */
+export const MUTATION_PROPERTY = SIRE_PROPERTY;
+/**
+ * The kinds whose litter kills its mother and makes a version of her (as cross_births.js), and how
+ * the client tints that version: the kind's colour over her, pulsing its own way (alpha base,
+ * swing and rate in degrees a second; the creeper's flickers like a fuse).
+ */
+export const MUTATION_TINTS = /** @type {Record<string, { rgb: number[], base: number, swing: number, rate: number }>} */ ({
+  creeper: { rgb: [90, 230, 90], base: 0.3, swing: 0.2, rate: 520 },
+  zombie: { rgb: [70, 130, 60], base: 0.38, swing: 0.05, rate: 60 },
+  skeleton: { rgb: [235, 235, 220], base: 0.32, swing: 0.08, rate: 120 },
+  slime: { rgb: [110, 230, 100], base: 0.34, swing: 0.12, rate: 200 },
+  ender: { rgb: [150, 50, 210], base: 0.3, swing: 0.15, rate: 300 },
+  spider: { rgb: [120, 20, 30], base: 0.3, swing: 0.1, rate: 90 },
+  dragon: { rgb: [90, 20, 140], base: 0.34, swing: 0.14, rate: 150 },
+});
+/** Her render controllers' tint (the variables are only hers: other entities' come out 0). */
+export const MUTATION_OVERLAY = { r: 'v.mut_r ?? 0.0', g: 'v.mut_g ?? 0.0', b: 'v.mut_b ?? 0.0', a: 'v.mut_a ?? 0.0' };
 /** The pre_animation lines below (to replace them). */
-export const CROSS_LINE = /^v\.(sire|kind_self|navel_birth|cross|cross_rate|cross_phase|cross_tm|cross_ts|sb_\w+|tug|clash_p|clash|misc_t|misc_w) =/;
+export const CROSS_LINE = /^v\.(sire|kind_self|navel_birth|cross|cross_rate|cross_phase|cross_tm|cross_ts|sb_\w+|tug|clash_p|clash|misc_t|misc_w|mutation|mut_[rgba]) =/;
+
+/** pre_animation lines: the version of her (mutation: Molang for the kind's index) and its tint. */
+export function mutationLines(/** @type {string} */ mutation) {
+  const kinds = Object.entries(MUTATION_TINTS);
+  const pick = (/** @type {(t: typeof MUTATION_TINTS[string]) => string} */ f) => kinds.reduceRight((rest, [k, t]) => `v.mutation == ${kindIndex(k)} ? ${f(t)} : (${rest})`, '0.0');
+  const f1 = (/** @type {number} */ n) => (Number.isInteger(n) ? `${n}.0` : String(n));
+  return [
+    `v.mutation = ${mutation};`,
+    `v.mut_r = ${pick((t) => f1(+(t.rgb[0] / 255).toFixed(3)))};`,
+    `v.mut_g = ${pick((t) => f1(+(t.rgb[1] / 255).toFixed(3)))};`,
+    `v.mut_b = ${pick((t) => f1(+(t.rgb[2] / 255).toFixed(3)))};`,
+    `v.mut_a = ${pick((t) => `${f1(t.base)} + ${f1(t.swing)} * math.sin(q.life_time * ${f1(t.rate)})`)};`,
+  ];
+}
 const KICK_BONES = ['front_kick', 'left_kick', 'right_kick', 'top_kick', 'bottom_kick'];
 
 /**

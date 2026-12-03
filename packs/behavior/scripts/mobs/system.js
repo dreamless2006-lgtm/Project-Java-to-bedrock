@@ -15,7 +15,9 @@ import { clampLevel, newPregnancy } from '../pregnancy/state.js';
 import { COURTERS, COURTING_RANGE, COURTING_TICKS, FAMILIES, FULLNESS, COMPAT_WOMAN, birthItemOf, birthTicks, hungerTicks, postBirthTicks } from './families.js';
 import { MobRecord } from './state.js';
 import { stampBirth } from '../items/babies.js';
-import { crossAmbient, crossFlourish, isCross, monsterSire, motherKind, randomMonsterKind, sireIndex, stampCross } from '../pregnancy/crossbreed.js';
+import { crossAmbient, crossFlourish, isCross, kindIndex, monsterSire, motherKind, randomMonsterKind, sireIndex, stampCross } from '../pregnancy/crossbreed.js';
+import { catchRange, crossBaby, crossFinale, crossLabor, extraBaby, mutationHurt, mutationTraits, transforms } from '../pregnancy/cross_births.js';
+import { KIND_NAMES } from '../generated/kinds.js';
 
 /** @typedef {import('@minecraft/server').Entity} Entity */
 /** @typedef {import('@minecraft/server').Player} Player */
@@ -163,12 +165,12 @@ function tryHurtByCooldown(/** @type {MobRecord} */ record) {
   if (Math.random() < 0.1) hurt(record, 1);
 }
 
-/** Drops an item at the mob, or slightly in front of her. */
+/** Drops an item at the mob, or slightly in front of her; returns the item entity. */
 export function dropItem(/** @type {Entity} */ entity, /** @type {string | ItemStack} */ item, inFront = false) {
   const { x, y, z } = entity.location;
   const view = entity.getViewDirection();
   const at = inFront ? { x: x + view.x * 0.8, y: y + 0.8, z: z + view.z * 0.8 } : { x, y: y + 0.5, z };
-  entity.dimension.spawnItem(typeof item === 'string' ? stackOf(item) : item, at);
+  return entity.dimension.spawnItem(typeof item === 'string' ? stackOf(item) : item, at);
 }
 
 /** An item stack, or a human baby when the item is not in this build (a Jenny girl's baby without the import). */
@@ -196,11 +198,15 @@ function deliverBaby(record, item) {
   const mother = motherKind(entity.typeId);
   const sire = record.data.sire;
   const born = () => stampCross(stampBirth(stackOf(item)), mother, sire);
-  if (isCross(mother, sire)) crossFlourish(entity, mother, /** @type {string} */ (sire), 3);
-  const helper = record.birthHelper ? world.getEntity(record.birthHelper) : undefined;
+  const cross = isCross(mother, sire) ? /** @type {string} */ (sire) : undefined;
+  if (cross) crossFlourish(entity, mother, cross, 3);
+  let helper = record.birthHelper ? world.getEntity(record.birthHelper) : undefined;
+  // (an ender litter's babies teleport into the arms of the nearest player, helping or not)
+  if (cross && catchRange(cross) > 8 && !helper?.isValid) helper = entity.dimension.getPlayers({ location: entity.location, maxDistance: catchRange(cross), closest: 1 })[0];
   if (helper?.isValid && helper.typeId === 'minecraft:player' && helper.dimension.id === entity.dimension.id) {
     const d = Math.hypot(helper.location.x - entity.location.x, helper.location.y - entity.location.y, helper.location.z - entity.location.z);
-    if (d <= 8) {
+    if (d <= catchRange(cross)) {
+      if (cross) crossBaby(entity, cross, undefined);
       const stack = born();
       const leftover = /** @type {any} */ (helper.getComponent('minecraft:inventory'))?.container?.addItem(stack);
       if (leftover) helper.dimension.spawnItem(leftover, helper.location);
@@ -209,7 +215,40 @@ function deliverBaby(record, item) {
       return;
     }
   }
-  dropItem(entity, born(), true);
+  const dropped = dropItem(entity, born(), true);
+  if (cross) crossBaby(entity, cross, dropped);
+}
+
+/** A name without the kind a version of her was named for. */
+const KIND_PREFIX = new RegExp(`^(${Object.values(KIND_NAMES).join('|')}) `);
+
+/**
+ * The end of a crossbred birth (pregnancy/cross_births.js): its own for every father kind. A
+ * monster's litter kills her, and a version of her of its kind takes her place.
+ * @param {MobRecord} record
+ */
+function crossBirthEnd(record) {
+  const { entity, data } = record;
+  if (!isCross(motherKind(entity.typeId), data.sire)) return;
+  const sire = /** @type {string} */ (data.sire);
+  const owner = ownerOf(record);
+  const spare = [owner?.id, record.birthHelper].filter((id) => !!id).map(String);
+  if (extraBaby(sire)) deliverBaby(record, birthItemOf(/** @type {Family} */ (familyOf(entity)), entity.typeId));
+  tellOwner(record, `minepreggo.cross.birth.${sire}`);
+  if (!transforms(sire)) {
+    crossFinale(entity, sire, { spare });
+    return;
+  }
+  // (she is that version from now on, even if she unloads before she rises)
+  data.mutation = sire;
+  record.save();
+  crossFinale(entity, sire, {
+    spare,
+    rise: (e) => {
+      if (e.nameTag) e.nameTag = `${KIND_NAMES[sire]} ${e.nameTag.replace(KIND_PREFIX, '')}`;
+      tellOwner(getRecord(e), `minepreggo.cross.rise.${sire}`);
+    },
+  });
 }
 
 /**
@@ -649,6 +688,7 @@ function evaluateLabor(/** @type {MobRecord} */ record) {
       if (!expired) {
         pain.elapsed += STEP;
         particles(entity, 'minecraft:water_drip_particle', 3, 0.4);
+        if (isCross(motherKind(entity.typeId), record.data.sire)) crossLabor(entity, /** @type {string} */ (record.data.sire));
         return;
       }
       tryHurt(record);
@@ -665,6 +705,7 @@ function evaluateLabor(/** @type {MobRecord} */ record) {
       birth.remaining -= STEP;
       if (birth.remaining > 0) {
         particles(entity, 'minecraft:redstone_ore_dust_particle', 2, 0.4);
+        if (isCross(motherKind(entity.typeId), record.data.sire)) crossLabor(entity, /** @type {string} */ (record.data.sire));
         return;
       }
       tryHurt(record);
@@ -714,6 +755,7 @@ export function deliverNext(record) {
   const next = p.womb.shift();
   p.birth = next ? /** @type {any} */ ({ remaining: birthTicks(family), babiesBorn: (birth?.babiesBorn ?? 0) + 1 }) : null;
   record.save();
+  if (!next) crossBirthEnd(record);
   return !next;
 }
 
@@ -968,6 +1010,16 @@ function syncClient(/** @type {MobRecord} */ record) {
     }
   }
   if (sire) crossAmbient(entity, mother, record.data.sire);
+  // a version of her a crossbred litter made (pregnancy/cross_births.js): the client tints her
+  const mutation = kindIndex(record.data.mutation);
+  if (sent.mutation !== mutation) {
+    sent.mutation = mutation;
+    try {
+      entity.setProperty('minepreggo:mutation', mutation);
+    } catch {
+      // an entity without the property
+    }
+  }
   if (sent.scene !== scene) {
     sent.scene = scene;
     try {
@@ -1077,6 +1129,7 @@ export function tickMob(/** @type {Entity} */ entity) {
   if (entity.isValid) {
     if (isIncapacitated(record)) incapacitate(entity);
     syncClient(record);
+    if (data.mutation) mutationTraits(entity, data.mutation);
     // Timers are saved every 5 s; state changes save right away.
     if (record.dirty && system.currentTick % 100 < STEP) record.save();
   }
@@ -1095,6 +1148,7 @@ export function onHurt(entity, hit) {
   const record = getRecord(entity);
   const { data } = record;
   if (record.selfHurtTick === system.currentTick) return;
+  if (data.mutation) mutationHurt(entity, data.mutation);
   if (data.wild && !data.wild.incapacitated && Math.random() < data.wild.painProbability) {
     data.wild.incapacitated = true;
     data.wild.painTimer = 0;

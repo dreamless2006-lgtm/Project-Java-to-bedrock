@@ -98,6 +98,15 @@
           ],
           "default": 0,
           "client_sync": true
+        },
+        "minepreggo:mutation": {
+          "type": "int",
+          "range": [
+            0,
+            16
+          ],
+          "default": 0,
+          "client_sync": true
         }
       }
     },

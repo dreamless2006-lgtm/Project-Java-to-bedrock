@@ -21,6 +21,7 @@ import { accelerationDays, advancePhases, babiesFromPotion, createCommonPain, gr
 import { PlayerRecord, clampLevel, newPregnancy } from './state.js';
 import { stampBirth } from '../items/babies.js';
 import { crossFlourish, isCross, playerSire, stampCross } from './crossbreed.js';
+import { crossBaby, crossFinale, crossLabor, extraBaby } from './cross_births.js';
 
 /** @typedef {import('@minecraft/server').Player} Player */
 /** @typedef {import('./state.js').Pregnancy} Pregnancy */
@@ -480,6 +481,7 @@ function evaluateBirth(/** @type {PlayerRecord} */ record) {
     if (!painExpired(pain)) {
       pain.elapsed++;
       if (system.currentTick % 3 === 0) particle(player, 'minecraft:water_drip_particle', 0.35);
+      if (system.currentTick % 20 === 0 && isCross('baby', playerSire(p))) crossLabor(player, /** @type {string} */ (playerSire(p)));
       return;
     }
     tryHurt(record);
@@ -505,12 +507,21 @@ function evaluateBirth(/** @type {PlayerRecord} */ record) {
       tryHurt(record);
       const view = player.getViewDirection();
       const { x, y, z } = player.location;
-      player.dimension.spawnItem(stampCross(stampBirth(new ItemStack(SPECIES[birth.baby].babyItem, 1)), 'baby', playerSire(p)), { x: x + view.x * 0.4, y: y + 0.5, z: z + view.z * 0.4 });
+      const sire = isCross('baby', playerSire(p)) ? /** @type {string} */ (playerSire(p)) : undefined;
+      const born = () => player.dimension.spawnItem(stampCross(stampBirth(new ItemStack(SPECIES[birth.baby].babyItem, 1)), 'baby', sire), { x: x + view.x * 0.4, y: y + 0.5, z: z + view.z * 0.4 });
+      const dropped = born();
       for (let i = 0; i < 5; i++) particle(player, 'minecraft:redstone_ore_dust_particle', 0.35);
-      if (isCross('baby', playerSire(p))) crossFlourish(player, 'baby', /** @type {string} */ (playerSire(p)), 3);
+      if (sire) crossFlourish(player, 'baby', sire, 3);
+      // a crossbred litter's every baby comes its kind's way (cross_births.js)
+      if (sire) crossBaby(player, sire, dropped);
       playSound(player, 'minepreggo.player_birth');
       playSound(player, 'minepreggo.splash', 0.3);
-      nextBaby(record, birth.babiesBorn + 1);
+      if (!nextBaby(record, birth.babiesBorn + 1) && sire) {
+        // its end: a bunny's one more baby; a monster's near kills her, and she keeps its traits a while
+        if (extraBaby(sire)) crossBaby(player, sire, born());
+        crossFinale(player, sire, { spare: [player.id], die: false });
+        message(player, `minepreggo.cross.birth.player.${sire}`, []);
+      }
       record.save();
       return;
     }
@@ -521,6 +532,7 @@ function evaluateBirth(/** @type {PlayerRecord} */ record) {
       if (Math.random() < 0.5) playSound(player, 'minepreggo.player_push');
     }
     if (system.currentTick % 10 === 0) particle(player, 'minecraft:redstone_ore_dust_particle', 0.35);
+    if (system.currentTick % 20 === 0 && isCross('baby', playerSire(p))) crossLabor(player, /** @type {string} */ (playerSire(p)));
     return;
   }
 

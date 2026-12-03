@@ -105,3 +105,6 @@ export const CROSS_POTION = /^minepreggo:crossbreeding_potion_([a-z]+)$/;
 
 /** The father's kind of the player's litter: a Potion of Crossbreeding's, else her babies' father's species'. */
 export const playerSire = (/** @type {{ sire?: string, father: string } | null | undefined} */ p) => (p ? p.sire ?? SPECIES_KIND[p.father] : undefined);
+
+/** A kind's index in the properties (minepreggo:sire, minepreggo:mutation): its place in KIND_LIST + 1, 0 for none. */
+export const kindIndex = (/** @type {string | undefined} */ kind) => (isKind(kind) ? KIND_LIST.indexOf(/** @type {string} */ (kind)) + 1 : 0);
