@@ -140,7 +140,8 @@ function bonesOf(kind, { navel = false, tempo = 1, amp = 1, falter = false } = {
     const move = mover(where, i, side, rise);
     let out = slow(move.out);
     if (amp !== 1) out = `(${out}) * ${amp.toFixed(2)}`;
-    if (falter) out = `(${out}) * (0.3 + 0.7 * math.abs(math.sin(${T} * 19.0 + ${n(i * 50)})))`;
+    // (the last movements falter, yet each that comes still reaches the skin: boosted, at most full reach)
+    if (falter) out = `math.min(1.0, (${out}) * 2.2 * (0.6 + 0.4 * math.abs(math.sin(${T} * 19.0 + ${n(i * 50)}))))`;
     bones[bone] = {
       position: [slow(move.x ?? '0.0'), slow(move.y ?? '0.0'), `-(v.k_${bone}_z + 1.0) * (${out})`],
       ...(move.grow ? { scale: Array(3).fill(`1.0 + (${slow(move.grow)}) * ${amp === 1 ? '' : `${amp.toFixed(2)} * `}v.kick_grow`) } : {}),
@@ -169,23 +170,23 @@ export const miscarriageMovesId = (/** @type {string} */ kind) => `animation.${M
 export const CLASH_ID = `animation.${MOD}.cross_clash`;
 
 /**
- * Every kind's everyday movements (its labor movements at a little over half the speed and three
- * quarters of the reach), every kind's miscarriage movements (a third of the speed, half the reach,
- * faltering) and the crossbred clash (v.clash, its pair's own rhythm: tools/lib/crossbreed.mjs).
+ * Every kind's everyday movements (its labor movements at a little over half the speed, nine
+ * tenths of the reach), every kind's miscarriage movements (two fifths of the speed, faltering, the
+ * controller's v.misc_w fading them under the skin) and the crossbred clash (v.clash, its pair's own rhythm: tools/lib/crossbreed.mjs).
  */
 export function crossMoveAnimations() {
   /** @type {Record<string, unknown>} */
   const out = {};
   for (const kind of Object.keys(KINDS)) {
-    out[fetalMovesId(kind)] = { loop: true, bones: bonesOf(kind, { tempo: 0.6, amp: 0.75 }) };
-    out[miscarriageMovesId(kind)] = { loop: true, bones: bonesOf(kind, { tempo: 0.35, amp: 0.5, falter: true }) };
+    out[fetalMovesId(kind)] = { loop: true, bones: bonesOf(kind, { tempo: 0.6, amp: 0.9 }) };
+    out[miscarriageMovesId(kind)] = { loop: true, bones: bonesOf(kind, { tempo: 0.4, falter: true }) };
   }
   /** @type {Record<string, unknown>} */
   const clash = {};
   BONES.forEach((where, i) => {
     const bone = `${where}_kick`;
     clash[bone] = {
-      position: [`0.25 * math.sin(${T} * 1900.0 + ${n(i * 72)}) * v.clash`, `0.15 * math.cos(${T} * 1500.0 + ${n(i * 40)}) * v.clash`, `-(v.k_${bone}_z + 1.0) * 0.7 * v.clash`],
+      position: [`0.25 * math.sin(${T} * 1900.0 + ${n(i * 72)}) * v.clash`, `0.15 * math.cos(${T} * 1500.0 + ${n(i * 40)}) * v.clash`, `-(v.k_${bone}_z + 1.0) * v.clash`],
       rotation: [0, 0, `${i % 2 ? '-' : ''}22.0 * v.clash`],
     };
   });

@@ -24,7 +24,7 @@ test('every kind has everyday and miscarriage movements of its own, and the clas
       assert.ok(all[id]?.bones?.front_kick, id);
       texts.add(JSON.stringify(all[id].bones));
     }
-    assert.match(JSON.stringify(all[miscarriageMovesId(k)]), /\* 0\.35\)/, `${k}: slowed in a miscarriage`);
+    assert.match(JSON.stringify(all[miscarriageMovesId(k)]), /\* 0\.40\)/, `${k}: slowed in a miscarriage`);
   }
   assert.equal(texts.size, KIND_LIST.length * 2, 'no two alike');
   for (const bone of ['front_kick', 'left_kick', 'right_kick', 'top_kick', 'bottom_kick']) assert.match(JSON.stringify(all[CLASH_ID].bones[bone]), /v\.clash/);

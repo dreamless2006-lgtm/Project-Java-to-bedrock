@@ -3,8 +3,9 @@
 // babies) carries crossbred babies, and her belly shows both natures (the scripts give the father's
 // kind to the client as the minepreggo:sire property, 0 for none, else its index in KIND_LIST + 1):
 //   everyday   the babies move as both kinds (tools/lib/birth-moves.mjs fetal_moves.<kind>), the
-//              share of each swaying back and forth at the pair's own rhythm (v.tug: its rate and
-//              phase come from the two kinds, so no two pairs sway alike, nor A x B like B x A)
+//              two natures taking turns, each at full reach, crossing over in between, at the
+//              pair's own rhythm (v.tug: its rate and phase come from the two kinds, so no two
+//              pairs take turns alike, nor A x B like B x A)
 //   the clash  every few seconds (the pair's own period) both natures push out at once, every kick
 //              shaking and twisting (cross_clash)
 //   labor      her kind's movements and the father's kind's, swaying the same way (birth_moves.<kind>)
@@ -47,11 +48,11 @@ export function crossLines({ sire, self, navel, dt }) {
     'v.cross = (v.sire > 0 && v.sire != v.kind_self) ? 1.0 : 0.0;',
     'v.cross_rate = 24.0 + math.mod(v.kind_self * 7.0 + v.sire * 13.0, 17.0) * 3.0;',
     'v.cross_phase = math.mod(v.kind_self * 41.0 + v.sire * 73.0, 360.0);',
-    'v.tug = v.cross * (0.4 + 0.38 * math.sin(q.life_time * v.cross_rate + v.cross_phase));',
+    'v.tug = v.cross * math.clamp(0.5 + 1.5 * math.sin(q.life_time * v.cross_rate + v.cross_phase), 0.0, 1.0);',
     'v.clash_p = 3.0 + math.mod(v.kind_self * 3.0 + v.sire * 5.0, 7.0) * 0.5;',
     'v.clash = v.cross * math.max(0.0, 1.0 - math.abs(math.mod(q.life_time + v.cross_phase / 90.0, v.clash_p) - 0.45) / 0.45);',
     `v.misc_t = v.pose == 'miscarriage' ? v.misc_t + ${dt} : 0.0;`,
-    "v.misc_w = (v.pose == 'miscarriage') * math.clamp(1.0 - v.misc_t / 16.0, 0.0, 1.0);",
+    "v.misc_w = (v.pose == 'miscarriage') * math.clamp(1.0 - math.pow(v.misc_t / 16.0, 2.0), 0.0, 1.0);",
   ];
 }
 
