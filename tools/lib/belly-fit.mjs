@@ -8,6 +8,7 @@
 // the Jenny Mod Java Port uses.
 import { anglesForFront, eulerFromMat, matFromEuler, rotateBedrock } from './bedrock-math.mjs';
 import { crowningGeometry, simpleBaby, simpleEgg } from './crowning.mjs';
+import { facesOf } from './box-uv.mjs';
 
 /** The player torso box the mod's bellies are built around. */
 const PLAYER_BOX = [[-4, 4], [12, 24], [-2, 2]];
@@ -24,7 +25,76 @@ const rotate = rotateBedrock;
  * @property {{ name: string, parent?: string, pivot: number[], rotation?: number[] }[]} chain her bones from the root to the hip
  * @property {number[][]} box the waist box [[x0, x1], [y0, y1], [z0, z1]] the player torso maps onto
  * @property {number[]} opening where a baby is born (her 'vagina' bone between her legs, else the bottom of her waist)
+ * @property {Outline} [outline] her body's outline at each height (what hides a belly from behind and from the sides)
  */
+
+/**
+ * Her body's outline, height by height (her trunk, hips, bottom and legs at rest; not her arms, head,
+ * hair, tail, wings or chest): at each height the half-width of the solid span around her middle (0
+ * where there is none, as between her legs), and the front and the back of her middle there.
+ * @typedef {{ y0: number, step: number, half: number[], front: (number | undefined)[], back: (number | undefined)[] }} Outline
+ */
+
+/** Bones (with what hangs from them) that are not the solid body a belly hides in. */
+const NOT_SOLID = /arm|head|hair|tail|wing|boob|breast|item|cape|hood|scarf|bag|backpack|lamp|steve|cock|nut|pillow|bed|stars|tummy|belly|kick|crown|fetus|navel|ear|hand|finger|neck|cum|bone\d|string|zipper/i;
+
+/**
+ * Measures her body's outline (Outline).
+ * @param {{ bones: any[] }} geometry
+ * @returns {Outline | undefined}
+ */
+export function measureOutline(geometry, step = 0.25) {
+  const byName = new Map(geometry.bones.map((b) => [b.name, b]));
+  const solid = (/** @type {any} */ bone) => {
+    for (let b = bone; b; b = b.parent ? byName.get(b.parent) : undefined) if (NOT_SOLID.test(b.name)) return false;
+    return true;
+  };
+  /** @type {{ lo: number[], hi: number[] }[]} */
+  const boxes = [];
+  for (const bone of geometry.bones) {
+    if (!solid(bone)) continue;
+    for (const cube of bone.cubes ?? []) {
+      const inflate = cube.inflate ?? 0;
+      const min = cube.origin.map((/** @type {number} */ o) => o - inflate);
+      const max = cube.origin.map((/** @type {number} */ o, /** @type {number} */ k) => o + cube.size[k] + inflate);
+      const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+      for (let c = 0; c < 8; c++) {
+        let p = [c & 1 ? max[0] : min[0], c & 2 ? max[1] : min[1], c & 4 ? max[2] : min[2]];
+        if (cube.rotation && cube.pivot) p = rotate(p.map((v, k) => v - cube.pivot[k]), cube.rotation).map((v, k) => v + cube.pivot[k]);
+        if (bone.rotation && bone.pivot) p = rotate(p.map((v, k) => v - bone.pivot[k]), bone.rotation).map((v, k) => v + bone.pivot[k]);
+        for (let k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], p[k]); hi[k] = Math.max(hi[k], p[k]); }
+      }
+      // (a sliver is not a body: a strap, a belt's buckle)
+      if (hi[0] - lo[0] < 0.2 || hi[1] - lo[1] < 0.2 || hi[2] - lo[2] < 0.2) continue;
+      boxes.push({ lo, hi });
+    }
+  }
+  if (!boxes.length) return undefined;
+  const y0 = Math.floor(Math.min(...boxes.map((b) => b.lo[1])) / step) * step;
+  const y1 = Math.max(...boxes.map((b) => b.hi[1]));
+  /** @type {number[]} */
+  const half = [];
+  /** @type {(number | undefined)[]} */
+  const front = [], back = [];
+  for (let y = y0 + step / 2; y < y1; y += step) {
+    const here = boxes.filter((b) => b.lo[1] <= y && b.hi[1] >= y);
+    // the spans across her at this height, joined where they touch, and the one around her middle
+    const spans = here.map((b) => [b.lo[0], b.hi[0]]).sort((a, b) => a[0] - b[0]);
+    /** @type {number[][]} */
+    const joined = [];
+    for (const span of spans) {
+      const last = joined[joined.length - 1];
+      if (last && span[0] <= last[1] + 0.05) last[1] = Math.max(last[1], span[1]);
+      else joined.push([...span]);
+    }
+    const middle = joined.find(([a, b]) => a <= 0 && b >= 0);
+    half.push(middle ? Math.round(Math.min(-middle[0], middle[1]) * 1000) / 1000 : 0);
+    const central = here.filter((b) => b.lo[0] <= 0.5 && b.hi[0] >= -0.5);
+    front.push(central.length ? Math.min(...central.map((b) => b.lo[2])) : undefined);
+    back.push(central.length ? Math.max(...central.map((b) => b.hi[2])) : undefined);
+  }
+  return { y0, step, half, front, back };
+}
 
 /**
  * Measures a character geometry: the chain of bones from the root to `hip`, and the waist box the
@@ -77,7 +147,8 @@ export function measureBody(geometry) {
   const vagina = geometry.bones.find((b) => b.name === 'vagina' && Math.abs(b.pivot[0]) <= 0.5 && (legY === undefined ? b.pivot[1] <= bottom + 3 : Math.abs(b.pivot[1] - (legY - 0.5)) <= 2));
   const middleZ = trunk.lo[2] + depth * 0.4;
   const opening = vagina ? [0, vagina.pivot[1], vagina.pivot[2]] : [0, legY === undefined ? bottom + 0.4 : Math.max(bottom + 0.4, legY - 1.5), middleZ];
-  return { chain, box: [[-halfWidth, halfWidth], [bottom, bottom + height], [trunk.lo[2], trunk.lo[2] + depth]], opening: opening.map((v) => Math.round(v * 1000) / 1000) };
+  const outline = measureOutline(geometry);
+  return { chain, box: [[-halfWidth, halfWidth], [bottom, bottom + height], [trunk.lo[2], trunk.lo[2] + depth]], opening: opening.map((v) => Math.round(v * 1000) / 1000), ...(outline ? { outline } : {}) };
 }
 
 /**
@@ -355,6 +426,12 @@ function profile(/** @type {number} */ t) {
 export const anglesForNormal = anglesForFront;
 
 /**
+ * How far a smooth belly stands out of her torso's front at each size, as a share of her torso's
+ * width (a full-term belly about doubles a blocky torso's depth from the side; 0: inside her).
+ */
+export const BELLY_REACH = [0, 0, 0.07, 0.12, 0.18, 0.25, 0.32, 0.4, 0.48, 0.55];
+
+/**
  * Turns a fitted belly (fitBelly) into a smooth one: the mod's boxes make way for a shell of thin
  * slabs, each turned to lie tangent to a pregnant profile (an ellipsoid-like surface fullest below
  * the navel, as wide as a bit more than her torso, as deep as the mod's belly of that size would be
@@ -364,9 +441,9 @@ export const anglesForNormal = anglesForFront;
  * out wherever it is.
  * @param {any} fitted a geometry file from fitBelly
  * @param {Body} body the waist box the belly was fitted to
- * @param {{ rows?: number, steps?: number }} [options]
+ * @param {{ rows?: number, steps?: number, phase?: number }} [options] phase: her belly's size (else read from the geometry's id, ..._pN)
  */
-export function smoothBelly(fitted, body, { rows = 16, steps = 12 } = {}) {
+export function smoothBelly(fitted, body, { rows = 16, steps = 12, phase = /** @type {number | undefined} */ (undefined) } = {}) {
   const doc = JSON.parse(JSON.stringify(fitted));
   const g = doc['minecraft:geometry'][0];
   const byName = new Map(g.bones.map((/** @type {any} */ b) => [b.name, b]));
@@ -384,22 +461,115 @@ export function smoothBelly(fitted, body, { rows = 16, steps = 12 } = {}) {
   const sx = (bx[1] - bx[0]) / (PLAYER_BOX[0][1] - PLAYER_BOX[0][0]);
   const sz = torsoDepth / (PLAYER_BOX[2][1] - PLAYER_BOX[2][0]);
   // Width: the fitted belly's, but never much more than her torso; height: from just under the
-  // waist bottom to where the fitted belly ends under her chest; depth: the mod's belly on her,
-  // scaled by her width rather than her (shallow) torso, measured from a plane inside the torso.
+  // waist bottom to where the fitted belly ends under her chest.
   const W = Math.min((hi[0] - lo[0]) / 2, torsoHalf * 1.15);
-  const y0 = Math.max(lo[1], by[0] - 0.1 * boxHeight);
-  const y1 = Math.max(y0 + 2, Math.min(hi[1], by[1] - 0.15 * boxHeight));
-  const H = y1 - y0;
+  let y0 = Math.max(lo[1], by[0] - 0.1 * boxHeight);
+  let y1 = Math.max(y0 + 2, Math.min(hi[1], by[1] - 0.15 * boxHeight));
   const zBack = bz[0] + torsoDepth * 0.45;
-  // The mod's depth on her, eased toward (never past) her belly's height: every size is deeper than
-  // the one before, and a late belly stays round instead of growing into a tube.
+  // The mod's depth on her, eased toward (never past) her belly's height (only when her size is not known).
   const reach = Math.max(0.35, (hi[2] - lo[2]) * (sx / sz) * 0.85 - (zBack - hi[2]) * 0.5);
-  const D = Math.max(0.35, 0.98 * H * Math.tanh((1.1 * reach) / H));
-  /** A point of the surface at height fraction t and angle phi (0 = straight ahead, +/- pi/2 = the sides). */
+  const modDepth = Math.max(0.35, 0.98 * (y1 - y0) * Math.tanh((1.1 * reach) / (y1 - y0)));
+  // Fitted into her body (body.outline, measureOutline): the belly is only ever her front bulging
+  // out. Its edge runs inside her, a little behind her front and within her sides at every height,
+  // so nothing of it shows from behind or past her flanks, and it is only as tall as her middle is
+  // (not down between her legs). Her outline is smoothed so the edge never leaves her: her
+  // half-width eroded then averaged (never wider than she is anywhere near), her front averaged,
+  // the edge's depth her front dilated then averaged (never in front of her anywhere near).
+  const outline = body.outline;
+  const MIN_HALF = 1;
+  /** @type {(y: number) => { half: number, front: number, rim: number }} */
+  let her = () => ({ half: torsoHalf, front: bz[0], rim: zBack });
+  if (outline && outline.half.length) {
+    const n = outline.half.length, step = outline.step;
+    const index = (/** @type {number} */ y) => Math.max(0, Math.min(n - 1, Math.floor((y - outline.y0) / step)));
+    // where her middle is solid around the belly's own middle
+    let mid = index((y0 + y1) / 2);
+    if (outline.half[mid] < MIN_HALF) {
+      for (let d = 1; d < n; d++) {
+        if (outline.half[mid - d] >= MIN_HALF) { mid -= d; break; }
+        if (outline.half[mid + d] >= MIN_HALF) { mid += d; break; }
+      }
+    }
+    let a = mid, b = mid;
+    while (a > 0 && outline.half[a - 1] >= MIN_HALF && outline.front[a - 1] !== undefined) a--;
+    while (b < n - 1 && outline.half[b + 1] >= MIN_HALF && outline.front[b + 1] !== undefined) b++;
+    const bottom = outline.y0 + a * step, top = outline.y0 + (b + 1) * step;
+    if (top - bottom >= 2) {
+      y0 = Math.max(y0, bottom);
+      y1 = Math.min(Math.max(y1, y0 + 2), top);
+      if (y1 - y0 < 2) y0 = Math.max(bottom, y1 - 2);
+    }
+    const K = Math.max(1, Math.round(0.75 / step));
+    const at = (/** @type {(number | undefined)[]} */ list, /** @type {number} */ i) => {
+      const j = Math.max(0, Math.min(n - 1, i));
+      if (list[j] !== undefined) return /** @type {number} */ (list[j]);
+      for (let d = 1; d < n; d++) {
+        if (list[j - d] !== undefined) return /** @type {number} */ (list[j - d]);
+        if (list[j + d] !== undefined) return /** @type {number} */ (list[j + d]);
+      }
+      return bz[0];
+    };
+    const halfAt = (/** @type {number} */ i) => (i < 0 || i >= n ? 0 : outline.half[i]);
+    const window = (/** @type {number} */ i, /** @type {(j: number) => number} */ f, /** @type {(a: number, b: number) => number} */ pick) => {
+      let v = f(i - K);
+      for (let d = -K + 1; d <= K; d++) v = pick(v, f(i + d));
+      return v;
+    };
+    const average = (/** @type {number} */ i, /** @type {(j: number) => number} */ f) => {
+      let sum = 0;
+      for (let d = -K; d <= K; d++) sum += f(i + d);
+      return sum / (2 * K + 1);
+    };
+    const halfS = Array.from({ length: n }, (_, i) => average(i, (j) => window(j, halfAt, Math.min)));
+    const frontS = Array.from({ length: n }, (_, i) => average(i, (j) => at(outline.front, j)));
+    const rimS = Array.from({ length: n }, (_, i) => {
+      const deepest = average(i, (j) => window(j, (k) => at(outline.front, k), Math.max));
+      const back = at(outline.back, i);
+      return Math.min(deepest + Math.min(0.6, 0.35 * Math.max(0, back - deepest)), Math.max(deepest + 0.1, back - 0.3));
+    });
+    const lerp = (/** @type {number[]} */ list, /** @type {number} */ y) => {
+      const f = (y - outline.y0) / step - 0.5;
+      const i = Math.max(0, Math.min(n - 1, Math.floor(f))), j = Math.min(n - 1, i + 1), w = Math.max(0, Math.min(1, f - i));
+      return list[i] + (list[j] - list[i]) * w;
+    };
+    her = (y) => ({ half: lerp(halfS, y), front: lerp(frontS, y), rim: lerp(rimS, y) });
+  }
+  const H = y1 - y0;
+  // In her own proportions: how far the belly stands out of her front is a share of her torso's
+  // width for the size (BELLY_REACH), so a small body carries a belly her size and a full term one
+  // about doubles her depth from the side, never the mod's player-sized belly stretched onto her;
+  // the first two sizes stay inside her. (A wasp waist does not grow a belly forward into a cone.)
+  const size = phase ?? Number(/_p(\d)$/.exec(g.description.identifier)?.[1]);
+  const share = Number.isInteger(size) ? BELLY_REACH[size] : undefined;
+  const middleHalf = Math.max(MIN_HALF, ...[0.35, 0.45, 0.55].map((t) => her(y0 + t * H).half));
+  const d0 = zBack - bz[0];
+  const Pmax = share === undefined ? modDepth - d0 : share > 0 ? Math.min(share * 2 * torsoHalf, 1.6 * middleHalf + 0.6) : -0.3;
+  const D = d0 + Math.max(0.35, Pmax);
+  // Seamless with her: the round belly joins her front by a fillet (a soft union of the two), so it
+  // rises out of her under her chest and tucks back into her at her hips, just under her front at
+  // both ends; its cross-section is a little fuller at the corners, like her torso's.
+  const wEnd = Math.min(W, torsoHalf * 0.96);
+  const Wc = Math.min(W, torsoHalf * 1.04);
+  /** The fillet: a soft max of x and 0 whose corner is about k round. */
+  const smax = (/** @type {number} */ x, /** @type {number} */ k) => (x + Math.sqrt(x * x + k * k)) / 2;
+  /** `raw` joined onto `base`: exactly `base` where raw is 0, raw itself where it stands well out of it. */
+  const join = (/** @type {number} */ raw, /** @type {number} */ base, /** @type {number} */ k) => base + smax(raw - base, k) - smax(-base, k);
+  // a long soft slope under her chest, a rounder tuck at the bottom
+  const kTop = Math.max(0.8, 0.22 * H), kBottom = Math.max(0.5, 0.1 * H);
+  const fillet = (/** @type {number} */ t) => kBottom + (kTop - kBottom) * t * t * (3 - 2 * t);
+  /** How far the belly stands out of her front at height t (just under it at both ends). */
+  const outAt = (/** @type {number} */ t) => (Pmax <= 0 ? Pmax : join((Pmax + d0) * profile(t), d0 - 0.15, fillet(t)) - d0);
+  /** Its half-width: round at the ends, never past her sides (inside them by a little). */
+  const widthAt = (/** @type {number} */ t) => Math.max(0.3, Math.min(join(Wc * profile(t), wEnd, 0.8), her(y0 + t * H).half - 0.2));
+  const CORNER = 0.8;
+  const curve = (/** @type {number} */ v) => Math.sign(v) * Math.pow(Math.abs(v), CORNER);
+  /** A point of the surface at height fraction t and angle phi (0 = straight ahead, +/- pi/2 = its edge, inside her). */
   const point = (/** @type {number} */ t, /** @type {number} */ phi) => {
-    const r = profile(t);
-    return [W * r * Math.sin(phi), y0 + t * H, zBack - D * r * Math.cos(phi)];
+    const y = y0 + t * H, h = her(y);
+    const front = h.front - outAt(t), rim = Math.max(h.rim, front + 0.05);
+    return [widthAt(t) * curve(Math.sin(phi)), y, rim - (rim - front) * curve(Math.cos(phi))];
   };
+  const rimAt = (/** @type {number} */ t) => point(t, Math.PI / 2)[2];
   const normal = (/** @type {number} */ t, /** @type {number} */ phi) => {
     const e = 1e-3;
     const a = point(t, phi + e).map((v, k) => v - point(t, phi - e)[k]);
@@ -407,8 +577,8 @@ export function smoothBelly(fitted, body, { rows = 16, steps = 12 } = {}) {
     let n = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
     const len = Math.hypot(...n) || 1;
     n = n.map((v) => v / len);
-    // outward: away from the belly's axis (which runs up the back plane)
-    const out = [point(t, phi)[0], 0, point(t, phi)[2] - zBack];
+    // outward: away from the belly's axis (which runs up its edge, inside her)
+    const out = [point(t, phi)[0], 0, point(t, phi)[2] - rimAt(t)];
     if (n[0] * out[0] + n[2] * out[2] < 0) n = n.map((v) => -v);
     return n;
   };
@@ -457,10 +627,10 @@ export function smoothBelly(fitted, body, { rows = 16, steps = 12 } = {}) {
     }
   }
   // The underside: a flat cap closing the bottom.
-  const rb = profile(T0 + 0.02);
-  if (W * rb > 0.3) {
-    const a = 2 * W * rb * 1.05, b = D * rb * 1.1;
-    cubes.push({ origin: [round(-a / 2), round(y0), round(zBack - b)], size: [round(a), 0.5, round(b)], uv: patchUv(0, 0.06, -0.4, 0.4) });
+  {
+    const front = point(T0, 0)[2], rim = rimAt(T0);
+    const a = 2 * widthAt(T0) * 1.02, b = Math.max(0.3, (rim - front) * 1.05);
+    cubes.push({ origin: [round(-a / 2), round(y0), round(rim - b)], size: [round(a), 0.5, round(b)], uv: patchUv(0, 0.06, -0.4, 0.4) });
   }
   belly.cubes = cubes;
   delete belly.rotation;
@@ -551,3 +721,93 @@ export function addNewborn(doc, body, { egg = false, mount = /** @type {number[]
   g.bones.push(...built.bones.filter((/** @type {any} */ b) => b.name !== 'hip'));
   return doc;
 }
+
+/**
+ * The mod's own belly of one size (our mobs' and the player's per-size bodies, and so every belly
+ * fitted from them), brought to her body's proportions: no wider than her torso, standing out of
+ * her front by her size's share of her torso's width (BELLY_REACH, a little at the first sizes),
+ * from her hips to under her chest instead of hanging to her knees. The belly's cubes are scaled
+ * (their box UV turned into per-face UV first, so they keep their texels); its kicks, its baby and
+ * any other little parts keep their size and move with the surface. Changes `doc` in place.
+ * @param {any} doc a geometry file whose geometry has a `belly` bone
+ * @param {number} phase her belly's size, 0..9
+ * @returns {boolean} whether there was a belly to fit
+ */
+export function proportionBelly(doc, phase) {
+  const g = doc['minecraft:geometry']?.[0];
+  const bones = /** @type {any[]} */ (g?.bones ?? []);
+  if (!bones.some((b) => b.name === 'belly')) return false;
+  const names = new Set(['belly']);
+  for (let grew = true; grew;) {
+    grew = false;
+    for (const b of bones) if (b.parent && names.has(b.parent) && !names.has(b.name)) { names.add(b.name); grew = true; }
+  }
+  const small = (/** @type {string} */ n) => /kick|crown|fetus|baby|navel|egg/i.test(n);
+  const box = (/** @type {(b: any) => boolean} */ keep) => {
+    const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+    for (const b of bones) if (keep(b)) for (const c of b.cubes ?? []) for (let k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], c.origin[k]); hi[k] = Math.max(hi[k], c.origin[k] + c.size[k]); }
+    return lo[0] === Infinity ? undefined : { lo, hi };
+  };
+  const belly = box((b) => names.has(b.name) && !small(b.name));
+  if (!belly) return false;
+  // her torso: the body bone's own cubes (a player's 8 x 12 x 4 when she has none of her own)
+  const own = box((b) => b.name === 'body');
+  const torso = own && own.hi[0] - own.lo[0] >= 4 ? own : { lo: [-4, 12, -2], hi: [4, 24, 2] };
+  const width = torso.hi[0] - torso.lo[0], front = torso.lo[2], back = torso.hi[2];
+  // within her sides (a little inside them), so nothing of it shows from behind
+  const fx = Math.min(1, (width - 0.3) / Math.max(1e-3, belly.hi[0] - belly.lo[0]));
+  const reach = Math.max(BELLY_REACH[phase] ?? 0.55, 0.06) * width;
+  const out = front - belly.lo[2];
+  const fz = out > reach ? reach / out : 1;
+  // what of it is behind her front stays well inside her (the mod's sides reach back past her back)
+  const inside = front + 0.6 * (back - front);
+  const fb = belly.hi[2] > inside ? (inside - front) / Math.max(1e-3, belly.hi[2] - front) : 1;
+  const tall = belly.hi[1] - belly.lo[1], room = torso.hi[1] - torso.lo[1];
+  const fy = Math.min(1, room / Math.max(1e-3, tall));
+  let bottom = Math.max(belly.lo[1], torso.lo[1] - 1);
+  bottom = Math.min(bottom, torso.hi[1] - 1 - tall * fy);
+  if (fx === 1 && fz === 1 && fb === 1 && fy === 1 && bottom === belly.lo[1]) return true;
+  const map = (/** @type {number[]} */ p) => [p[0] * fx, bottom + (p[1] - belly.lo[1]) * fy, p[2] < front ? front + (p[2] - front) * fz : front + (p[2] - front) * fb];
+  for (const b of bones) {
+    if (!names.has(b.name)) continue;
+    if (b.pivot) b.pivot = map(b.pivot).map(round);
+    for (const cube of b.cubes ?? []) {
+      const lo = cube.origin, hi = cube.origin.map((/** @type {number} */ o, /** @type {number} */ k) => o + cube.size[k]);
+      // (the kicks' limbs, inside her belly, shrink with it; a baby or an egg keeps its size)
+      if (small(b.name) && !/kick/i.test(b.name)) {
+        const mid = lo.map((/** @type {number} */ v, /** @type {number} */ k) => (v + hi[k]) / 2);
+        const moved = map(mid).map((v, k) => v - mid[k]);
+        cube.origin = lo.map((/** @type {number} */ v, /** @type {number} */ k) => round(v + moved[k]));
+      } else {
+        if (Array.isArray(cube.uv)) { cube.uv = facesOf(cube, !!b.mirror); delete cube.mirror; }
+        const a = map(lo), z = map(hi);
+        cube.origin = a.map(round);
+        cube.size = z.map((v, k) => round(Math.max(0.01, v - a[k])));
+      }
+      if (cube.pivot) cube.pivot = map(cube.pivot).map(round);
+    }
+  }
+  // the kicks' limbs rest a little behind her belly's skin (room to kick out to it, the navel opening
+  // in front of them), still inside her
+  const skin = box((b) => names.has(b.name) && !small(b.name));
+  for (const b of bones) {
+    if (!skin || !names.has(b.name) || !/kick/i.test(b.name) || (b.parent && /kick/i.test(b.parent))) continue;
+    const limb = [b, ...bones.filter((x) => x !== b && /kick/i.test(x.name) && names.has(x.name) && x.parent === b.name)];
+    const cubes = limb.flatMap((x) => x.cubes ?? []);
+    if (!cubes.length) continue;
+    const near = Math.min(...cubes.map((c) => c.origin[2])), deep = Math.max(...cubes.map((c) => c.origin[2] + c.size[2]));
+    const shift = Math.min(skin.lo[2] + LIMB_REST - near, back - 0.3 - deep);
+    if (shift <= 0) continue;
+    for (const x of limb) {
+      if (x.pivot) x.pivot[2] = round(x.pivot[2] + shift);
+      for (const c of x.cubes ?? []) {
+        c.origin[2] = round(c.origin[2] + shift);
+        if (c.pivot) c.pivot[2] = round(c.pivot[2] + shift);
+      }
+    }
+  }
+  return true;
+}
+
+/** How far behind her belly's skin the kicks' limbs rest in a proportioned belly (proportionBelly). */
+const LIMB_REST = 1.3;

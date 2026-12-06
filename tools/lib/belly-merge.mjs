@@ -24,6 +24,13 @@ export function boxRect(/** @type {any} */ cube) {
   return [Math.floor(cube.uv[0]), Math.floor(cube.uv[1]), 2 * (w + d), d + h];
 }
 
+/** The texel rectangle around per-face UVs: [x, y, width, height]. */
+function faceRect(/** @type {{ uv: number[], uv_size: number[] }[]} */ faces) {
+  const xs = faces.flatMap((f) => [f.uv[0], f.uv[0] + f.uv_size[0]]), ys = faces.flatMap((f) => [f.uv[1], f.uv[1] + f.uv_size[1]]);
+  const x = Math.floor(Math.min(...xs)), y = Math.floor(Math.min(...ys));
+  return [x, y, Math.ceil(Math.max(...xs)) - x, Math.ceil(Math.max(...ys)) - y];
+}
+
 /**
  * @param {{ base: any, phases: any[], baseTexture: Image | null, phaseTextures: (Image | null)[], relocate?: boolean, bellyPivot?: number[] }} input
  * @returns {{ geometry: any, texture: Image | null, rects: Record<number, number[][]> }}
@@ -63,13 +70,16 @@ export function mergeBellies({ base, phases, baseTexture, phaseTextures, relocat
       if (names.has(bone.name)) throw new Error(`duplicate bone ${bone.name}`);
       names.add(bone.name);
       for (const cube of bone.cubes ?? []) {
-        if (!Array.isArray(cube.uv)) continue;
-        const [u, v, w, h] = boxRect(cube);
+        const faces = Array.isArray(cube.uv) ? undefined : Object.values(cube.uv ?? {}).filter((f) => f && Array.isArray(f.uv));
+        if (faces && !faces.length) continue;
+        // (a per-face cube, a belly fitted to her proportions: the rectangle around its faces moves as one)
+        const [u, v, w, h] = faces ? faceRect(faces) : boxRect(cube);
         if (relocate && canvas && texture) {
           if (shelfX + w > canvas.width) { shelfX = 0; shelfY += shelfH; shelfH = 0; }
           grow(shelfY + h);
           blit(texture, u, v, w, h, canvas, shelfX, shelfY);
-          cube.uv = [shelfX, shelfY];
+          if (faces) for (const f of faces) f.uv = [f.uv[0] - u + shelfX, f.uv[1] - v + shelfY];
+          else cube.uv = [shelfX, shelfY];
           rects[n].push([shelfX, shelfY, w, h]);
           shelfX += w;
           shelfH = Math.max(shelfH, h);

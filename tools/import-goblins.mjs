@@ -24,7 +24,8 @@ import { strFromU8, unzipSync } from 'fflate';
 import { crowningLines } from './lib/crowning.mjs';
 import { stringifyEntity } from './lib/entity-json.mjs';
 import { poseAt } from './lib/geo-render.mjs';
-import { FAMILY_TAG, MINEPREGGO_PROPERTIES, MOD, POSES, bellyPreAnimation, initializers, phaseEvents, SPAWN_PREGNANT } from './lib/belly-render.mjs';
+import { FAMILY_TAG, MINEPREGGO_PROPERTIES, MOD, PHASES, POSES, bellyPreAnimation, initializers, phaseEvents, SPAWN_PREGNANT } from './lib/belly-render.mjs';
+import { BELLY_REACH } from './lib/belly-fit.mjs';
 import { GOBLIN_RIGS, goblinCrowning, goblinPoseAnimations, ownPose } from './lib/goblins-poses.mjs';
 import { walkJiggleAnimation } from './lib/walk-jiggle.mjs';
 import { LABOR } from './lib/birth-moves.mjs';
@@ -191,22 +192,93 @@ function channel(/** @type {any} */ value) {
   return frames;
 }
 
+/**
+ * The mod's sizes of her belly cubes, smallest first: from which phase each shows, and its scale then,
+ * growing by a step a phase up to a top (each cube of the goblins hangs under the one before, so its
+ * scale multiplies theirs; the Bloatberry girl's two hang side by side).
+ */
+const BELLY_SIZES = {
+  3: [{ from: 0, base: 0.7, step: 0.15, top: 1.0 }, { from: 2, base: 0.45, step: 0.1, top: 1.0 }, { from: 6, base: 0.6, step: 0.07, top: 0.86 }],
+  2: [{ from: 0, base: 0.7, step: 0.15, top: 1.0 }, { from: 2, base: 0.5, step: 0.09, top: 1.15 }],
+};
+const sizeAt = (/** @type {{ from: number, base: number, step: number, top: number }} */ s, /** @type {number} */ p) => (p >= s.from ? Math.min(s.top, s.base + s.step * (p - s.from)) : 0);
+
+/**
+ * Her belly in proportion to her, as every mother's (tools/lib/belly-fit.mjs BELLY_REACH): the mod's
+ * cubes swell far past her waist, so at each phase each outer belly bone gets a factor per axis that
+ * keeps the cubes it shows within her torso's width (never out of her sides or back), its height
+ * (hanging at most a pixel below it), and out of its front by the share of her width a belly
+ * reaches at that phase. Returns the factors by phase, by outer bone.
+ */
+function bellyProportions(/** @type {any} */ geometry, /** @type {string[]} */ bones) {
+  /** @type {Map<string, any>} */
+  const byName = new Map(geometry.bones.map((/** @type {any} */ b) => [b.name, b]));
+  const belly = new Set([...bones, 'navel']);
+  const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+  for (const c of byName.get('body')?.cubes ?? []) {
+    for (let a = 0; a < 3; a++) {
+      lo[a] = Math.min(lo[a], c.origin[a] - (c.inflate ?? 0));
+      hi[a] = Math.max(hi[a], c.origin[a] + c.size[a] + (c.inflate ?? 0));
+    }
+  }
+  if (!Number.isFinite(lo[0])) throw new Error(`${geometry.description.identifier}: no torso to fit her belly to`);
+  const width = hi[0] - lo[0];
+  const tops = bones.filter((n) => !belly.has(byName.get(n)?.parent));
+  const sizes = BELLY_SIZES[/** @type {2 | 3} */ (bones.length)];
+  return PHASES.map((p) => {
+    /** @type {Record<string, number>} */
+    const scale = Object.fromEntries(bones.map((n, i) => [n, sizeAt(sizes[i], p)]));
+    return Object.fromEntries(tops.map((top) => {
+      const P = byName.get(top).pivot;
+      const blo = [Infinity, Infinity, Infinity], bhi = [-Infinity, -Infinity, -Infinity];
+      for (const b of geometry.bones) {
+        // its chain of belly bones up to this outer one (none shown while any of them is scaled away)
+        const chain = [];
+        for (let x = b; x && belly.has(x.name); x = byName.get(x.parent)) {
+          chain.push(x);
+          if (x.name === top) break;
+        }
+        if (chain.at(-1)?.name !== top || chain.some((x) => (scale[x.name] ?? 1) === 0)) continue;
+        for (const c of b.cubes ?? []) {
+          const i = c.inflate ?? 0;
+          for (let k = 0; k < 8; k++) {
+            let q = [0, 1, 2].map((a) => ((k >> a) & 1 ? c.origin[a] + c.size[a] + i : c.origin[a] - i));
+            for (const x of chain) q = q.map((v, a) => x.pivot[a] + (scale[x.name] ?? 1) * (v - x.pivot[a]));
+            for (let a = 0; a < 3; a++) { blo[a] = Math.min(blo[a], q[a]); bhi[a] = Math.max(bhi[a], q[a]); }
+          }
+        }
+      }
+      if (!Number.isFinite(blo[0])) return [top, [1, 1, 1]];
+      const front = lo[2] - Math.max(BELLY_REACH[p], 0.06) * width;
+      const fz = blo[2] < front ? (P[2] - front) / (P[2] - blo[2]) : 1;
+      const half = Math.max(P[0] - blo[0], bhi[0] - P[0]);
+      const fx = Math.min(1, (width / 2 - 0.15) / half);
+      let fy = Math.min(1, (hi[1] - lo[1]) / (bhi[1] - blo[1]));
+      if (P[1] + fy * (blo[1] - P[1]) < lo[1] - 1) fy = Math.min(fy, (P[1] - (lo[1] - 1)) / (P[1] - blo[1]));
+      return [top, [fx, fy, fz].map((f) => Math.round(f * 1000) / 1000)];
+    }));
+  });
+}
+
 /** Her belly through the phases: the smallest cube is her waist; the next ones swell out of it, and are gone once she has given birth. */
-function bellyAnimation(/** @type {string[]} */ bones) {
+function bellyAnimation(/** @type {string[]} */ bones, /** @type {any} */ geometry) {
   /** @type {Record<string, any>} */
   const out = {};
   // growth within a phase (0..1) eases the size towards the next one
-  const at = (/** @type {number} */ from, /** @type {number} */ step, /** @type {number} */ top) => `math.min(${top}, ${from} + ${step} * (v.bp - %S + v.belly_growth))`;
   const born = "!(v.pose == 'postbirth')";
-  // the smallest cube: a soft tummy from the first phase (hidden when she is not pregnant, as the mod hides it)
-  out[bones[0]] = { scale: `v.bp >= 0 ? math.min(1.0, 0.7 + 0.15 * (v.bp + v.belly_growth)) : 0.0` };
-  if (bones.length === 3) {
-    // (each cube hangs under the one before, so its scale multiplies theirs)
-    out[bones[1]] = { scale: `v.bp >= 2 && ${born} ? ${at(0.45, 0.1, 1.0).replace('%S', '2')} : 0.0` };
-    out[bones[2]] = { scale: `v.bp >= 6 && ${born} ? ${at(0.6, 0.07, 0.86).replace('%S', '6')} : 0.0` };
-  } else {
-    out[bones[1]] = { scale: `v.bp >= 2 && ${born} ? ${at(0.5, 0.09, 1.15).replace('%S', '2')} : 0.0` };
-  }
+  const sizes = BELLY_SIZES[/** @type {2 | 3} */ (bones.length)];
+  const fit = bellyProportions(geometry, bones);
+  // a factor of each phase, eased towards the next one's by the growth within the phase
+  const byPhase = (/** @type {number[]} */ f) => PHASES.slice(0, -1).reduceRight((rest, p) => `(v.bp <= ${p} ? math.lerp(${f[p]}, ${f[p + 1]}, v.belly_growth) : ${rest})`, `${f[PHASES.length - 1]}`);
+  bones.forEach((bone, i) => {
+    const s = sizes[i];
+    // the smallest cube: a soft tummy from the first phase (hidden when she is not pregnant, as the mod
+    // hides it); the others swell out of it from their phase, and are gone once she has given birth
+    const scale = i === 0
+      ? `v.bp >= 0 ? math.min(${s.top.toFixed(1)}, ${s.base} + ${s.step} * (v.bp + v.belly_growth)) : 0.0`
+      : `v.bp >= ${s.from} && ${born} ? math.min(${s.top}, ${s.base} + ${s.step} * (v.bp - ${s.from} + v.belly_growth)) : 0.0`;
+    out[bone] = { scale: fit[0][bone] ? [0, 1, 2].map((a) => `(${scale}) * ${byPhase(fit.map((f) => f[bone][a]))}`) : scale };
+  });
   return { loop: true, bones: out };
 }
 
@@ -360,7 +432,7 @@ for (const girl of GIRLS) {
   }
   const has = (/** @type {string | null} */ name) => !!name && !!animations[animId(name)];
   for (const [move, names] of Object.entries(girl.moves)) for (const name of names) if (name && !has(name)) throw new Error(`${slug}: her ${move} animation ${name} is missing from ${girl.file}.animation.json`);
-  animations[animId('mp_belly')] = bellyAnimation(girl.belly);
+  animations[animId('mp_belly')] = bellyAnimation(girl.belly, geometry);
   animations[animId('mp_kicks')] = kickAnimation(girl.belly);
   animations[animId('mp_contraction')] = contractionAnimation(girl.belly);
   animations[animId('mp_push')] = laborAnimation(girl.belly);

@@ -22,6 +22,7 @@ import { FAMILY_CROWNING, FETUS_MODELS, PLAYER_BABIES, chainOf, crowningGeometry
 import { decodePng, encodePng } from './lib/png.mjs';
 import { NAVEL_SPECIES, TONES, atlas, attachableGeometry, descendants, fetusSlot, navelOpening, offsetUv, recolor, skinBase } from './lib/belly-attachable.mjs';
 import { kindOf, markKicks } from './lib/kick-marks.mjs';
+import { proportionBelly } from './lib/belly-fit.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const RP = join(ROOT, 'packs/resource');
@@ -198,6 +199,9 @@ for (const [id, javaClass, method, registered] of PLAYER_MODELS) {
   const bones = geometry['minecraft:geometry'][0].bones;
   for (const bone of bones) if (!bone.parent) bone.parent = bone.name === 'body' ? 'waist' : 'root';
   bones.unshift({ name: 'root', pivot: [0, 0, 0] }, { name: 'waist', parent: 'root', pivot: [0, 12, 0] });
+  // (each size's belly in her proportions, before anything is fitted or measured from it)
+  const size = /_p(\d)$/.exec(id)?.[1];
+  if (size !== undefined) proportionBelly(geometry, Number(size));
   writeFile(join(modelOut, `${id}.geo.json`), JSON.stringify(geometry, null, 2) + '\n');
 }
 for (const [id, javaClass, method, registered] of MODELS) {
@@ -216,6 +220,8 @@ for (const [id, javaClass, method, registered] of MODELS) {
         ]
       : [],
   });
+  const size = /_p(\d)$/.exec(id)?.[1];
+  if (size !== undefined) proportionBelly(geometry, Number(size));
   writeFile(join(modelOut, `${id}.geo.json`), JSON.stringify(geometry, null, 2) + '\n');
 }
 
