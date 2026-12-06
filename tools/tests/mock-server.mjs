@@ -126,6 +126,22 @@ export class ItemStack {
   constructor(typeId, amount = 1) {
     this.typeId = typeId;
     this.amount = amount;
+    this.nameTag = undefined;
+    this.dynamic = new Map();
+    this.lore = [];
+  }
+  getDynamicProperty(key) {
+    return this.dynamic.get(key);
+  }
+  setDynamicProperty(key, value) {
+    if (value === undefined) this.dynamic.delete(key);
+    else this.dynamic.set(key, value);
+  }
+  setLore(lore = []) {
+    this.lore = [...lore];
+  }
+  getLore() {
+    return [...this.lore];
   }
   getComponent(id) {
     if (id === 'minecraft:food') {
@@ -192,12 +208,20 @@ export class Player {
         },
       },
       'minecraft:equippable': {
+        // (the hands, and the chest: a chestplate she wears)
+        getEquipmentSlot: (slot) => ({
+          getItem: () => (slot === EquipmentSlot.Mainhand ? self.held : slot === EquipmentSlot.Offhand ? self.offhand : slot === EquipmentSlot.Chest ? self.chest : undefined),
+          setItem: (stack) => void (slot === EquipmentSlot.Mainhand ? (self.held = stack) : slot === EquipmentSlot.Offhand ? (self.offhand = stack) : slot === EquipmentSlot.Chest ? (self.chest = stack) : undefined),
+        }),
         getEquipment: (slot) => (slot === EquipmentSlot.Mainhand ? self.held : slot === EquipmentSlot.Offhand ? self.offhand : undefined),
         setEquipment: (slot, stack) => (slot === EquipmentSlot.Mainhand ? ((self.held = stack), true) : slot === EquipmentSlot.Offhand ? ((self.offhand = stack), true) : true),
       },
     };
     /** @type {ItemStack | undefined} */
     this.offhand = undefined;
+    /** @type {ItemStack | undefined} */
+    this.chest = undefined;
+    this.selectedSlotIndex = 0;
     this.isInWater = false;
     this.fireSeconds = 0;
     this.teleports = [];

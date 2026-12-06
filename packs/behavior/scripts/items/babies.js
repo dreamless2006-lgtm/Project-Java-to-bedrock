@@ -6,6 +6,7 @@
 // adult), tamed to you, who follows you and fights for you. Never pregnant, never in a scene.
 import { EquipmentSlot, system, world } from '@minecraft/server';
 import { lineOf } from './lines.js';
+import { nurse } from '../pregnancy/nursing.js';
 
 /** A baby item: every minepreggo:baby_* but the Potion of Baby Duplication. */
 export const BABY = /^minepreggo:baby_(?!duplication)[a-z_]+$/;
@@ -30,7 +31,7 @@ export function cuddle(/** @type {import('@minecraft/server').Player} */ player,
   return true;
 }
 
-const BORN = 'minepreggo:born';
+export const BORN = 'minepreggo:born';
 /** A Minecraft day: how long a baby takes to grow up. */
 export const GROWING_TICKS = 24000;
 const SONS = ['Alex', 'Ben', 'Caleb', 'Dorian', 'Eli', 'Finn', 'Gabe', 'Hugo', 'Ivan', 'Jasper', 'Kai', 'Leo', 'Milo', 'Noah', 'Owen', 'Rowan', 'Silas', 'Theo'];
@@ -88,5 +89,7 @@ world.afterEvents.itemUse.subscribe(({ source, itemStack }) => {
     if (!growUp(source)) cuddle(source, itemStack.typeId);
     return;
   }
+  // a mother with milk nurses a hungry baby (pregnancy/nursing.js)
+  if (BABY.test(itemStack.typeId) && nurse(source, itemStack)) return;
   cuddle(source, itemStack.typeId);
 });

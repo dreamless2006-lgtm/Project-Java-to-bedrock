@@ -26,6 +26,8 @@ import './jenny/belly_scenes.js';
 import './jenny/kobold_eggs.js';
 import './player/compat.js';
 import './items/babies.js';
+import './pregnancy/belly_life.js';
+import './pregnancy/nursing.js';
 
 // The Jenny Mod Java Port's own scripts, merged into this pack by tools/import-jenny.mjs when its
 // packs are in vendor/jenny/ (a build without them simply has no Jenny girls).

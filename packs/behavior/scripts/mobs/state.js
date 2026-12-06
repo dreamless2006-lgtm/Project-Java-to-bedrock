@@ -33,6 +33,7 @@ import { FULLNESS } from './families.js';
  * @property {{ endTick: number, amplifier: number, sire?: string } | null} pending pending impregnation from a potion (or a courting); sire: a crossbred litter's father's kind
  * @property {string} [sire] the father's kind of the litter she carries, when not hers (pregnancy/crossbreed.js)
  * @property {string} [mutation] the kind of the version of her a crossbred litter made (pregnancy/cross_births.js)
+ * @property {{ typeId: string, born?: number, name?: string, giver: string, left: number }} [nursing] the baby she nurses now, given by a player (pregnancy/nursing.js)
  * @property {number} moveTimer ticks walked since the last back pain (P4+)
  * @property {number} hurtCooldown pregnancy pain damage cooldown
  * @property {number} courting ticks a vanilla counterpart has been next to her
@@ -67,7 +68,7 @@ export class MobRecord {
     /** @type {MobData} */
     this.data = { ...newMobData(), ...read(entity) };
     this.dirty = false;
-    /** @type {{ pose?: string, kick?: number, growth?: number, scene?: string, sire?: number, mutation?: number }} values last written to entity properties */
+    /** @type {{ pose?: string, kick?: number, growth?: number, scene?: string, sire?: number, mutation?: number, glow?: number, nursing?: boolean }} values last written to entity properties */
     this.sent = {};
     /** @type {{ x: number, z: number } | undefined} */
     this.lastPosition = undefined;
@@ -91,6 +92,8 @@ export class MobRecord {
      * @type {{ progress: number } | undefined}
      */
     this.laying = undefined;
+    /** system.currentTick of the last belly rub (pregnancy/belly_life.js: it calms her babies' fights) */
+    this.rubbedAt = -100;
   }
 
   save() {

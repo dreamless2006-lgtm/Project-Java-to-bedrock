@@ -18,6 +18,10 @@ import { openPregnancyMenu } from '../jenny/belly_scenes.js';
 import { openWahooMenu, ripe } from '../jenny/bed.js';
 import { CHESTPLATES, canWearArmor, wearArmor } from './armor.js';
 import { ellieAction } from '../story/ellie.js';
+import { eat, toolAction } from '../pregnancy/belly_life.js';
+import { stuffedLevel } from '../pregnancy/belly_state.js';
+import { nurseMob } from '../pregnancy/nursing.js';
+import { BABY } from '../items/babies.js';
 import { CROSS_POTION, SPECIES_KIND, crossFlourish, isCross, isKind, kindText, motherKind } from '../pregnancy/crossbreed.js';
 import { accelerate, accelerateGradually, calmDown, delayPregnancy, duplicateBabies, familyOf, getRecord, harmPregnancy, healPregnancy, induceFetalMovement, isIncapacitated, isTamed, nameOf, onEatSpicyFood, particles, playSound } from './system.js';
 
@@ -123,6 +127,17 @@ function feed(/** @type {MobRecord} */ record, /** @type {Player} */ player, /**
     playSound(entity, 'random.eat', 0.8);
     particles(entity, 'minecraft:heart_particle', 2);
     if (data.savage && data.fullness >= FULLNESS.calmAt) calmDown(record);
+    eat(entity, nutrition);
+  } else if (player.isSneaking) {
+    // stuffed past full by her owner, until she can't take another bite
+    if (stuffedLevel(entity.id) >= 3) {
+      player.onScreenDisplay.setActionBar({ translate: 'minepreggo.stuffed.mob.refuse', with: { rawtext: [nameOf(entity)] } });
+      return;
+    }
+    consumeHeld(player);
+    data.fullness = Math.min(FULLNESS.max, data.fullness + nutrition);
+    playSound(entity, 'random.eat', 0.8);
+    eat(entity, Math.round(nutrition * 1.5));
   }
   record.save();
 }
@@ -164,6 +179,9 @@ export function chooseAction(player, target, item) {
   // Ellie's story first: meeting her, her Goblin Coins (story/ellie.js)
   const story = ellieAction(player, target, id);
   if (story) return story;
+  // the Measuring Tape and the Womb Scanner, on any mother (pregnancy/belly_life.js)
+  const tool = toolAction(player, target, id);
+  if (tool) return tool;
 
   // Crouching with an empty hand on a pregnant female opens her pregnancy menu (the belly scenes,
   // help with the birth): one of your own tamed females, or any of the Jenny port's girls.
@@ -272,6 +290,8 @@ export function chooseAction(player, target, item) {
   }
   if (!tamed || family.external) return undefined;
   if (isIncapacitated(record)) return () => particles(target, 'minecraft:villager_angry', 2);
+  // a baby to nurse (pregnancy/nursing.js)
+  if (id && BABY.test(id)) return () => nurseMob(player, record);
 
   const p = data.pregnancy;
   if (id === 'minecraft:glass_bottle') {
@@ -280,7 +300,8 @@ export function chooseAction(player, target, item) {
   }
   if (id && family.foods[id] !== undefined) {
     const craving = p?.symptoms.CRAVING !== undefined && p.craving > 2;
-    if (data.fullness < FULLNESS.eatBelow || craving || data.savage) return () => feed(record, player, id);
+    // (crouching, her owner feeds her past full: pregnancy/belly_life.js stuffing)
+    if (data.fullness < FULLNESS.eatBelow || craving || data.savage || player.isSneaking) return () => feed(record, player, id);
   }
   return undefined;
 }

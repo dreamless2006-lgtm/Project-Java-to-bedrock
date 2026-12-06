@@ -8,6 +8,9 @@
 import { crossAmbient, playerSire, sireIndex } from '../pregnancy/crossbreed.js';
 import { system, world } from '@minecraft/server';
 import { CONFIG } from '../pregnancy/data.js';
+import { glowKind, shownBelly, stuffedLevel } from '../pregnancy/belly_state.js';
+import { isNursing } from '../pregnancy/nursing.js';
+import { kindIndex } from '../pregnancy/crossbreed.js';
 import { getRecord, pushProgress } from '../pregnancy/system.js';
 
 /** @typedef {import('@minecraft/server').Player} Player */
@@ -34,7 +37,15 @@ let warned = false;
 export function playerVisuals(/** @type {PlayerRecord} */ record) {
   const p = record.pregnancy;
   const gender = record.gender ?? 'unset';
-  if (!p || gender !== 'female') return { phase: -1, belly: 'none', pose: 'none', kick: 0, growth: 0, gender, skin: record.skin, navel: false, baby: 'none', sire: 0 };
+  // (her belly stuffed with food, a scan's glow on it, a baby at her breast: pregnancy/belly_life.js, nursing.js)
+  const id = record.player?.id ?? '';
+  const stuffed = gender === 'female' ? stuffedLevel(id) : 0;
+  const glow = kindIndex(glowKind(id, system.currentTick));
+  const nursing = isNursing(id);
+  if (!p || gender !== 'female') {
+    const shown = shownBelly(-1, stuffed);
+    return { phase: -1, belly: shown >= 0 ? `p${shown}` : 'none', pose: 'none', kick: 0, growth: 0, gender, skin: record.skin, navel: false, baby: 'none', sire: 0, glow, nursing };
+  }
   const pain = p.pain;
   // Rubbing (crouch + look down) plays Java's BELLY_RUBBING_Px arm animation; the belly-rub need
   // shows the belly animation; pains map to the labor/pain body animations.
@@ -52,7 +63,7 @@ export function playerVisuals(/** @type {PlayerRecord} */ record) {
   const baby = pain?.type === 'BIRTH' && p.birth ? p.birth.baby.toLowerCase() : 'none';
   // a crossbred litter: the father's kind, for her belly to move with both natures (pregnancy/crossbreed.js)
   const sire = sireIndex('baby', playerSire(p));
-  return { phase: p.phase, belly: `p${p.phase}`, pose, kick, growth: Math.round(growth * 100) / 100, gender, skin: record.skin, navel, baby, sire };
+  return { phase: p.phase, belly: `p${shownBelly(p.phase, stuffed)}`, pose, kick, growth: Math.round(growth * 100) / 100, gender, skin: record.skin, navel, baby, sire, glow, nursing };
 }
 
 /** Writes the visuals to the player's entity properties, only the ones that changed. */

@@ -32,6 +32,7 @@ const PARTICLES = /** @type {Record<string, string>} */ ({
   ender: 'minecraft:portal_reverse_particle', skeleton: 'minecraft:white_smoke_particle', goblin: 'minecraft:villager_happy', bunny: 'minecraft:heart_particle',
   spider: 'minecraft:basic_smoke_particle', piglet: 'minecraft:lava_particle', frog: 'minecraft:water_drip_particle', puppy: 'minecraft:heart_particle',
   kitten: 'minecraft:heart_particle', lamb: 'minecraft:totem_particle', dragon: 'minecraft:dragon_breath_trail', chick: 'minecraft:villager_happy',
+  foal: 'minecraft:totem_particle',
 });
 
 /** A mother's own kind, by her entity type (the player's is the human baby). */

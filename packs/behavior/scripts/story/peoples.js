@@ -28,7 +28,7 @@ export const SPECIES = {
   undead: { name: 'Undead', fertility: 0.3, litter: 0, pace: 1, cap: 10 },
   monster: { name: 'Monsterkin', fertility: 0.5, litter: 1, pace: 1, cap: 12 },
 };
-const BEASTS = /^minepreggo:(gardevoir|lucario|lopunny|lycanroc|wolf_girl|fox_girl|cat_girl|husky_girl|sheep_girl|raccoon_girl|skull_wolf_girl|dragon_girl|harpy_girl|bluebird_girl)$/;
+const BEASTS = /^minepreggo:(gardevoir|lucario|lopunny|lycanroc|wolf_girl|fox_girl|cat_girl|husky_girl|sheep_girl|raccoon_girl|skull_wolf_girl|dragon_girl|harpy_girl|bluebird_girl|pinkie_pie|twilight_sparkle|rainbow_dash|rarity|princess_cadance|cup_cake|queen_chrysalis|bat_pony)$/;
 /** A mob's species (undefined: not one of the peoples). */
 export function speciesOf(/** @type {string} */ typeId) {
   if (typeId.startsWith('worldbox:')) {

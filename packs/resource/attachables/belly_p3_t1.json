@@ -237,6 +237,7 @@
         "cross_fetal_lamb": "animation.minepreggo.cross.sire.fetal.lamb",
         "cross_fetal_dragon": "animation.minepreggo.cross.sire.fetal.dragon",
         "cross_fetal_chick": "animation.minepreggo.cross.sire.fetal.chick",
+        "cross_fetal_foal": "animation.minepreggo.cross.sire.fetal.foal",
         "cross_self_birth": "animation.minepreggo.cross.self.birth.baby",
         "cross_birth_baby": "animation.minepreggo.cross.sire.birth.baby",
         "cross_birth_zombie": "animation.minepreggo.cross.sire.birth.zombie",
@@ -254,6 +255,7 @@
         "cross_birth_lamb": "animation.minepreggo.cross.sire.birth.lamb",
         "cross_birth_dragon": "animation.minepreggo.cross.sire.birth.dragon",
         "cross_birth_chick": "animation.minepreggo.cross.sire.birth.chick",
+        "cross_birth_foal": "animation.minepreggo.cross.sire.birth.foal",
         "cross_self_birth_navel": "animation.minepreggo.cross.self.birth_navel.baby",
         "cross_birth_navel_baby": "animation.minepreggo.cross.sire.birth_navel.baby",
         "cross_birth_navel_zombie": "animation.minepreggo.cross.sire.birth_navel.zombie",
@@ -271,6 +273,7 @@
         "cross_birth_navel_lamb": "animation.minepreggo.cross.sire.birth_navel.lamb",
         "cross_birth_navel_dragon": "animation.minepreggo.cross.sire.birth_navel.dragon",
         "cross_birth_navel_chick": "animation.minepreggo.cross.sire.birth_navel.chick",
+        "cross_birth_navel_foal": "animation.minepreggo.cross.sire.birth_navel.foal",
         "cross_self_misc": "animation.minepreggo.cross.self.misc.baby",
         "cross_misc_baby": "animation.minepreggo.cross.sire.misc.baby",
         "cross_misc_zombie": "animation.minepreggo.cross.sire.misc.zombie",
@@ -287,7 +290,8 @@
         "cross_misc_kitten": "animation.minepreggo.cross.sire.misc.kitten",
         "cross_misc_lamb": "animation.minepreggo.cross.sire.misc.lamb",
         "cross_misc_dragon": "animation.minepreggo.cross.sire.misc.dragon",
-        "cross_misc_chick": "animation.minepreggo.cross.sire.misc.chick"
+        "cross_misc_chick": "animation.minepreggo.cross.sire.misc.chick",
+        "cross_misc_foal": "animation.minepreggo.cross.sire.misc.foal"
       },
       "render_controllers": [
         "controller.render.item_default"

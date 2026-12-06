@@ -108,6 +108,7 @@
           "variable.is_blinking = 0.0;",
           "variable.last_blink_time = 0.0;",
           "variable.melee_spear_equipped = 0.0;",
+          "variable.mp_native = 1.0;",
           "variable.attack_body_rot_y = 0.0;",
           "variable.belly_growth = 0.0;",
           "variable.boot_layer_visible = 0.0;",
@@ -124,6 +125,11 @@
           "variable.fp_belly_z = 0.0;",
           "variable.fp_boobs_y = 0.0;",
           "variable.fp_boobs_z = 0.0;",
+          "variable.glow = 0.0;",
+          "variable.glow_a = 0.0;",
+          "variable.glow_b = 0.0;",
+          "variable.glow_g = 0.0;",
+          "variable.glow_r = 0.0;",
           "variable.hand_bob = 0.0;",
           "variable.helmet_layer_visible = 0.0;",
           "variable.item_use_normalized = 0.0;",
@@ -231,11 +237,11 @@
           "variable.mp_predefined = 0.0;",
           "variable.mp_pregnant = 0.0;",
           "variable.mp_skin = 0.0;",
+          "variable.nursing = 0.0;",
           "variable.push = 0.0;",
           "variable.riding_y_offset = 0.0;",
           "variable.strain = 0.0;",
-          "variable.tcos0 = 0.0;",
-          "variable.mp_native = 1.0;"
+          "variable.tcos0 = 0.0;"
         ],
         "pre_animation": [
           "variable.helmet_layer_visible = !query.has_head_gear;",
@@ -368,7 +374,13 @@
           "variable.fp_belly_y = (variable.mp_predefined ? (variable.mp_bp == 0 ? -7.000 : (variable.mp_bp == 1 ? -6.000 : (variable.mp_bp == 2 ? -5.000 : (variable.mp_bp == 3 ? -5.000 : (variable.mp_bp == 4 ? -5.000 : (variable.mp_bp == 5 ? -5.000 : (variable.mp_bp == 6 ? -5.000 : (variable.mp_bp == 7 ? -9.000 : (variable.mp_bp == 8 ? -9.000 : (variable.mp_bp == 9 ? -9.000 : (0.0))))))))))) : (variable.mp_bp == 0 ? -6.000 : (variable.mp_bp == 1 ? -6.000 : (variable.mp_bp == 2 ? -5.000 : (variable.mp_bp == 3 ? -5.000 : (variable.mp_bp == 4 ? -5.100 : (variable.mp_bp == 5 ? -5.000 : (variable.mp_bp == 6 ? -8.450 : (variable.mp_bp == 7 ? -8.750 : (variable.mp_bp == 8 ? -10.250 : (variable.mp_bp == 9 ? -10.250 : (0.0))))))))))));",
           "variable.fp_boobs_y = variable.mp_pregnant ? (variable.mp_predefined ? (variable.mp_bp == 0 ? -1.500 : (variable.mp_bp == 1 ? -1.500 : (variable.mp_bp == 2 ? -2.000 : (variable.mp_bp == 3 ? -2.000 : (variable.mp_bp == 4 ? -1.100 : (variable.mp_bp == 5 ? -1.000 : (variable.mp_bp == 6 ? -0.600 : (variable.mp_bp == 7 ? -1.100 : (variable.mp_bp == 8 ? -1.000 : (variable.mp_bp == 9 ? -1.000 : (0.0))))))))))) : (variable.mp_bp == 0 ? -1.600 : (variable.mp_bp == 1 ? -1.600 : (variable.mp_bp == 2 ? -2.100 : (variable.mp_bp == 3 ? -2.100 : (variable.mp_bp == 4 ? -1.100 : (variable.mp_bp == 5 ? -0.700 : (variable.mp_bp == 6 ? -0.400 : (variable.mp_bp == 7 ? -0.600 : (variable.mp_bp == 8 ? -0.600 : (variable.mp_bp == 9 ? -0.600 : (0.0)))))))))))) : (variable.mp_predefined ? -1.500 : -1.500);",
           "variable.fp_belly_z = (variable.mp_predefined ? (variable.mp_bp == 0 ? -1.500 : (variable.mp_bp == 1 ? -2.000 : (variable.mp_bp == 2 ? -2.000 : (variable.mp_bp == 3 ? -2.000 : (variable.mp_bp == 4 ? -0.500 : (variable.mp_bp == 5 ? -1.000 : (variable.mp_bp == 6 ? -1.000 : (variable.mp_bp == 7 ? -1.300 : (variable.mp_bp == 8 ? -1.000 : (variable.mp_bp == 9 ? -1.000 : (0.0))))))))))) : (variable.mp_bp == 0 ? -1.800 : (variable.mp_bp == 1 ? -2.000 : (variable.mp_bp == 2 ? -2.000 : (variable.mp_bp == 3 ? -2.000 : (variable.mp_bp == 4 ? -2.000 : (variable.mp_bp == 5 ? -2.000 : (variable.mp_bp == 6 ? -2.000 : (variable.mp_bp == 7 ? -2.000 : (variable.mp_bp == 8 ? -2.000 : (variable.mp_bp == 9 ? -1.800 : (0.0))))))))))));",
-          "variable.fp_boobs_z = variable.mp_pregnant ? (variable.mp_predefined ? (variable.mp_bp == 0 ? -2.000 : (variable.mp_bp == 1 ? -2.000 : (variable.mp_bp == 2 ? -2.000 : (variable.mp_bp == 3 ? -2.000 : (variable.mp_bp == 4 ? -2.000 : (variable.mp_bp == 5 ? -2.000 : (variable.mp_bp == 6 ? -2.000 : (variable.mp_bp == 7 ? -2.000 : (variable.mp_bp == 8 ? -2.000 : (variable.mp_bp == 9 ? -2.000 : (0.0))))))))))) : (variable.mp_bp == 0 ? -2.000 : (variable.mp_bp == 1 ? -2.000 : (variable.mp_bp == 2 ? -2.000 : (variable.mp_bp == 3 ? -2.000 : (variable.mp_bp == 4 ? -2.000 : (variable.mp_bp == 5 ? -2.200 : (variable.mp_bp == 6 ? -2.200 : (variable.mp_bp == 7 ? -2.300 : (variable.mp_bp == 8 ? -2.300 : (variable.mp_bp == 9 ? -2.400 : (0.0)))))))))))) : (variable.mp_predefined ? -2.000 : -2.000);"
+          "variable.fp_boobs_z = variable.mp_pregnant ? (variable.mp_predefined ? (variable.mp_bp == 0 ? -2.000 : (variable.mp_bp == 1 ? -2.000 : (variable.mp_bp == 2 ? -2.000 : (variable.mp_bp == 3 ? -2.000 : (variable.mp_bp == 4 ? -2.000 : (variable.mp_bp == 5 ? -2.000 : (variable.mp_bp == 6 ? -2.000 : (variable.mp_bp == 7 ? -2.000 : (variable.mp_bp == 8 ? -2.000 : (variable.mp_bp == 9 ? -2.000 : (0.0))))))))))) : (variable.mp_bp == 0 ? -2.000 : (variable.mp_bp == 1 ? -2.000 : (variable.mp_bp == 2 ? -2.000 : (variable.mp_bp == 3 ? -2.000 : (variable.mp_bp == 4 ? -2.000 : (variable.mp_bp == 5 ? -2.200 : (variable.mp_bp == 6 ? -2.200 : (variable.mp_bp == 7 ? -2.300 : (variable.mp_bp == 8 ? -2.300 : (variable.mp_bp == 9 ? -2.400 : (0.0)))))))))))) : (variable.mp_predefined ? -2.000 : -2.000);",
+          "v.glow = q.property('minepreggo:glow');",
+          "v.glow_a = v.glow > 0 ? 0.22 + 0.4 * math.max(math.pow(math.max(0.0, math.sin(q.life_time * 450.0)), 8.0), 0.6 * math.pow(math.max(0.0, math.sin(q.life_time * 450.0 - 70.0)), 8.0)) : 0.0;",
+          "v.glow_r = v.glow == 1 ? 0.925 : v.glow == 2 ? 0.314 : v.glow == 3 ? 0.235 : v.glow == 4 ? 0.471 : v.glow == 5 ? 0.588 : v.glow == 6 ? 0.843 : v.glow == 7 ? 0.471 : v.glow == 8 ? 0.882 : v.glow == 9 ? 0.431 : v.glow == 10 ? 0.922 : v.glow == 11 ? 0.784 : v.glow == 12 ? 0.667 : v.glow == 13 ? 0.941 : v.glow == 14 ? 0.961 : v.glow == 15 ? 0.235 : v.glow == 16 ? 0.980 : v.glow == 17 ? 0.925 : 0.0;",
+          "v.glow_g = v.glow == 1 ? 0.667 : v.glow == 2 ? 0.549 : v.glow == 3 ? 0.784 : v.glow == 4 ? 0.863 : v.glow == 5 ? 0.235 : v.glow == 6 ? 0.843 : v.glow == 7 ? 0.627 : v.glow == 8 ? 0.804 : v.glow == 9 ? 0.118 : v.glow == 10 ? 0.588 : v.glow == 11 ? 0.549 : v.glow == 12 ? 0.471 : v.glow == 13 ? 0.667 : v.glow == 14 ? 0.961 : v.glow == 15 ? 0.078 : v.glow == 16 ? 0.882 : v.glow == 17 ? 0.588 : 0.0;",
+          "v.glow_b = v.glow == 1 ? 0.549 : v.glow == 2 ? 0.275 : v.glow == 3 ? 0.235 : v.glow == 4 ? 0.431 : v.glow == 5 ? 0.784 : v.glow == 6 ? 0.784 : v.glow == 7 ? 0.196 : v.glow == 8 ? 0.706 : v.glow == 9 ? 0.157 : v.glow == 10 ? 0.588 : v.glow == 11 ? 0.235 : v.glow == 12 ? 0.314 : v.glow == 13 ? 0.235 : v.glow == 14 ? 0.961 : v.glow == 15 ? 0.353 : v.glow == 16 ? 0.314 : v.glow == 17 ? 0.863 : 0.0;",
+          "v.nursing = q.property('minepreggo:nursing');"
         ],
         "animate": [
           "root",
@@ -566,6 +578,9 @@
           },
           {
             "minepreggo_first_person_view": "variable.is_first_person && variable.mp_female"
+          },
+          {
+            "mp_nursing": "v.nursing"
           }
         ],
         "variables": {
@@ -716,7 +731,8 @@
         "minepreggo_crowning_navel": "animation.minepreggo.crowning_free",
         "minepreggo_walk_jiggle": "animation.minepreggo.walk_jiggle",
         "minepreggo_first_person_view": "animation.minepreggo.player.first_person_view",
-        "minepreggo_labor_override": "animation.minepreggo.player.labor_override"
+        "minepreggo_labor_override": "animation.minepreggo.player.labor_override",
+        "mp_nursing": "animation.minepreggo.nursing"
       },
       "render_controllers": [
         {

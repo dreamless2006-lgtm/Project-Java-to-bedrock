@@ -228,6 +228,8 @@ JENNY_PREGGO_FAMILIES['minepreggo:jenny_monster_creeper_girl'] = /** @type {Fami
 // (and the furry girls, tools/lib/furry.mjs)
 for (const id of ['minepreggo:gardevoir', 'minepreggo:lucario', 'minepreggo:lopunny', 'minepreggo:lycanroc', 'minepreggo:wolf_girl', 'minepreggo:fox_girl', 'minepreggo:cat_girl', 'minepreggo:husky_girl',
   'minepreggo:sheep_girl', 'minepreggo:raccoon_girl', 'minepreggo:skull_wolf_girl', 'minepreggo:dragon_girl', 'minepreggo:harpy_girl', 'minepreggo:bluebird_girl',
+  // (the pony mothers)
+  'minepreggo:pinkie_pie', 'minepreggo:twilight_sparkle', 'minepreggo:rainbow_dash', 'minepreggo:rarity', 'minepreggo:princess_cadance', 'minepreggo:cup_cake', 'minepreggo:queen_chrysalis', 'minepreggo:bat_pony',
   // (and Ellie, after 9 Months With Ellie: scripts/story/ellie.js)
   'minepreggo:nine_months_ellie']) {
   // (each with her Navel scene, which late in her pregnancy becomes her navel birth; armour: mobs/armor.js)

@@ -178,6 +178,7 @@ const BIRTHS = /** @type {Record<string, [string, string, string?]>} */ ({
   lamb: ["%s's lambs came in a cloud of wool.", 'Your lambs came in a cloud of wool.'],
   dragon: ['%s burns up in dragonfire as her dragon babies come!', 'Dragonfire nearly burned you up as your dragon babies came: you are fireproof a while.', 'A Dragon version of %s rises from the flames.'],
   chick: ["%s's chicks came in a flurry of feathers.", 'Your chicks came in a flurry of feathers.'],
+  foal: ["%s's foals came with a whinny and a burst of magic: she floats a moment, then runs like the wind.", 'Your foals came with a whinny and a burst of magic: you float a moment, then run like the wind a while.'],
 });
 if (KIND_LIST.some((k) => !BIRTHS[k]) || Object.keys(MUTATION_TINTS).some((k) => !BIRTHS[k]?.[2])) throw new Error('a kind without its birth');
 

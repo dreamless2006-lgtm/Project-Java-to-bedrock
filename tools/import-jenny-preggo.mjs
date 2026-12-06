@@ -252,6 +252,42 @@ function armorLayer(/** @type {any} */ g, /** @type {string} */ id) {
 }
 
 /**
+ * The baby she nurses (scripts: pregnancy/nursing.js), drawn while she does: swaddled in a blanket, held
+ * across her front, its head at her right breast. A layer of her own bones (so it moves as she does), the
+ * baby on her chest, its own little picture (`nurslingTexture`).
+ */
+function nurslingLayer(/** @type {any} */ g, /** @type {string} */ id) {
+  const boob = g.bones.find((/** @type {any} */ b) => b.name === 'right_boob')?.cubes?.[0];
+  const front = boob ? round(boob.origin[2]) : -4.4, y = boob ? round(boob.origin[1] + boob.size[1] / 2) : 22.6;
+  const x = boob ? round(boob.origin[0] + boob.size[0] / 2) : -1.9;
+  const at = (/** @type {number} */ u, /** @type {number} */ v) => ({ uv: [u, v], uv_size: [8, 8] });
+  const blanket = { north: at(0, 8), south: at(0, 0), east: at(0, 0), west: at(0, 0), up: at(0, 0), down: at(0, 0) };
+  const face = { north: at(8, 8), south: at(8, 0), east: at(8, 8), west: at(8, 8), up: at(8, 0), down: at(8, 0) };
+  const parent = g.bones.some((/** @type {any} */ b) => b.name === 'torso') ? 'torso' : 'upperBody';
+  const bones = [
+    ...g.bones.map((/** @type {any} */ b) => ({ name: b.name, ...(b.parent ? { parent: b.parent } : {}), pivot: b.pivot, ...(b.rotation ? { rotation: b.rotation } : {}) })),
+    { name: 'nursling', parent, pivot: [x, y, front - 2], cubes: [
+      { origin: [round(x + 0.6), round(y - 4.2), round(front - 3.4)], size: [4.8, 2.8, 3.2], uv: blanket },
+      { origin: [round(x - 1.1), round(y - 1.4), round(front - 2.3)], size: [2.1, 2.1, 2.1], uv: face },
+      { origin: [round(x - 1.3), round(y - 3.2), round(front - 3.1)], size: [2.4, 2, 2.6], uv: blanket },
+    ] },
+  ];
+  return { format_version: '1.16.0', 'minecraft:geometry': [{ description: { identifier: id, texture_width: 16, texture_height: 16, visible_bounds_width: 3, visible_bounds_height: 4, visible_bounds_offset: [0, 1.5, 0] }, bones }] };
+}
+/** The nursling's picture: a cream blanket, its trim, and its face asleep in her colour (`tone`). */
+function nurslingTexture(/** @type {number[]} */ tone) {
+  const img = { width: 16, height: 16, data: new Uint8Array(16 * 16 * 4) };
+  const skin = tone.map((v, i) => Math.round(v * 0.7 + [250, 214, 190][i] * 0.3));
+  for (let j = 0; j < 16; j++) for (let i = 0; i < 16; i++) {
+    let c;
+    if (i < 8) c = j >= 8 && j < 11 ? [238, 190, 222] : (i + j) % 5 === 0 ? [236, 228, 216] : [250, 244, 234];
+    else c = j >= 8 && j >= 11 && j <= 11 && (i === 10 || i === 13) ? [60, 40, 44] : j >= 8 && j === 13 && i >= 11 && i <= 12 ? [214, 120, 130] : j < 8 ? [250, 244, 234] : skin;
+    img.data.set([...c, 255], (j * 16 + i) * 4);
+  }
+  return encodePng(img);
+}
+
+/**
  * Her navel: a little knot on the front of each belly, at its middle a little below, in the belly's
  * skin (the navel the belly texture draws), that pops out with every kick.
  */
@@ -404,7 +440,7 @@ for (const girl of GIRLS) {
     ],
     ...(girl.clothes ? {
       // dressed, or her own skin once undressed (the Wahoo menu, scripts: jenny/bed.js), in the look she has
-      extraTextures: { nude: skin, ...Object.fromEntries((looks ?? []).slice(1).map((look, i) => [`nude_${i + 1}`, look.png])), ...faceTextures, ...(made ? Object.fromEntries(ARMORS.map((c, i) => [`armor_${i + 1}`, armorTexture(c)])) : {}) },
+      extraTextures: { nude: skin, ...Object.fromEntries((looks ?? []).slice(1).map((look, i) => [`nude_${i + 1}`, look.png])), ...faceTextures, ...(made ? { ...Object.fromEntries(ARMORS.map((c, i) => [`armor_${i + 1}`, armorTexture(c)])), nursling: nurslingTexture(girl.tone ?? [250, 214, 190]) } : {}) },
       textureExpression: (looks?.length ?? 0) > 1
         ? `q.property('${MOD}:undressed') ? (${(looks ?? []).slice(1).map((_, i) => `q.variant == ${i + 1} ? Texture.nude_${i + 1} : `).join('')}Texture.nude) : Array.skins[math.clamp(q.variant, 0, ${(looks ?? []).length - 1})]`
         : `q.property('${MOD}:undressed') ? Texture.nude : Texture.o0`,
@@ -414,16 +450,20 @@ for (const girl of GIRLS) {
       ...Object.fromEntries(['undressed', 'navel_scene', 'navel_burst', 'navel_birth'].map((p) => [`${MOD}:${p}`, { type: 'bool', default: false, client_sync: true }])),
       // (the armour she wears: none, leather, iron, gold, diamond, netherite; scripts: mobs/armor.js)
       ...(made ? { [`${MOD}:armor`]: { type: 'int', range: [0, ARMORS.length], default: 0, client_sync: true } } : {}),
+      // (whether she nurses a baby: scripts: pregnancy/nursing.js)
+      ...(made ? { [`${MOD}:nursing`]: { type: 'bool', default: false, client_sync: true } } : {}),
     } } : {}),
     ...(girl.navel || 'marks' in girl ? { bellyHook: (/** @type {any} */ doc) => { if (girl.navel) withNavel(doc); if ('marks' in girl) markKicks(doc, /** @type {any} */ (girl).marks); } } : {}),
     ...(girl.navel ? { extra: navel } : {}),
     ...face,
     // (her armour, over her: her own bones, the plate of the armour she wears)
     ...(made ? {
-      extraGeometries: { ...(face.extraGeometries ?? {}), armor: armorLayer(g, `geometry.${MOD}.${girl.key}_armor`) },
+      extraGeometries: { ...(face.extraGeometries ?? {}), armor: armorLayer(g, `geometry.${MOD}.${girl.key}_armor`), nursling: nurslingLayer(g, `geometry.${MOD}.${girl.key}_nursling`) },
       extraRenderControllers: [...(face.extraRenderControllers ?? []), { id: `controller.render.${MOD}.${girl.key}_armor`, when: `q.property('${MOD}:armor') > 0`, def: {
         arrays: { textures: { 'Array.armors': ARMORS.map((_, i) => `Texture.armor_${i + 1}`) } },
         geometry: 'Geometry.armor', materials: [{ '*': 'Material.default' }], textures: [`Array.armors[math.clamp(q.property('${MOD}:armor') - 1, 0, ${ARMORS.length - 1})]`],
+      } }, { id: `controller.render.${MOD}.${girl.key}_nursling`, when: `q.property('${MOD}:nursing')`, def: {
+        geometry: 'Geometry.nursling', materials: [{ '*': 'Material.default' }], textures: ['Texture.nursling'],
       } }],
     } : {}),
     moves, jiggle: { chest: ['boobs'], belly: ['belly'] },

@@ -26,12 +26,12 @@ export const KIND_LIST = Object.keys(KINDS);
 /** The kinds' names, for the crossbred babies' lore and the potions. */
 export const KIND_NAMES = /** @type {Record<string, string>} */ ({
   baby: 'Human', zombie: 'Zombie', creeper: 'Creeper', slime: 'Slime', ender: 'Ender', skeleton: 'Skeleton', goblin: 'Goblin', bunny: 'Bunny',
-  spider: 'Spider', piglet: 'Piglin', frog: 'Frog', puppy: 'Puppy', kitten: 'Kitten', lamb: 'Lamb', dragon: 'Dragon', chick: 'Chick',
+  spider: 'Spider', piglet: 'Piglin', frog: 'Frog', puppy: 'Puppy', kitten: 'Kitten', lamb: 'Lamb', dragon: 'Dragon', chick: 'Chick', foal: 'Foal',
 });
 /** Each kind's colour (its potion's liquid). */
 export const KIND_COLOURS = /** @type {Record<string, number[]>} */ ({
   baby: [236, 170, 140], zombie: [80, 140, 70], creeper: [60, 200, 60], slime: [120, 220, 110], ender: [150, 60, 200], skeleton: [215, 215, 200], goblin: [120, 160, 50], bunny: [225, 205, 180],
-  spider: [110, 30, 40], piglet: [235, 150, 150], frog: [200, 140, 60], puppy: [170, 120, 80], kitten: [240, 170, 60], lamb: [245, 245, 245], dragon: [60, 20, 90], chick: [250, 225, 80],
+  spider: [110, 30, 40], piglet: [235, 150, 150], frog: [200, 140, 60], puppy: [170, 120, 80], kitten: [240, 170, 60], lamb: [245, 245, 245], dragon: [60, 20, 90], chick: [250, 225, 80], foal: [236, 150, 220],
 });
 export const kindIndex = (/** @type {string} */ kind) => KIND_LIST.indexOf(KINDS[kind] ? kind : 'baby') + 1;
 export const CROSS_CONTROLLER = `controller.animation.${MOD}.cross`;

@@ -53,6 +53,14 @@ export const CHAPTERS = [
       'A Potion of Fetal Movement Inducement (I-III) brings a kick on at that strength, for you or for a pregnant mob you use it on.',
   },
   {
+    title: "A belly's life",
+    body:
+      'The Measuring Tape (string, yellow dye, an iron nugget): use it on yourself or on a mother for her belly\'s girth, how many months along she is and how many babies she carries. The Womb Scanner (iron, a glass pane, redstone, copper): their heartbeats one by one, how many and of what kind (crossbred, or a little monster), and her belly glows in their colour a while; carry paper and it prints an Ultrasound Printout.\n\n' +
+      'From P4 a belly is noisy: gurgles, squirms and thumps. Twins and more fight in there from P5, kicking hard, until a belly rub calms them. From P6 the babies talk: babbling first, then words, then whole sentences, each kind its own way. Food fills a belly past its needs and it bulges, digested a while later (crouch to feed a mother you tamed past full). A belly grown too big bursts a chestplate off, and a bath holds a belly up: the ache eases and the weight lifts.\n\n' +
+      'Nursing: a mother with milk (late in a pregnancy, and after a birth) nurses a hungry baby. Use one you hold to cradle it at your breast, or give one to a mother you tamed and she nurses it in her arms and hands it back. A nursed baby is fed a while and grows up sooner.\n\n' +
+      'The pony mothers (Pinkie Pie, Twilight Sparkle, Rainbow Dash, Rarity, Princess Cadance, Mrs. Cup Cake, Queen Chrysalis and the Bat Pony) carry foals, whose kicks press out as little hooves and foals\' heads; Queen Chrysalis\'s belly glows green.',
+  },
+  {
     title: 'Labor and birth',
     body:
       'When the last phase is complete your water breaks, then come pre-birth and birth. You cannot use items during labor.\n\n' +
@@ -224,6 +232,7 @@ export const GIVE_MENU = [
   { label: 'Potion of Impregnation I-VI', menu: strengths('Potion of Impregnation', 'impregnation_potion', 6) },
   { label: 'Species impregnation potions I-VI', menu: SPECIES.map(([id, name]) => ({ label: `${name} Impregnation I-VI`, menu: strengths(`Potion of ${name} Impregnation`, `${id}_impregnation_potion`, 6) })) },
   { label: 'Potions of Crossbreeding', menu: Object.entries(KIND_NAMES).map(([kind, name]) => giver(`Crossbreeding: ${name}`, `minepreggo:crossbreeding_potion_${kind}`)) },
+  { label: 'Belly tools', menu: [giver('Measuring Tape', 'minepreggo:measuring_tape'), giver('Womb Scanner', 'minepreggo:womb_scanner'), giver('Ultrasound Printout', 'minepreggo:scan_printout')] },
   { label: 'Pregnancy Acceleration I-V', menu: strengths('Pregnancy Acceleration', 'pregnancy_acceleration_potion', 5) },
   { label: 'Gradual Pregnancy Acceleration I-V', menu: strengths('Gradual Pregnancy Acceleration', 'gradual_pregnancy_acceleration_potion', 5) },
   { label: 'Fetal Movement Inducement I-III', menu: strengths('Fetal Movement Inducement', 'fetal_movement_inducer_potion', 3) },

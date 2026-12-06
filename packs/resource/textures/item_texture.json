@@ -14,6 +14,9 @@
     "minepreggo_activated_gunpowder_with_salt": {
       "textures": "textures/minepreggo/item/activated_gunpowder_with_salt"
     },
+    "minepreggo_baby_bat_pony": {
+      "textures": "textures/port/children/baby_bat_pony"
+    },
     "minepreggo_baby_blaziken": {
       "textures": "textures/port/children/baby_blaziken"
     },
@@ -28,6 +31,9 @@
     },
     "minepreggo_baby_creeper": {
       "textures": "textures/minepreggo/item/baby_creeper"
+    },
+    "minepreggo_baby_cup_cake": {
+      "textures": "textures/port/children/baby_cup_cake"
     },
     "minepreggo_baby_daisy": {
       "textures": "textures/port/children/baby_daisy"
@@ -119,11 +125,26 @@
     "minepreggo_baby_oxy": {
       "textures": "textures/port/children/baby_oxy"
     },
+    "minepreggo_baby_pinkie_pie": {
+      "textures": "textures/port/children/baby_pinkie_pie"
+    },
     "minepreggo_baby_pokemon": {
       "textures": "textures/port/children/baby_pokemon"
     },
+    "minepreggo_baby_princess_cadance": {
+      "textures": "textures/port/children/baby_princess_cadance"
+    },
+    "minepreggo_baby_queen_chrysalis": {
+      "textures": "textures/port/children/baby_queen_chrysalis"
+    },
     "minepreggo_baby_raccoon_girl": {
       "textures": "textures/port/children/baby_raccoon_girl"
+    },
+    "minepreggo_baby_rainbow_dash": {
+      "textures": "textures/port/children/baby_rainbow_dash"
+    },
+    "minepreggo_baby_rarity": {
+      "textures": "textures/port/children/baby_rarity"
     },
     "minepreggo_baby_sheep_girl": {
       "textures": "textures/port/children/baby_sheep_girl"
@@ -139,6 +160,9 @@
     },
     "minepreggo_baby_stella": {
       "textures": "textures/port/children/baby_stella"
+    },
+    "minepreggo_baby_twilight_sparkle": {
+      "textures": "textures/port/children/baby_twilight_sparkle"
     },
     "minepreggo_baby_villager": {
       "textures": "textures/minepreggo/item/baby_villager"
@@ -214,6 +238,9 @@
     },
     "minepreggo_crossbreeding_potion_ender": {
       "textures": "textures/port/crossbreeding_potion_ender"
+    },
+    "minepreggo_crossbreeding_potion_foal": {
+      "textures": "textures/port/crossbreeding_potion_foal"
     },
     "minepreggo_crossbreeding_potion_frog": {
       "textures": "textures/port/crossbreeding_potion_frog"
@@ -356,6 +383,9 @@
     "minepreggo_lemon_ice_popsicles": {
       "textures": "textures/minepreggo/item/lemon_ice_popsicles"
     },
+    "minepreggo_measuring_tape": {
+      "textures": "textures/port/measuring_tape"
+    },
     "minepreggo_metabolism_control_potion": {
       "textures": "textures/port/metabolism_control_potion"
     },
@@ -401,6 +431,9 @@
     "minepreggo_salty_water_bottle": {
       "textures": "textures/minepreggo/item/salty_water_bottle"
     },
+    "minepreggo_scan_printout": {
+      "textures": "textures/port/scan_printout"
+    },
     "minepreggo_slime_breast_milk_bottle": {
       "textures": "textures/minepreggo/item/slime_breast_milk_bottle"
     },
@@ -445,6 +478,9 @@
     },
     "minepreggo_witch_brain": {
       "textures": "textures/minepreggo/item/witch_brain"
+    },
+    "minepreggo_womb_scanner": {
+      "textures": "textures/port/womb_scanner"
     },
     "minepreggo_zero_gravity_belly_potion": {
       "textures": "textures/port/zero_gravity_belly_potion"

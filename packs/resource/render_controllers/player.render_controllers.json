@@ -92,7 +92,13 @@
       ],
       "textures": [
         "Texture.default"
-      ]
+      ],
+      "overlay_color": {
+        "r": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_r : (0.0)",
+        "g": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_g : (0.0)",
+        "b": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_b : (0.0)",
+        "a": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_a : (0.0)"
+      }
     },
     "controller.render.minepreggo.player_belly_predefined_p0": {
       "geometry": "Geometry.minepreggo_body_predefined_p0",
@@ -103,7 +109,13 @@
       ],
       "textures": [
         "Texture.minepreggo_alex_p0_extra"
-      ]
+      ],
+      "overlay_color": {
+        "r": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_r : (0.0)",
+        "g": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_g : (0.0)",
+        "b": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_b : (0.0)",
+        "a": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_a : (0.0)"
+      }
     },
     "controller.render.minepreggo.player_belly_custom_p1": {
       "geometry": "Geometry.minepreggo_body_custom_p1",
@@ -114,7 +126,13 @@
       ],
       "textures": [
         "Texture.default"
-      ]
+      ],
+      "overlay_color": {
+        "r": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_r : (0.0)",
+        "g": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_g : (0.0)",
+        "b": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_b : (0.0)",
+        "a": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_a : (0.0)"
+      }
     },
     "controller.render.minepreggo.player_belly_predefined_p1": {
       "geometry": "Geometry.minepreggo_body_predefined_p1",
@@ -125,7 +143,13 @@
       ],
       "textures": [
         "Texture.minepreggo_alex_p1_extra"
-      ]
+      ],
+      "overlay_color": {
+        "r": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_r : (0.0)",
+        "g": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_g : (0.0)",
+        "b": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_b : (0.0)",
+        "a": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_a : (0.0)"
+      }
     },
     "controller.render.minepreggo.player_belly_custom_p2": {
       "geometry": "Geometry.minepreggo_body_custom_p2",
@@ -136,7 +160,13 @@
       ],
       "textures": [
         "Texture.default"
-      ]
+      ],
+      "overlay_color": {
+        "r": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_r : (0.0)",
+        "g": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_g : (0.0)",
+        "b": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_b : (0.0)",
+        "a": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_a : (0.0)"
+      }
     },
     "controller.render.minepreggo.player_belly_predefined_p2": {
       "geometry": "Geometry.minepreggo_body_predefined_p2",
@@ -147,7 +177,13 @@
       ],
       "textures": [
         "Texture.minepreggo_alex_p2_extra"
-      ]
+      ],
+      "overlay_color": {
+        "r": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_r : (0.0)",
+        "g": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_g : (0.0)",
+        "b": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_b : (0.0)",
+        "a": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_a : (0.0)"
+      }
     },
     "controller.render.minepreggo.player_belly_custom_p3": {
       "geometry": "Geometry.minepreggo_body_custom_p3",
@@ -158,7 +194,13 @@
       ],
       "textures": [
         "Texture.default"
-      ]
+      ],
+      "overlay_color": {
+        "r": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_r : (0.0)",
+        "g": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_g : (0.0)",
+        "b": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_b : (0.0)",
+        "a": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_a : (0.0)"
+      }
     },
     "controller.render.minepreggo.player_belly_predefined_p3": {
       "geometry": "Geometry.minepreggo_body_predefined_p3",
@@ -169,7 +211,13 @@
       ],
       "textures": [
         "Texture.minepreggo_alex_p3_extra"
-      ]
+      ],
+      "overlay_color": {
+        "r": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_r : (0.0)",
+        "g": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_g : (0.0)",
+        "b": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_b : (0.0)",
+        "a": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_a : (0.0)"
+      }
     },
     "controller.render.minepreggo.player_belly_custom_p4": {
       "geometry": "Geometry.minepreggo_body_custom_p4",
@@ -180,7 +228,13 @@
       ],
       "textures": [
         "Texture.default"
-      ]
+      ],
+      "overlay_color": {
+        "r": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_r : (0.0)",
+        "g": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_g : (0.0)",
+        "b": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_b : (0.0)",
+        "a": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_a : (0.0)"
+      }
     },
     "controller.render.minepreggo.player_belly_predefined_p4": {
       "geometry": "Geometry.minepreggo_body_predefined_p4",
@@ -191,7 +245,13 @@
       ],
       "textures": [
         "Texture.minepreggo_alex_p4_extra"
-      ]
+      ],
+      "overlay_color": {
+        "r": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_r : (0.0)",
+        "g": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_g : (0.0)",
+        "b": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_b : (0.0)",
+        "a": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_a : (0.0)"
+      }
     },
     "controller.render.minepreggo.player_belly_custom_p5": {
       "geometry": "Geometry.minepreggo_body_custom_p5",
@@ -202,7 +262,13 @@
       ],
       "textures": [
         "Texture.default"
-      ]
+      ],
+      "overlay_color": {
+        "r": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_r : (0.0)",
+        "g": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_g : (0.0)",
+        "b": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_b : (0.0)",
+        "a": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_a : (0.0)"
+      }
     },
     "controller.render.minepreggo.player_belly_predefined_p5": {
       "geometry": "Geometry.minepreggo_body_predefined_p5",
@@ -213,7 +279,13 @@
       ],
       "textures": [
         "Texture.minepreggo_alex_p5_extra"
-      ]
+      ],
+      "overlay_color": {
+        "r": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_r : (0.0)",
+        "g": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_g : (0.0)",
+        "b": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_b : (0.0)",
+        "a": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_a : (0.0)"
+      }
     },
     "controller.render.minepreggo.player_belly_custom_p6": {
       "geometry": "Geometry.minepreggo_body_custom_p6",
@@ -224,7 +296,13 @@
       ],
       "textures": [
         "Texture.default"
-      ]
+      ],
+      "overlay_color": {
+        "r": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_r : (0.0)",
+        "g": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_g : (0.0)",
+        "b": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_b : (0.0)",
+        "a": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_a : (0.0)"
+      }
     },
     "controller.render.minepreggo.player_belly_predefined_p6": {
       "geometry": "Geometry.minepreggo_body_predefined_p6",
@@ -235,7 +313,13 @@
       ],
       "textures": [
         "Texture.minepreggo_alex_p6_extra"
-      ]
+      ],
+      "overlay_color": {
+        "r": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_r : (0.0)",
+        "g": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_g : (0.0)",
+        "b": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_b : (0.0)",
+        "a": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_a : (0.0)"
+      }
     },
     "controller.render.minepreggo.player_belly_custom_p7": {
       "geometry": "Geometry.minepreggo_body_custom_p7",
@@ -246,7 +330,13 @@
       ],
       "textures": [
         "Texture.default"
-      ]
+      ],
+      "overlay_color": {
+        "r": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_r : (0.0)",
+        "g": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_g : (0.0)",
+        "b": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_b : (0.0)",
+        "a": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_a : (0.0)"
+      }
     },
     "controller.render.minepreggo.player_belly_predefined_p7": {
       "geometry": "Geometry.minepreggo_body_predefined_p7",
@@ -257,7 +347,13 @@
       ],
       "textures": [
         "Texture.minepreggo_alex_p7_extra"
-      ]
+      ],
+      "overlay_color": {
+        "r": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_r : (0.0)",
+        "g": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_g : (0.0)",
+        "b": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_b : (0.0)",
+        "a": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_a : (0.0)"
+      }
     },
     "controller.render.minepreggo.player_belly_custom_p8": {
       "geometry": "Geometry.minepreggo_body_custom_p8",
@@ -268,7 +364,13 @@
       ],
       "textures": [
         "Texture.default"
-      ]
+      ],
+      "overlay_color": {
+        "r": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_r : (0.0)",
+        "g": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_g : (0.0)",
+        "b": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_b : (0.0)",
+        "a": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_a : (0.0)"
+      }
     },
     "controller.render.minepreggo.player_belly_predefined_p8": {
       "geometry": "Geometry.minepreggo_body_predefined_p8",
@@ -279,7 +381,13 @@
       ],
       "textures": [
         "Texture.minepreggo_alex_p8_extra"
-      ]
+      ],
+      "overlay_color": {
+        "r": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_r : (0.0)",
+        "g": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_g : (0.0)",
+        "b": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_b : (0.0)",
+        "a": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_a : (0.0)"
+      }
     },
     "controller.render.minepreggo.player_belly_custom_p9": {
       "geometry": "Geometry.minepreggo_body_custom_p9",
@@ -290,7 +398,13 @@
       ],
       "textures": [
         "Texture.default"
-      ]
+      ],
+      "overlay_color": {
+        "r": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_r : (0.0)",
+        "g": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_g : (0.0)",
+        "b": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_b : (0.0)",
+        "a": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_a : (0.0)"
+      }
     },
     "controller.render.minepreggo.player_belly_predefined_p9": {
       "geometry": "Geometry.minepreggo_body_predefined_p9",
@@ -301,7 +415,13 @@
       ],
       "textures": [
         "Texture.minepreggo_alex_p9_extra"
-      ]
+      ],
+      "overlay_color": {
+        "r": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_r : (0.0)",
+        "g": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_g : (0.0)",
+        "b": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_b : (0.0)",
+        "a": "(v.glow_a ?? 0.0) > 0.0 ? v.glow_a : (0.0)"
+      }
     },
     "controller.render.minepreggo.player_crowning_humanoid": {
       "arrays": {

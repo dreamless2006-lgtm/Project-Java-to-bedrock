@@ -18,6 +18,7 @@
 //   lamb      butts with its head (and backs off), kicks with both hooves at once
 //   dragon    coils, a bulge rolling round her belly and turning as it goes
 //   chick     pecks in quick bursts and scratches with its feet
+//   foal      gallops: its hooves drum in quick pairs, and it bucks against her sides
 // Expression-only, like the kick pulses (tools/lib/belly-render.mjs): each crosses the kick's measured
 // room to the skin (v.k_<bone>_z) and rises at most its bulge beyond it; slides stay within the room
 // the kick has sideways.
@@ -114,6 +115,10 @@ const MOVERS = {
   dragon: (_where, i, side) => {
     const wave = `math.pow(math.max(0.0, math.sin(${T} * 45.0 - ${n(i * 72)})), 2.0)`;
     return { out: wave, x: `${side} * math.cos(${T} * 45.0 - ${n(i * 72)})`, grow: `0.2 * ${wave}`, turn: `25.0 * math.sin(${T} * 45.0 - ${n(i * 72)})` };
+  },
+  foal: (where, i, side) => {
+    if (where === 'bottom' || where === 'front') return { out: `${pulse(85, i * 90, 8)} + 0.6 * ${pulse(85, i * 90 + 55, 8)}` };
+    return { out: `0.75 * ${pulse(150, i * 70, 5)}`, x: `0.4 * ${side} * math.sin(${T} * 120.0 + ${n(i * 50)})` };
   },
   chick: (where, i, _side, rise) => {
     if (where === 'bottom' || where === 'front') return { out: `math.pow(math.max(0.0, math.sin(${T} * 1500.0)), 6.0) * (math.mod(${T} + ${(i * 0.7).toFixed(2)}, 2.0) < 0.6)` };

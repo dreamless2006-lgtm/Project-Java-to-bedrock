@@ -70,6 +70,15 @@ export const LINES = [
   { item: 'dragon_girl', name: 'Dragon Girl', skin: [226, 220, 236], hair: [48, 44, 58], shirt: [140, 70, 200], trim: [204, 112, 244], made: true },
   { item: 'harpy_girl', name: 'Harpy Girl', skin: [250, 236, 206], hair: [246, 214, 126], shirt: [26, 24, 30], trim: [240, 210, 140], made: true },
   { item: 'bluebird_girl', name: 'Bluebird Girl', skin: [146, 204, 240], hair: [36, 66, 156], shirt: [58, 108, 204], trim: [242, 152, 52], made: true },
+  // the pony mothers' foals
+  { item: 'pinkie_pie', name: 'Pinkie Pie', skin: [246, 184, 214], hair: [238, 76, 152], shirt: [236, 96, 168], trim: [92, 172, 232], made: true },
+  { item: 'twilight_sparkle', name: 'Twilight Sparkle', skin: [208, 166, 230], hair: [40, 50, 112], shirt: [104, 58, 164], trim: [230, 72, 152], made: true },
+  { item: 'rainbow_dash', name: 'Rainbow Dash', skin: [158, 216, 246], hair: [232, 56, 56], shirt: [40, 64, 156], trim: [250, 226, 80], made: true },
+  { item: 'rarity', name: 'Rarity', skin: [244, 244, 250], hair: [88, 58, 148], shirt: [150, 96, 196], trim: [80, 156, 236], made: true },
+  { item: 'princess_cadance', name: 'Princess Cadance', skin: [244, 188, 214], hair: [140, 60, 140], shirt: [236, 120, 180], trim: [246, 206, 96], made: true },
+  { item: 'cup_cake', name: 'Mrs. Cup Cake', skin: [170, 220, 238], hair: [244, 140, 192], shirt: [246, 168, 202], trim: [250, 248, 244], made: true },
+  { item: 'queen_chrysalis', name: 'Queen Chrysalis', skin: [36, 40, 46], hair: [30, 112, 112], shirt: [76, 182, 130], trim: [104, 232, 124], made: true },
+  { item: 'bat_pony', name: 'Bat Pony', skin: [96, 88, 122], hair: [40, 36, 62], shirt: [36, 40, 84], trim: [250, 222, 112], made: true },
   { item: 'nine_months_ellie', name: 'Ellie', skin: [252, 226, 204], hair: [228, 86, 44], shirt: [248, 248, 250], trim: [34, 28, 30], made: true },
 ];
 

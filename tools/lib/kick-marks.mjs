@@ -5,7 +5,8 @@
 // an ender baby's long thin fingers and its band of eyes; a skeleton's bony fingers, its skull and its
 // ribcage; a goblin's claws and pointed ears; a bunny's long paw and ears; a spiderling's bent legs and
 // eyes; a piglet's hooves and snout; a froglet's webbed foot and bulging eyes; the furry girls' puppies,
-// kittens, lambs, dragons and chicks their paw, hoof, claw and bird prints and their heads.
+// kittens, lambs, dragons and chicks their paw, hoof, claw and bird prints and their heads; the pony
+// mothers' foals a round little hoof and a foal's head, its ears up and its forelock.
 //
 // Two kinds of belly: a smooth shell (tools/lib/belly-fit.mjs smoothBelly), whose kick is a patch of
 // the skin on a mount turned to the local normal (the patch gives way to the mark, a child of the kick
@@ -33,6 +34,9 @@ export const PARTS = {
   kittenHead: [[-1.2, -0.95, 2.4, 1.9, 0.3, 0.6], [-1.25, 0.95, 0.75, 0.8, 0.35, 0.55], [0.5, 0.95, 0.75, 0.8, 0.35, 0.55], [-0.35, -0.6, 0.7, 0.5]],
   lambHead: [[-1.1, -1, 2.2, 2.1, 0.3, 0.6], [-2.3, 0.2, 1.2, 0.6, 0.35, 0.55], [1.1, 0.2, 1.2, 0.6, 0.35, 0.55], [-0.5, -1.15, 1, 0.8]],
   dragonHead: [[-1.1, -0.8, 2.2, 1.9, 0.3, 0.6], [-1, 1.1, 0.5, 0.9, 0.35, 0.55], [0.5, 1.1, 0.5, 0.9, 0.35, 0.55], [-0.65, -1.3, 1.3, 1]],
+  // a foal's single round hoof, and its head: ears up, a long snout, a tuft of forelock
+  ponyHoof: [[-0.8, -1.0, 1.6, 1.7], [-1.0, -0.6, 2.0, 1.0], [-0.3, -0.75, 0.6, 0.7, 0.3, 0.6]],
+  foalHead: [[-1.1, -0.7, 2.2, 1.9, 0.3, 0.6], [-1.0, 1.15, 0.5, 0.85, 0.35, 0.55], [0.5, 1.15, 0.5, 0.85, 0.35, 0.55], [-0.75, -1.45, 1.5, 0.95], [-0.3, 0.85, 0.6, 0.45, 0.2, 0.7]],
   chickHead: [[-1.05, -0.9, 2.1, 2, 0.3, 0.6], [-0.35, -0.5, 0.7, 0.55], [-0.15, 1.1, 0.3, 0.5, 0.35, 0.55]],
   // a baby's hand: the palm, four fingers, the thumb out to its side
   hand: [[-0.75, -1.2, 1.56, 1.3], ...[-0.75, -0.33, 0.09, 0.51].map((x, i) => finger(x, 0.2, 0.3, [0.85, 1.0, 0.95, 0.72][i])), finger(-1.25, -0.85, 0.5, 0.45), finger(-1.4, -0.45, 0.4, 0.4, 0.15)],
@@ -104,6 +108,7 @@ export const KINDS = {
   lamb: { head: 'lambHead', print: 'hoof' },
   dragon: { head: 'dragonHead', print: 'claws' },
   chick: { head: 'chickHead', print: 'track' },
+  foal: { head: 'foalHead', print: 'ponyHoof' },
 };
 
 /**
@@ -112,6 +117,7 @@ export const KINDS = {
  * @type {[RegExp, string][]}
  */
 export const KIND_OF = [
+  [/pony|pinkie|twilight_sparkle|rainbow_dash|rarity|cadance|cup_cake|chrysalis|changeling|unicorn|pegasus|alicorn/, 'foal'],
   [/lopunny|bunny|rabbit|hare_/, 'bunny'],
   [/zombie|husk(?!y)|drowned/, 'zombie'],
   [/creeper/, 'creeper'],

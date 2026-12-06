@@ -192,7 +192,13 @@
           "v.mut_r = v.mutation == 3 ? 0.353 : (v.mutation == 2 ? 0.275 : (v.mutation == 6 ? 0.922 : (v.mutation == 4 ? 0.431 : (v.mutation == 5 ? 0.588 : (v.mutation == 9 ? 0.471 : (v.mutation == 15 ? 0.353 : (0.0)))))));",
           "v.mut_g = v.mutation == 3 ? 0.902 : (v.mutation == 2 ? 0.51 : (v.mutation == 6 ? 0.922 : (v.mutation == 4 ? 0.902 : (v.mutation == 5 ? 0.196 : (v.mutation == 9 ? 0.078 : (v.mutation == 15 ? 0.078 : (0.0)))))));",
           "v.mut_b = v.mutation == 3 ? 0.353 : (v.mutation == 2 ? 0.235 : (v.mutation == 6 ? 0.863 : (v.mutation == 4 ? 0.392 : (v.mutation == 5 ? 0.824 : (v.mutation == 9 ? 0.118 : (v.mutation == 15 ? 0.549 : (0.0)))))));",
-          "v.mut_a = v.mutation == 3 ? 0.3 + 0.2 * math.sin(q.life_time * 520.0) : (v.mutation == 2 ? 0.38 + 0.05 * math.sin(q.life_time * 60.0) : (v.mutation == 6 ? 0.32 + 0.08 * math.sin(q.life_time * 120.0) : (v.mutation == 4 ? 0.34 + 0.12 * math.sin(q.life_time * 200.0) : (v.mutation == 5 ? 0.3 + 0.15 * math.sin(q.life_time * 300.0) : (v.mutation == 9 ? 0.3 + 0.1 * math.sin(q.life_time * 90.0) : (v.mutation == 15 ? 0.34 + 0.14 * math.sin(q.life_time * 150.0) : (0.0)))))));"
+          "v.mut_a = v.mutation == 3 ? 0.3 + 0.2 * math.sin(q.life_time * 520.0) : (v.mutation == 2 ? 0.38 + 0.05 * math.sin(q.life_time * 60.0) : (v.mutation == 6 ? 0.32 + 0.08 * math.sin(q.life_time * 120.0) : (v.mutation == 4 ? 0.34 + 0.12 * math.sin(q.life_time * 200.0) : (v.mutation == 5 ? 0.3 + 0.15 * math.sin(q.life_time * 300.0) : (v.mutation == 9 ? 0.3 + 0.1 * math.sin(q.life_time * 90.0) : (v.mutation == 15 ? 0.34 + 0.14 * math.sin(q.life_time * 150.0) : (0.0)))))));",
+          "v.glow = q.property('minepreggo:glow');",
+          "v.glow_a = v.glow > 0 ? 0.22 + 0.4 * math.max(math.pow(math.max(0.0, math.sin(q.life_time * 450.0)), 8.0), 0.6 * math.pow(math.max(0.0, math.sin(q.life_time * 450.0 - 70.0)), 8.0)) : 0.0;",
+          "v.glow_r = v.glow == 1 ? 0.925 : v.glow == 2 ? 0.314 : v.glow == 3 ? 0.235 : v.glow == 4 ? 0.471 : v.glow == 5 ? 0.588 : v.glow == 6 ? 0.843 : v.glow == 7 ? 0.471 : v.glow == 8 ? 0.882 : v.glow == 9 ? 0.431 : v.glow == 10 ? 0.922 : v.glow == 11 ? 0.784 : v.glow == 12 ? 0.667 : v.glow == 13 ? 0.941 : v.glow == 14 ? 0.961 : v.glow == 15 ? 0.235 : v.glow == 16 ? 0.980 : v.glow == 17 ? 0.925 : 0.0;",
+          "v.glow_g = v.glow == 1 ? 0.667 : v.glow == 2 ? 0.549 : v.glow == 3 ? 0.784 : v.glow == 4 ? 0.863 : v.glow == 5 ? 0.235 : v.glow == 6 ? 0.843 : v.glow == 7 ? 0.627 : v.glow == 8 ? 0.804 : v.glow == 9 ? 0.118 : v.glow == 10 ? 0.588 : v.glow == 11 ? 0.549 : v.glow == 12 ? 0.471 : v.glow == 13 ? 0.667 : v.glow == 14 ? 0.961 : v.glow == 15 ? 0.078 : v.glow == 16 ? 0.882 : v.glow == 17 ? 0.588 : 0.0;",
+          "v.glow_b = v.glow == 1 ? 0.549 : v.glow == 2 ? 0.275 : v.glow == 3 ? 0.235 : v.glow == 4 ? 0.431 : v.glow == 5 ? 0.784 : v.glow == 6 ? 0.784 : v.glow == 7 ? 0.196 : v.glow == 8 ? 0.706 : v.glow == 9 ? 0.157 : v.glow == 10 ? 0.588 : v.glow == 11 ? 0.235 : v.glow == 12 ? 0.314 : v.glow == 13 ? 0.235 : v.glow == 14 ? 0.961 : v.glow == 15 ? 0.353 : v.glow == 16 ? 0.314 : v.glow == 17 ? 0.863 : 0.0;",
+          "v.nursing = q.property('minepreggo:nursing');"
         ],
         "scaleX": "v.scale_xz",
         "scaleY": "v.scale_y",
@@ -215,7 +221,10 @@
           {
             "jiggle": "true"
           },
-          "walk_jiggle"
+          "walk_jiggle",
+          {
+            "mp_nursing": "v.nursing"
+          }
         ],
         "initialize": [
           "variable.tug = 0.0;",
@@ -241,6 +250,11 @@
           "variable.cw = 0.0;",
           "variable.flash = 0.0;",
           "variable.fuse_ticks = 0.0;",
+          "variable.glow = 0.0;",
+          "variable.glow_a = 0.0;",
+          "variable.glow_b = 0.0;",
+          "variable.glow_g = 0.0;",
+          "variable.glow_r = 0.0;",
           "variable.jair = 0.0;",
           "variable.jany = 0.0;",
           "variable.javy = 0.0;",
@@ -343,6 +357,7 @@
           "variable.mutation = 0.0;",
           "variable.navel_birth = 0.0;",
           "variable.ninset = 0.0;",
+          "variable.nursing = 0.0;",
           "variable.phase = 0.0;",
           "variable.pose = 0.0;",
           "variable.pregnant_pose = 0.0;",
@@ -482,6 +497,7 @@
         "cross_fetal_lamb": "animation.minepreggo.cross.sire.fetal.lamb",
         "cross_fetal_dragon": "animation.minepreggo.cross.sire.fetal.dragon",
         "cross_fetal_chick": "animation.minepreggo.cross.sire.fetal.chick",
+        "cross_fetal_foal": "animation.minepreggo.cross.sire.fetal.foal",
         "cross_self_birth": "animation.minepreggo.cross.self.birth.creeper",
         "cross_birth_baby": "animation.minepreggo.cross.sire.birth.baby",
         "cross_birth_zombie": "animation.minepreggo.cross.sire.birth.zombie",
@@ -499,6 +515,7 @@
         "cross_birth_lamb": "animation.minepreggo.cross.sire.birth.lamb",
         "cross_birth_dragon": "animation.minepreggo.cross.sire.birth.dragon",
         "cross_birth_chick": "animation.minepreggo.cross.sire.birth.chick",
+        "cross_birth_foal": "animation.minepreggo.cross.sire.birth.foal",
         "cross_self_birth_navel": "animation.minepreggo.cross.self.birth_navel.creeper",
         "cross_birth_navel_baby": "animation.minepreggo.cross.sire.birth_navel.baby",
         "cross_birth_navel_zombie": "animation.minepreggo.cross.sire.birth_navel.zombie",
@@ -516,6 +533,7 @@
         "cross_birth_navel_lamb": "animation.minepreggo.cross.sire.birth_navel.lamb",
         "cross_birth_navel_dragon": "animation.minepreggo.cross.sire.birth_navel.dragon",
         "cross_birth_navel_chick": "animation.minepreggo.cross.sire.birth_navel.chick",
+        "cross_birth_navel_foal": "animation.minepreggo.cross.sire.birth_navel.foal",
         "cross_self_misc": "animation.minepreggo.cross.self.misc.creeper",
         "cross_misc_baby": "animation.minepreggo.cross.sire.misc.baby",
         "cross_misc_zombie": "animation.minepreggo.cross.sire.misc.zombie",
@@ -532,7 +550,9 @@
         "cross_misc_kitten": "animation.minepreggo.cross.sire.misc.kitten",
         "cross_misc_lamb": "animation.minepreggo.cross.sire.misc.lamb",
         "cross_misc_dragon": "animation.minepreggo.cross.sire.misc.dragon",
-        "cross_misc_chick": "animation.minepreggo.cross.sire.misc.chick"
+        "cross_misc_chick": "animation.minepreggo.cross.sire.misc.chick",
+        "cross_misc_foal": "animation.minepreggo.cross.sire.misc.foal",
+        "mp_nursing": "animation.minepreggo.nursing"
       },
       "render_controllers": [
         {

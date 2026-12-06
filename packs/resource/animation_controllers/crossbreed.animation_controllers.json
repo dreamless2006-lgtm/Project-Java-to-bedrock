@@ -53,6 +53,9 @@
             },
             {
               "chick": "v.cross > 0.0 && v.sire == 16"
+            },
+            {
+              "foal": "v.cross > 0.0 && v.sire == 17"
             }
           ]
         },
@@ -134,6 +137,9 @@
             },
             {
               "chick": "v.cross > 0.0 && v.sire == 16"
+            },
+            {
+              "foal": "v.cross > 0.0 && v.sire == 17"
             }
           ],
           "blend_transition": 0.3
@@ -216,6 +222,9 @@
             },
             {
               "chick": "v.cross > 0.0 && v.sire == 16"
+            },
+            {
+              "foal": "v.cross > 0.0 && v.sire == 17"
             }
           ],
           "blend_transition": 0.3
@@ -298,6 +307,9 @@
             },
             {
               "chick": "v.cross > 0.0 && v.sire == 16"
+            },
+            {
+              "foal": "v.cross > 0.0 && v.sire == 17"
             }
           ],
           "blend_transition": 0.3
@@ -380,6 +392,9 @@
             },
             {
               "chick": "v.cross > 0.0 && v.sire == 16"
+            },
+            {
+              "foal": "v.cross > 0.0 && v.sire == 17"
             }
           ],
           "blend_transition": 0.3
@@ -462,6 +477,9 @@
             },
             {
               "chick": "v.cross > 0.0 && v.sire == 16"
+            },
+            {
+              "foal": "v.cross > 0.0 && v.sire == 17"
             }
           ],
           "blend_transition": 0.3
@@ -544,6 +562,9 @@
             },
             {
               "chick": "v.cross > 0.0 && v.sire == 16"
+            },
+            {
+              "foal": "v.cross > 0.0 && v.sire == 17"
             }
           ],
           "blend_transition": 0.3
@@ -626,6 +647,9 @@
             },
             {
               "chick": "v.cross > 0.0 && v.sire == 16"
+            },
+            {
+              "foal": "v.cross > 0.0 && v.sire == 17"
             }
           ],
           "blend_transition": 0.3
@@ -708,6 +732,9 @@
             },
             {
               "chick": "v.cross > 0.0 && v.sire == 16"
+            },
+            {
+              "foal": "v.cross > 0.0 && v.sire == 17"
             }
           ],
           "blend_transition": 0.3
@@ -790,6 +817,9 @@
             },
             {
               "chick": "v.cross > 0.0 && v.sire == 16"
+            },
+            {
+              "foal": "v.cross > 0.0 && v.sire == 17"
             }
           ],
           "blend_transition": 0.3
@@ -872,6 +902,9 @@
             },
             {
               "chick": "v.cross > 0.0 && v.sire == 16"
+            },
+            {
+              "foal": "v.cross > 0.0 && v.sire == 17"
             }
           ],
           "blend_transition": 0.3
@@ -954,6 +987,9 @@
             },
             {
               "chick": "v.cross > 0.0 && v.sire == 16"
+            },
+            {
+              "foal": "v.cross > 0.0 && v.sire == 17"
             }
           ],
           "blend_transition": 0.3
@@ -1036,6 +1072,9 @@
             },
             {
               "chick": "v.cross > 0.0 && v.sire == 16"
+            },
+            {
+              "foal": "v.cross > 0.0 && v.sire == 17"
             }
           ],
           "blend_transition": 0.3
@@ -1118,6 +1157,9 @@
             },
             {
               "chick": "v.cross > 0.0 && v.sire == 16"
+            },
+            {
+              "foal": "v.cross > 0.0 && v.sire == 17"
             }
           ],
           "blend_transition": 0.3
@@ -1200,6 +1242,9 @@
             },
             {
               "chick": "v.cross > 0.0 && v.sire == 16"
+            },
+            {
+              "foal": "v.cross > 0.0 && v.sire == 17"
             }
           ],
           "blend_transition": 0.3
@@ -1282,6 +1327,9 @@
             },
             {
               "chick": "v.cross > 0.0 && v.sire == 16"
+            },
+            {
+              "foal": "v.cross > 0.0 && v.sire == 17"
             }
           ],
           "blend_transition": 0.3
@@ -1364,6 +1412,94 @@
             },
             {
               "dragon": "v.cross > 0.0 && v.sire == 15"
+            },
+            {
+              "foal": "v.cross > 0.0 && v.sire == 17"
+            }
+          ],
+          "blend_transition": 0.3
+        },
+        "foal": {
+          "animations": [
+            {
+              "cross_self_fetal": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
+            },
+            {
+              "cross_fetal_foal": "v.kick_w * (v.pose != 'prebirth' && v.pose != 'birth')"
+            },
+            {
+              "cross_self_birth": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
+            },
+            {
+              "cross_birth_foal": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * (1.0 - v.navel_birth)"
+            },
+            {
+              "cross_self_birth_navel": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_birth_navel_foal": "v.kick_w * (v.pose == 'prebirth' || v.pose == 'birth') * v.navel_birth"
+            },
+            {
+              "cross_self_misc": "v.misc_w"
+            },
+            {
+              "cross_misc_foal": "v.misc_w"
+            },
+            {
+              "cross_clash": "v.kick_w"
+            }
+          ],
+          "transitions": [
+            {
+              "none": "v.cross <= 0.0"
+            },
+            {
+              "baby": "v.cross > 0.0 && v.sire == 1"
+            },
+            {
+              "zombie": "v.cross > 0.0 && v.sire == 2"
+            },
+            {
+              "creeper": "v.cross > 0.0 && v.sire == 3"
+            },
+            {
+              "slime": "v.cross > 0.0 && v.sire == 4"
+            },
+            {
+              "ender": "v.cross > 0.0 && v.sire == 5"
+            },
+            {
+              "skeleton": "v.cross > 0.0 && v.sire == 6"
+            },
+            {
+              "goblin": "v.cross > 0.0 && v.sire == 7"
+            },
+            {
+              "bunny": "v.cross > 0.0 && v.sire == 8"
+            },
+            {
+              "spider": "v.cross > 0.0 && v.sire == 9"
+            },
+            {
+              "piglet": "v.cross > 0.0 && v.sire == 10"
+            },
+            {
+              "frog": "v.cross > 0.0 && v.sire == 11"
+            },
+            {
+              "puppy": "v.cross > 0.0 && v.sire == 12"
+            },
+            {
+              "kitten": "v.cross > 0.0 && v.sire == 13"
+            },
+            {
+              "lamb": "v.cross > 0.0 && v.sire == 14"
+            },
+            {
+              "dragon": "v.cross > 0.0 && v.sire == 15"
+            },
+            {
+              "chick": "v.cross > 0.0 && v.sire == 16"
             }
           ],
           "blend_transition": 0.3

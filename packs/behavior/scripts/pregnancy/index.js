@@ -8,6 +8,7 @@ import { system, world, ButtonState, EntityDamageCause, EquipmentSlot, InputButt
 import { CRAVING_ITEMS, CRAVING_LANG, SPECIES, TICKS } from './data.js';
 import { SPECIES_CRAVINGS, SPECIES_FOODS } from '../mobs/families.js';
 import { applyEffects } from './effects.js';
+import { eat } from './belly_life.js';
 import { pregnancyDamage } from './math.js';
 import { clampLevel } from './state.js';
 import { onNightSkipped as onMobsNightSkipped } from '../mobs/system.js';
@@ -146,6 +147,8 @@ world.afterEvents.itemCompleteUse.subscribe(({ itemStack, source: player }) => {
   const p = record.pregnancy;
   const food = itemStack.getComponent('minecraft:food');
   if (!food) return;
+  // (what she eats fills her belly a while: pregnancy/belly_life.js)
+  if (record.gender === 'female') eat(player, food.nutrition);
 
   // Species foods (brains, activated gunpowder, ender slime jelly, rotten flesh...) only agree
   // with a mother carrying that species (Java: edible only with the Full Of effect).

@@ -116,9 +116,23 @@
           "type": "int",
           "range": [
             0,
-            16
+            17
           ],
           "default": 0,
+          "client_sync": true
+        },
+        "minepreggo:glow": {
+          "type": "int",
+          "range": [
+            0,
+            17
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "minepreggo:nursing": {
+          "type": "bool",
+          "default": false,
           "client_sync": true
         }
       }

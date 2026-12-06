@@ -305,6 +305,13 @@ export const CROSS_BIRTHS = {
     end: (e) => (drop(e, 'minecraft:feather', 3), effect(e, 'slow_falling', 1200, 0), burst(e, 'minecraft:villager_happy', 8, 1.4, 1.6)),
     traits: [],
   },
+  foal: {
+    labor: (e) => (chance(0.35) && sound(e, 'mob.horse.breathe', 0.7), chance(0.3) && burst(e, 'minecraft:totem_particle', 2, 1, 1.6)),
+    baby: (e) => (sound(e, 'mob.horse.idle', 0.7, 1.7), drop(e, 'minecraft:apple')),
+    // the magic of the foals' first whinny: she floats a moment, then runs like the wind a while
+    end: (e) => (sound(e, 'random.levelup', 0.8, 1.4), effect(e, 'levitation', 30, 0), effect(e, 'slow_falling', 200, 0), effect(e, 'speed', 2400, 1), effect(e, 'jump_boost', 2400, 1), burst(e, 'minecraft:totem_particle', 16, 1.4, 1.8), burst(e, 'minecraft:heart_particle', 6, 1.4, 1.8)),
+    traits: [],
+  },
 };
 
 /** Her labor, for a crossbred litter (each update). */

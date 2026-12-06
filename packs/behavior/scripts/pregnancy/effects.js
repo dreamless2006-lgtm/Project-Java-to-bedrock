@@ -3,6 +3,7 @@
 // refreshed every second with a short duration. If the add-on stops, they simply run out.
 
 import { PHASE_SLOWNESS } from './data.js';
+import { inBath } from './belly_state.js';
 
 /** @typedef {import('./state.js').PlayerRecord} PlayerRecord */
 
@@ -29,7 +30,8 @@ export function desiredEffects(record) {
     return wanted;
   }
   const pain = p.pain?.type;
-  wanted.slowness = record.effects.zeroGravity ? -1 : PHASE_SLOWNESS[p.phase]; // Zero Gravity Belly: no weight
+  // (Zero Gravity Belly, or a bath holding it up: no weight; pregnancy/belly_life.js)
+  wanted.slowness = record.effects.zeroGravity || inBath(record.player.id) ? -1 : PHASE_SLOWNESS[p.phase];
   if (pain && pain in PAIN_SLOWNESS) {
     const extra = PAIN_SLOWNESS[/** @type {keyof typeof PAIN_SLOWNESS} */ (pain)];
     wanted.slowness = wanted.slowness < 0 ? extra - 1 : wanted.slowness + extra;

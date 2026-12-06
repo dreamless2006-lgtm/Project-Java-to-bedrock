@@ -18,6 +18,7 @@ import { stampBirth } from '../items/babies.js';
 import { crossAmbient, crossFlourish, isCross, kindIndex, monsterSire, motherKind, randomMonsterKind, sireIndex, stampCross } from '../pregnancy/crossbreed.js';
 import { catchRange, crossBaby, crossFinale, crossLabor, extraBaby, mutationHurt, mutationTraits, transforms } from '../pregnancy/cross_births.js';
 import { KIND_NAMES } from '../generated/kinds.js';
+import { glowKind, shownBelly, stuffedLevel } from '../pregnancy/belly_state.js';
 
 /** @typedef {import('@minecraft/server').Entity} Entity */
 /** @typedef {import('@minecraft/server').Player} Player */
@@ -81,7 +82,7 @@ const variantOf = (/** @type {Entity} */ entity) => /** @type {{ value: number }
  * reads only values written through the script API (the pose property proved that), so every
  * phase change writes it here as well.
  */
-function setPhaseProperty(/** @type {Entity} */ entity, /** @type {number} */ phase) {
+function setPhaseProperty(/** @type {Entity} */ entity, /** @type {number} */ phase, belly = bellyValue(phase)) {
   try {
     entity.setProperty('minepreggo:phase', phase);
   } catch (error) {
@@ -90,7 +91,7 @@ function setPhaseProperty(/** @type {Entity} */ entity, /** @type {number} */ ph
   // The belly the client renders is an enum, written and compared exactly like the pose (the one
   // property path proven in game): 'none' or 'p0'..'p9'.
   try {
-    entity.setProperty('minepreggo:belly', bellyValue(phase));
+    entity.setProperty('minepreggo:belly', belly);
   } catch (error) {
     console.warn(`[minepreggo] cannot set the belly of ${entity.typeId}: ${error}`);
   }
@@ -259,6 +260,8 @@ function crossBirthEnd(record) {
 export function rubBelly(record, amount) {
   const p = record.data.pregnancy;
   if (!p) return;
+  // (her babies fighting settle under the rub: pregnancy/belly_life.js)
+  record.rubbedAt = system.currentTick;
   if (p.phase >= 2) playSound(record.entity, 'minepreggo.belly_touch', 0.7);
   if (p.phase >= 3 && p.symptoms.BELLY_RUBS !== undefined) {
     p.bellyRubs = clampLevel(p.bellyRubs - amount);
@@ -994,7 +997,9 @@ function syncClient(/** @type {MobRecord} */ record) {
   // tick: mobs saved by versions that only set it through entity events never had it, and the
   // debug command overrides it for a while.
   const phase = expectedPhase(record);
-  if (phaseProperty(entity) !== phase || bellyProperty(entity) !== bellyValue(phase)) setPhaseProperty(entity, phase);
+  // (her belly shows bigger stuffed with food: pregnancy/belly_life.js)
+  const belly = bellyValue(shownBelly(phase, stuffedLevel(entity.id)));
+  if (phaseProperty(entity) !== phase || bellyProperty(entity) !== belly) setPhaseProperty(entity, phase, belly);
   if (sent.pose !== state.pose) entity.setProperty('minepreggo:pose', (sent.pose = state.pose));
   if (sent.kick !== state.kick) entity.setProperty('minepreggo:kick', (sent.kick = state.kick));
   if (sent.growth !== state.growth) entity.setProperty('minepreggo:growth', (sent.growth = state.growth));
@@ -1016,6 +1021,25 @@ function syncClient(/** @type {MobRecord} */ record) {
     sent.mutation = mutation;
     try {
       entity.setProperty('minepreggo:mutation', mutation);
+    } catch {
+      // an entity without the property
+    }
+  }
+  // a womb scan's glow on her belly, and the baby she nurses (pregnancy/belly_life.js, nursing.js)
+  const glow = kindIndex(glowKind(entity.id, system.currentTick));
+  if (sent.glow !== glow) {
+    sent.glow = glow;
+    try {
+      entity.setProperty('minepreggo:glow', glow);
+    } catch {
+      // an entity without the property
+    }
+  }
+  const nursing = !!record.data.nursing;
+  if (sent.nursing !== nursing) {
+    sent.nursing = nursing;
+    try {
+      entity.setProperty('minepreggo:nursing', nursing);
     } catch {
       // an entity without the property
     }
