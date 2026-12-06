@@ -1,0 +1,18 @@
+{
+  "format_version": "1.26.30",
+  "minecraft:item": {
+    "description": {
+      "identifier": "minepreggo:baby_queen_chrysalis",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "minepreggo_baby_queen_chrysalis",
+      "minecraft:display_name": {
+        "value": "item.minepreggo.baby_queen_chrysalis"
+      },
+      "minecraft:max_stack_size": 1
+    }
+  }
+}

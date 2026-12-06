@@ -1,0 +1,18 @@
+{
+  "format_version": "1.26.30",
+  "minecraft:item": {
+    "description": {
+      "identifier": "minepreggo:baby_pinkie_pie",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "minepreggo_baby_pinkie_pie",
+      "minecraft:display_name": {
+        "value": "item.minepreggo.baby_pinkie_pie"
+      },
+      "minecraft:max_stack_size": 1
+    }
+  }
+}
