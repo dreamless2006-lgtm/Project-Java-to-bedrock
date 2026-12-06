@@ -14,6 +14,7 @@ import { MINEPREGGO_JIGGLE_BONES, walkJiggleAnimation } from './lib/walk-jiggle.
 import { HEAVY_WALK_POSE_GATE, LABOR_OVERRIDE_ID, LABOR_OVERRIDE_WHEN, THIRD_PERSON, laborOverrideAnimation, withHeavyWalkArms } from './lib/ours-verify-player-poses.mjs';
 import { birthMoveAnimations, birthMovesId } from './lib/birth-moves.mjs';
 import { kindOf } from './lib/kick-marks.mjs';
+import { KICK_LOOKS, kickLookState } from './lib/scene-poses.mjs';
 
 const ROOT = new URL('../', import.meta.url).pathname;
 const RP = join(ROOT, 'packs/resource');
@@ -75,6 +76,15 @@ write(join(RP, 'animation_controllers/belly.animation_controllers.json'), {
     const into = pain.states.default.transitions;
     if (!into.some((/** @type {Record<string, string>} */ t) => pose in t)) into.push({ [pose]: `v.pose == '${pose}'` });
   }
+  // Her babies' kicks: sitting she ignores them or lies back, or holds her own pose; on her feet she
+  // startles or keeps walking as she was (a look of her belly size's model each, picked as she goes
+  // into the pose: tools/lib/scene-poses.mjs AUTHORED_KICKS)
+  const sized = (/** @type {string} */ look) => [{ [`${look}_pose`]: 'v.bp < 0' }, ...PHASES.map((p) => ({ [`${look}_pose_p${p}`]: `v.bp == ${p}` }))];
+  const own = { ...pain.states.kicking_sit, animations: ['kicking_sit'] };
+  delete own.on_entry;
+  pain.states.kicking_sit = kickLookState(own, KICK_LOOKS.kicking_sit.map(sized));
+  pain.states.fetal_movement = kickLookState({ animations: [], transitions: [{ default: "!(v.pose == 'fetal_movement')" }], blend_transition: 0.4 }, KICK_LOOKS.fetal_movement.map(sized));
+  if (!pain.states.default.transitions.some((/** @type {Record<string, string>} */ t) => 'fetal_movement' in t)) pain.states.default.transitions.push({ fetal_movement: "v.pose == 'fetal_movement'" });
   // her birth pose for her belly size, with the crowning and flair in step (all start with the state)
   mobBirthPainStates(pain);
   write(file, doc);
@@ -200,6 +210,12 @@ for (const [family, texture] of Object.entries(FAMILIES)) {
   const monster = family.startsWith('monster_');
   for (const pose of ['scene', 'scene_sit']) {
     for (const suffix of ['', ...PHASES.map((p) => `_p${p}`)]) d.animations[`${pose}_pose${suffix}`] = `animation.${MOD}.${family}.${pose}${monster ? '' : suffix}`;
+  }
+  // the looks her babies' kicks give her (a monster body keeps her own kicking pose, and walks on)
+  for (const [pose, looks] of Object.entries(KICK_LOOKS)) {
+    for (const look of looks) {
+      for (const suffix of ['', ...PHASES.map((p) => `_p${p}`)]) d.animations[`${look}_pose${suffix}`] = !monster ? `animation.${MOD}.${family}.${look}${suffix}` : pose === 'kicking_sit' ? d.animations.kicking_sit : `animation.${MOD}.no_pose`;
+    }
   }
   const animate = d.scripts.animate.filter((/** @type {string | Record<string, string>} */ a) => !(typeof a === 'object' && BELLY_ANIMATE.test(Object.keys(a)[0])) && a !== 'belly_controller');
   const pain = animate.indexOf('pain_controller');

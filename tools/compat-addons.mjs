@@ -569,7 +569,7 @@ function womenOf(/** @type {Rig} */ rig, /** @type {Women['opts']} */ opts) {
   const id = `${MOD}:${addon.prefix}_${key}`;
   const prefix = `animation.${MOD}.${addon.prefix}_${key}`;
   GIRL_BIRTHS[id] = { ...GIRL_BIRTHS[opts.birth], name: key };
-  const solved = girlPoseAnimations({ id, geometry: jenny.geometry, sourceGeometry: sources.creeper.geometry, sourceAnimations: sources.creeper.animations, prefix, bellies: Object.fromEntries(PHASES.map((p) => [p, onJenny[p]['minecraft:geometry'][0]])), swells: sources.swells });
+  const solved = girlPoseAnimations({ id, geometry: jenny.geometry, sourceGeometry: sources.creeper.geometry, sourceAnimations: sources.creeper.animations, prefix, bellies: Object.fromEntries(PHASES.map((p) => [p, onJenny[p]['minecraft:geometry'][0]])), swells: sources.swells, looks: true });
   const crownScale = FETUS_SCALE * babyScale(body);
   const spec = GIRL_BIRTHS[id];
   const exit = solved?.birth ? girlBirthExit({ spec, geometry: jenny.geometry, animation: solved.birth.animation, body, scale: crownScale }) : undefined;

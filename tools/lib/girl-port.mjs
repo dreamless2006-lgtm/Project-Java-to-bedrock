@@ -14,7 +14,7 @@ import { stringifyEntity } from './entity-json.mjs';
 import { GIRL_BIRTHS, girlBirthExit, girlEffects } from './girl-births.mjs';
 import { bellySwells } from './jenny-poses.mjs';
 import { decodePng, encodePng } from './png.mjs';
-import { girlPoseAnimations } from './scene-poses.mjs';
+import { KICK_LOOKS, girlPoseAnimations, kickLookState } from './scene-poses.mjs';
 import { walkJiggleAnimation } from './walk-jiggle.mjs';
 import { kindOf, markKicks } from './kick-marks.mjs';
 
@@ -45,9 +45,16 @@ export function girlSources(RP) {
 
 /** A pose controller: one state per pose, while the pose property says so (Jenny port girls' too). */
 export function poseController(/** @type {string[]} */ poses, /** @type {Record<string, string[]>} */ alongside = {}) {
-  /** @type {Record<string, unknown>} */
-  const states = { default: { transitions: poses.map((pose) => ({ [pose]: `v.pose == '${pose}'` })), blend_transition: 0.45 } };
-  for (const pose of poses) states[pose] = { animations: [`mp_pose_${pose}`, ...(alongside[pose] ?? [])], transitions: [{ default: `!(v.pose == '${pose}')` }], blend_transition: 0.45 };
+  // (her kicks' looks are no states of their own: the states of the poses they are looks of take them in turn)
+  // (a pose she has no animation of her own for still takes its looks: her own is then to go on as she was)
+  const looks = new Set(Object.values(KICK_LOOKS).flat());
+  const named = [...new Set([...poses.filter((pose) => !looks.has(pose)), ...Object.keys(KICK_LOOKS).filter((pose) => KICK_LOOKS[pose].some((look) => poses.includes(look)))])];
+  const states = /** @type {Record<string, any>} */ ({ default: { transitions: named.map((pose) => ({ [pose]: `v.pose == '${pose}'` })), blend_transition: 0.45 } });
+  for (const pose of named) {
+    const own = poses.includes(pose) ? [`mp_pose_${pose}`, ...(alongside[pose] ?? [])] : [];
+    const state = { animations: own, transitions: [{ default: `!(v.pose == '${pose}')` }], blend_transition: 0.45 };
+    states[pose] = kickLookState(state, (KICK_LOOKS[pose] ?? []).map((look) => (poses.includes(look) ? [`mp_pose_${look}`] : undefined)));
+  }
   return { initial_state: 'default', states };
 }
 
@@ -154,7 +161,7 @@ export function portGirl(sources, { BP, RP, port, ns }, girl) {
   Object.assign(animations, girl.extra?.animations ?? {});
 
   // her pregnancy and scene poses, solved onto her rig, and her birth
-  const poses = girlPoseAnimations({ id, geometry: main, idle: moveIds.idle ? animations[moveIds.idle] : undefined, sourceGeometry: creeper.geometry, sourceAnimations: creeper.animations, prefix, bellies: Object.fromEntries(PHASES.map((p) => [p, bellies[p]['minecraft:geometry'][0]])), swells });
+  const poses = girlPoseAnimations({ id, geometry: main, idle: moveIds.idle ? animations[moveIds.idle] : undefined, sourceGeometry: creeper.geometry, sourceAnimations: creeper.animations, prefix, bellies: Object.fromEntries(PHASES.map((p) => [p, bellies[p]['minecraft:geometry'][0]])), swells, looks: true });
   if (!poses) throw new Error(`${id}: no poses could be solved onto her rig`);
   const extras = poses.birthExtras;
   for (const [name, pose] of Object.entries(poses)) if (name !== 'birthExtras' && pose?.animation) pose.animation = still(pose.animation);

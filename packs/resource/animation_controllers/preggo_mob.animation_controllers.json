@@ -107,6 +107,9 @@
             },
             {
               "scene_sit": "v.pose == 'scene_sit'"
+            },
+            {
+              "fetal_movement": "v.pose == 'fetal_movement'"
             }
           ]
         },
@@ -123,14 +126,85 @@
         },
         "kicking_sit": {
           "animations": [
-            "kicking_sit"
+            {
+              "kicking_sit": "v.kick_pose == 0"
+            },
+            {
+              "kick_ignore_pose": "(v.bp < 0) && v.kick_pose == 1"
+            },
+            {
+              "kick_ignore_pose_p0": "(v.bp == 0) && v.kick_pose == 1"
+            },
+            {
+              "kick_ignore_pose_p1": "(v.bp == 1) && v.kick_pose == 1"
+            },
+            {
+              "kick_ignore_pose_p2": "(v.bp == 2) && v.kick_pose == 1"
+            },
+            {
+              "kick_ignore_pose_p3": "(v.bp == 3) && v.kick_pose == 1"
+            },
+            {
+              "kick_ignore_pose_p4": "(v.bp == 4) && v.kick_pose == 1"
+            },
+            {
+              "kick_ignore_pose_p5": "(v.bp == 5) && v.kick_pose == 1"
+            },
+            {
+              "kick_ignore_pose_p6": "(v.bp == 6) && v.kick_pose == 1"
+            },
+            {
+              "kick_ignore_pose_p7": "(v.bp == 7) && v.kick_pose == 1"
+            },
+            {
+              "kick_ignore_pose_p8": "(v.bp == 8) && v.kick_pose == 1"
+            },
+            {
+              "kick_ignore_pose_p9": "(v.bp == 9) && v.kick_pose == 1"
+            },
+            {
+              "kick_lie_pose": "(v.bp < 0) && v.kick_pose == 2"
+            },
+            {
+              "kick_lie_pose_p0": "(v.bp == 0) && v.kick_pose == 2"
+            },
+            {
+              "kick_lie_pose_p1": "(v.bp == 1) && v.kick_pose == 2"
+            },
+            {
+              "kick_lie_pose_p2": "(v.bp == 2) && v.kick_pose == 2"
+            },
+            {
+              "kick_lie_pose_p3": "(v.bp == 3) && v.kick_pose == 2"
+            },
+            {
+              "kick_lie_pose_p4": "(v.bp == 4) && v.kick_pose == 2"
+            },
+            {
+              "kick_lie_pose_p5": "(v.bp == 5) && v.kick_pose == 2"
+            },
+            {
+              "kick_lie_pose_p6": "(v.bp == 6) && v.kick_pose == 2"
+            },
+            {
+              "kick_lie_pose_p7": "(v.bp == 7) && v.kick_pose == 2"
+            },
+            {
+              "kick_lie_pose_p8": "(v.bp == 8) && v.kick_pose == 2"
+            },
+            {
+              "kick_lie_pose_p9": "(v.bp == 9) && v.kick_pose == 2"
+            }
           ],
           "transitions": [
             {
               "default": "!(v.pose == 'kicking_sit')"
             }
           ],
-          "blend_transition": 0.2
+          "blend_transition": 0.2,
+          "on_entry": [
+            "v.kick_pose = math.random_integer(0, 2);"
+          ]
         },
         "contraction": {
           "animations": [
@@ -369,6 +443,52 @@
             }
           ],
           "blend_transition": 0.4
+        },
+        "fetal_movement": {
+          "animations": [
+            {
+              "kick_startle_pose": "(v.bp < 0) && v.kick_pose == 1"
+            },
+            {
+              "kick_startle_pose_p0": "(v.bp == 0) && v.kick_pose == 1"
+            },
+            {
+              "kick_startle_pose_p1": "(v.bp == 1) && v.kick_pose == 1"
+            },
+            {
+              "kick_startle_pose_p2": "(v.bp == 2) && v.kick_pose == 1"
+            },
+            {
+              "kick_startle_pose_p3": "(v.bp == 3) && v.kick_pose == 1"
+            },
+            {
+              "kick_startle_pose_p4": "(v.bp == 4) && v.kick_pose == 1"
+            },
+            {
+              "kick_startle_pose_p5": "(v.bp == 5) && v.kick_pose == 1"
+            },
+            {
+              "kick_startle_pose_p6": "(v.bp == 6) && v.kick_pose == 1"
+            },
+            {
+              "kick_startle_pose_p7": "(v.bp == 7) && v.kick_pose == 1"
+            },
+            {
+              "kick_startle_pose_p8": "(v.bp == 8) && v.kick_pose == 1"
+            },
+            {
+              "kick_startle_pose_p9": "(v.bp == 9) && v.kick_pose == 1"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "!(v.pose == 'fetal_movement')"
+            }
+          ],
+          "blend_transition": 0.4,
+          "on_entry": [
+            "v.kick_pose = math.random_integer(0, 1);"
+          ]
         }
       }
     }

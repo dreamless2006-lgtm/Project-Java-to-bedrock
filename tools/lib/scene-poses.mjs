@@ -139,6 +139,97 @@ export const LABOR_POSES = /** @type {Record<string, { source?: string, authored
   water_breaking: { source: 'water_breaking', additive: true },
 });
 
+/**
+ * The looks her babies' kicks give her (after the user's reference drawings). Kicked while she sits
+ * (`kicking_sit`), she ignores it: she leans back on her right hand, her left resting on top of her
+ * belly and her head turned away (`kick_ignore`), or she lies back with her knees up, her hands
+ * gripping the ground beside her (`kick_lie`). Kicked on her feet (`fetal_movement`), she startles,
+ * her hands flying up to her chest (`kick_startle`: her head and arms only, so she walks in it).
+ * World orientations on NEUTRAL_RIG as AUTHORED; knee and elbow bends are local (`bends`).
+ */
+export const AUTHORED_KICKS = {
+  kick_ignore: {
+    loop: true,
+    animation_length: 4,
+    bends: { knee: [18, 0, 0], elbowR: [0, 0, 0], elbowL: [-30, 0, 0] },
+    bones: {
+      body: { rotation: { '0.0': ease([-24, 0, 0]), '2.0': ease([-26, 0, 0]), '4.0': ease([-24, 0, 0]) } },
+      head: { rotation: { '0.0': ease([-6, 38, 4]), '1.6': ease([-4, 33, 3]), '2.8': ease([-7, 40, 5]), '4.0': ease([-6, 38, 4]) } },
+      right_arm: { rotation: [46, 0, 16] },
+      left_arm: { rotation: { '0.0': ease([-52, 0, 14]), '2.0': ease([-55, 0, 15]), '4.0': ease([-52, 0, 14]) } },
+      right_leg: { rotation: [-92, 10, 0], position: [0, -9.8, 0] },
+      left_leg: { rotation: [-90, -8, 0], position: [0, -9.8, 0] },
+    },
+  },
+  kick_lie: {
+    loop: true,
+    animation_length: 3,
+    bends: { knee: [72, 0, 0], elbow: [-18, 0, 0] },
+    bones: {
+      body: { rotation: { '0.0': ease([-88, 0, 0]), '1.5': ease([-85, 0, 0]), '3.0': ease([-88, 0, 0]) } },
+      head: { rotation: { '0.0': ease([-58, 30, 0]), '1.5': ease([-54, 24, 0]), '3.0': ease([-58, 30, 0]) } },
+      right_arm: { rotation: { '0.0': ease([-76, 0, 30]), '1.5': ease([-74, 0, 34]), '3.0': ease([-76, 0, 30]) } },
+      left_arm: { rotation: { '0.0': ease([-76, 0, -30]), '1.5': ease([-74, 0, -34]), '3.0': ease([-76, 0, -30]) } },
+      right_leg: { rotation: [-112, 14, 0], position: [0, -10.4, 0] },
+      left_leg: { rotation: [-112, -14, 0], position: [0, -10.4, 0] },
+    },
+  },
+  kick_startle: {
+    loop: true,
+    animation_length: 2,
+    bends: { elbow: [-75, 0, 0] },
+    bones: {
+      head: { rotation: { '0.0': ease([-12, 0, 0]), '1.0': ease([-9, 5, 0]), '2.0': ease([-12, 0, 0]) } },
+      right_arm: { rotation: { '0.0': ease([-62, 0, 34]), '1.0': ease([-66, 0, 37]), '2.0': ease([-62, 0, 34]) } },
+      left_arm: { rotation: { '0.0': ease([-62, 0, -34]), '1.0': ease([-66, 0, -37]), '2.0': ease([-62, 0, -34]) } },
+    },
+  },
+};
+
+/** The looks each pose takes in turn after her own, by its minepreggo:pose value. */
+export const KICK_LOOKS = /** @type {Record<string, string[]>} */ ({ kicking_sit: ['kick_ignore', 'kick_lie'], fetal_movement: ['kick_startle'] });
+/** The looks she walks in: her head and arms only. */
+export const WALKING_LOOKS = new Set(['kick_startle']);
+/** The neutral humanoid's bones a walking look moves. */
+const WALKING_BONES = ['head', 'right_arm', 'left_arm'];
+
+/**
+ * A pose's controller state taking one of its looks each time she goes into it: v.kick_pose is
+ * picked on entry (on each viewer's own screen: a look is only how she shows it), 0 for her own
+ * animations, then 1, 2... for each look she has (`looks`: its animation entries, or undefined).
+ * @template {{ animations: (string | Record<string, string>)[], on_entry?: string[] }} S
+ * @param {S} state @param {((string | Record<string, string>)[] | undefined)[]} looks
+ * @returns {S}
+ */
+export function kickLookState(state, looks) {
+  const have = /** @type {(string | Record<string, string>)[][]} */ (looks.filter((l) => l?.length));
+  if (!have.length) return state;
+  const when = (/** @type {number} */ k, /** @type {string | Record<string, string>} */ entry) =>
+    typeof entry === 'string' ? { [entry]: `v.kick_pose == ${k}` } : Object.fromEntries(Object.entries(entry).map(([n, c]) => [n, `(${c}) && v.kick_pose == ${k}`]));
+  return {
+    ...state,
+    on_entry: [...(state.on_entry ?? []), `v.kick_pose = math.random_integer(0, ${have.length});`],
+    animations: [...state.animations.map((e) => when(0, e)), ...have.flatMap((list, i) => list.map((e) => when(i + 1, e)))],
+  };
+}
+
+/**
+ * The same pick for an entity that plays her poses from its animate list (pre_animation, after
+ * v.pose is set; `initialize` sets v.kick_pose and v.kick_was to 0): a new look each time she goes
+ * into a pose, from her own (0) and its `counts[pose]` looks.
+ * @param {Record<string, number>} counts
+ */
+export function kickPickLines(counts) {
+  const entries = Object.entries(counts).filter(([, n]) => n > 0);
+  const now = entries.reduceRight((rest, [pose], i) => `v.pose == '${pose}' ? ${i + 1}.0 : (${rest})`, '0.0');
+  const most = entries.reduceRight((rest, [pose, n]) => `v.pose == '${pose}' ? ${n} : (${rest})`, '0');
+  return [
+    `v.kick_now = ${now};`,
+    `v.kick_pose = v.kick_now == v.kick_was ? v.kick_pose : (v.kick_now > 0.0 ? math.random_integer(0, ${most}) : 0.0);`,
+    'v.kick_was = v.kick_now;',
+  ];
+}
+
 /** How a pose shows on her face (bones the Jenny-mod rigs share; a missing bone is skipped). */
 const FACES = /** @type {Record<string, { eyes?: 'closed' | 'open', mouth?: string, blush?: boolean }>} */ ({
   contraction: { eyes: 'closed', mouth: 'suprisedPikatchu', blush: true },
@@ -153,6 +244,9 @@ const FACES = /** @type {Record<string, { eyes?: 'closed' | 'open', mouth?: stri
   scene_sit: { eyes: 'open', mouth: 'wideSmugSmile2', blush: true },
   fetal_movement: { eyes: 'open', mouth: 'suprisedPikatchu' },
   belly_rubs: { eyes: 'closed', mouth: 'wideSmugSmile2', blush: true },
+  kick_ignore: { eyes: 'closed', blush: true },
+  kick_lie: { eyes: 'closed', mouth: 'suprisedPikatchu', blush: true },
+  kick_startle: { eyes: 'open', mouth: 'suprisedPikatchu', blush: true },
 });
 
 /**
@@ -472,9 +566,11 @@ export function relaxed(spec) {
  * @param {Record<number, { bones: any[] }>} [options.bellies] her fitted belly of each size (the walking poses' hands rest on them)
  * @param {(pose: string, phase: number) => import('./jenny-poses.mjs').Swell} [options.swells] how the belly controller swells her
  *   belly in each pose (jenny-poses bellySwells): her hands keep out of it at its fullest, and rest partway into it in the walking poses
+ * @param {boolean} [options.looks] the looks her babies' kicks give her too (AUTHORED_KICKS, played by the
+ *   states of the poses they are looks of: kickLookState)
  * @returns {Record<string, any> | undefined} animation id -> animation, keyed by pose in `pose`
  */
-export function girlPoseAnimations({ id, geometry, idle, sourceGeometry, sourceAnimations, prefix, bellies, swells }) {
+export function girlPoseAnimations({ id, geometry, idle, sourceGeometry, sourceAnimations, prefix, bellies, swells, looks = false }) {
   const parts = jennyRig(geometry);
   if (!parts) return undefined;
   const rig = rigOf(geometry);
@@ -501,7 +597,7 @@ export function girlPoseAnimations({ id, geometry, idle, sourceGeometry, sourceA
     // her face holds its expression; tails, wings and ears move on their own clock (in a pose she
     // walks in, by her own animations)
     for (const [bone, channels] of Object.entries(extraFor(pose))) animation.bones[bone] = { ...(animation.bones[bone] ?? {}), ...channels };
-    if (pose in TOUCH_POSES) return animation;
+    if (pose in TOUCH_POSES || WALKING_LOOKS.has(pose)) return animation;
     for (const [bone, channels] of Object.entries(flavourChannels(geometry, pose))) if (!own[bone]) animation.bones[bone] = { ...(animation.bones[bone] ?? {}), ...channels };
     return animation;
   };
@@ -630,6 +726,20 @@ export function girlPoseAnimations({ id, geometry, idle, sourceGeometry, sourceA
     out[pose] = finish(solved, pose);
   }
   if (bellies) for (const [pose, animation] of Object.entries(touchPoses({ geometry, rig, neutral, bellies, swell: swells }))) out[pose] = finish(animation, pose);
+  if (looks) {
+    for (const [pose, anim] of Object.entries(AUTHORED_KICKS)) {
+      // (her belly swells as in the pose this is a look of: its babies kick)
+      const of = Object.keys(KICK_LOOKS).find((p) => KICK_LOOKS[p].includes(pose)) ?? pose;
+      if (!WALKING_LOOKS.has(pose)) {
+        out[pose] = finish(clearOfBelly(of, (degrees) => solveAuthored(spreadArms(anim, degrees), 0.13)), pose);
+        continue;
+      }
+      const solved = solveAuthored(anim, 0.13);
+      const keep = new Set([...WALKING_BONES.map((n) => parts.map[n]), 'lowerArmR', 'lowerArmL']);
+      for (const bone of Object.keys(solved.bones)) if (!keep.has(bone)) delete solved.bones[bone];
+      out[pose] = finish(solved, pose);
+    }
+  }
   const result = Object.fromEntries(Object.entries(out).map(([pose, animation]) => [pose, { id: `${prefix}.${pose}`, animation }]));
   if (birthExtras) Object.defineProperty(result, 'birthExtras', { value: birthExtras, enumerable: false });
   return result;
@@ -637,21 +747,23 @@ export function girlPoseAnimations({ id, geometry, idle, sourceGeometry, sourceA
 
 /**
  * The scene poses of one of our families, solved onto her flat rig (her rest pose, e.g. the zombie
- * girl's raised arms, is cancelled: the poses are absolute).
- * @param {{ bones: any[] }} geometry
+ * girl's raised arms, is cancelled: the poses are absolute), or the poses and kick looks named.
+ * @param {{ bones: any[] }} geometry @param {string[]} [poses]
  */
-export function familySceneAnimations(geometry) {
+export function familySceneAnimations(geometry, poses = SCENE_POSES) {
   const parts = flatRig(geometry);
   const rig = rigOf(geometry);
   /** @type {Record<string, any>} */
   const out = {};
-  for (const pose of SCENE_POSES) {
-    const anim = /** @type {any} */ (AUTHORED)[pose];
+  for (const pose of poses) {
+    const anim = /** @type {any} */ (AUTHORED)[pose] ?? /** @type {any} */ (AUTHORED_KICKS)[pose];
     out[pose] = solveAnimation(
       animationSource(NEUTRAL_RIG, anim, { pelvis: LEGS, trunk: 'body' }),
       { rig, neutral: {}, map: parts.map, pelvis: parts.pelvis, trunk: parts.trunk, scale: parts.scale, absolute: true },
       { length: anim.animation_length, loop: true, times: keyTimes(anim), step: 0.13 }
     );
+    // a look she walks in moves only her head and arms
+    if (WALKING_LOOKS.has(pose)) for (const bone of Object.keys(out[pose].bones)) if (!WALKING_BONES.some((n) => parts.map[n] === bone)) delete out[pose].bones[bone];
   }
   return out;
 }

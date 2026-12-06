@@ -17,7 +17,7 @@
 //     (bellyLift), as the Jenny girls' bellies lie forward along their trunks in their births on
 //     all fours.
 // Her birth and the rest after it are the player's, with her head kept out of the floor.
-import { AUTHORED, LEGS, NEUTRAL_RIG } from './scene-poses.mjs';
+import { AUTHORED, AUTHORED_KICKS, LEGS, NEUTRAL_RIG } from './scene-poses.mjs';
 import { cubeFaces, poseAt } from './geo-render.mjs';
 import { animationSource, keyTimes, rigOf, solveAnimation } from './pose-solve.mjs';
 import { headOffFloor } from './labor-floor.mjs';
@@ -39,6 +39,9 @@ export const SOLVED_POSES = /** @type {Record<string, { authored: any, step: num
   scene_sit: { authored: AUTHORED.scene_sit, step: 0.13, floor: -1.5 },
   scene_back: { authored: AUTHORED.scene_back, step: 0.13, floor: -1.5 },
   sit: { authored: AUTHORED.scene_sit, step: 0.13, headFree: true, floor: -1.5 },
+  // the looks her babies' kicks give her as she sits: ignoring them, or lying back
+  kick_ignore: { authored: AUTHORED_KICKS.kick_ignore, step: 0.13, floor: -1.5 },
+  kick_lie: { authored: AUTHORED_KICKS.kick_lie, step: 0.13, floor: -1.5 },
 });
 
 /** The player's labor animations of hers that lie on the floor, kept off it (headOffFloor). */

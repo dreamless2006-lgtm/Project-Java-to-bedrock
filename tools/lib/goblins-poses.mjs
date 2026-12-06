@@ -18,7 +18,7 @@
 // held out sideways (cube along x), which the solver turns onto straight down before an authored pose.
 // Every pose keeps her belly: none moves its cubes, which the pregnancy sizes (and the babies move).
 import { FETUS_SCALE, chainOf, crowningGeometry, simpleBaby } from './crowning.mjs';
-import { AUTHORED, AUTHORED_LABOR, LABOR_POSES, LEGS, NEUTRAL_RIG, fitToFloor } from './scene-poses.mjs';
+import { AUTHORED, AUTHORED_KICKS, AUTHORED_LABOR, LABOR_POSES, LEGS, NEUTRAL_RIG, fitToFloor } from './scene-poses.mjs';
 import { cubeFaces, poseAt } from './geo-render.mjs';
 import { rotateBedrock } from './bedrock-math.mjs';
 import { animationSource, keyTimes, limbDirections, rigOf, solveAnimation } from './pose-solve.mjs';
@@ -106,8 +106,11 @@ export const SOLVED_POSES = /** @type {Record<string, { source?: string, authore
   scene_sit: { authored: 'scene_sit' },
   scene_back: { authored: 'scene_back' },
   belly_hold: { authored: 'belly_hold' },
+  // the looks her babies' kicks give her as she sits (she walks on with her own hold when they kick)
+  kick_ignore: { authored: 'kick_ignore' },
+  kick_lie: { authored: 'kick_lie' },
 });
-const AUTHORED_POSES = /** @type {Record<string, any>} */ ({ ...AUTHORED_LABOR, ...AUTHORED, belly_hold: BELLY_HOLD });
+const AUTHORED_POSES = /** @type {Record<string, any>} */ ({ ...AUTHORED_LABOR, ...AUTHORED, ...AUTHORED_KICKS, belly_hold: BELLY_HOLD });
 
 /** Her skeleton: the bones a solved pose moves (the rest, hair, ears, eyes, belly, keep her own animations). */
 export function skeletonOf(/** @type {GoblinRig} */ parts) {

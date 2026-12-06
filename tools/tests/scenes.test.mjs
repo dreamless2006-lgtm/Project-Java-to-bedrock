@@ -655,3 +655,23 @@ test('crowning: the baby being born reaches the player model, and every mother h
   assert.deepEqual(bp['minepreggo:baby'], BABY_PROPERTY);
   assert.ok(Object.keys(bp).length <= 32);
 });
+
+test("her babies' kicks give her one of several looks: sitting she holds her pose, ignores them or lies back; on her feet she may startle (never the Jenny Mod girls)", async () => {
+  const { KICK_LOOKS, kickLookState, kickPickLines } = await import('../lib/scene-poses.mjs');
+  const state = kickLookState({ animations: ['own', { sized: 'v.bp == 3' }], transitions: [] }, [['ignore'], undefined, [{ lie_p3: 'v.bp == 3' }]]);
+  assert.deepEqual(state.on_entry, ['v.kick_pose = math.random_integer(0, 2);'], 'picked afresh each time she goes into it, from her own and the looks she has');
+  assert.deepEqual(state.animations, [{ own: 'v.kick_pose == 0' }, { sized: '(v.bp == 3) && v.kick_pose == 0' }, { ignore: 'v.kick_pose == 1' }, { lie_p3: '(v.bp == 3) && v.kick_pose == 2' }]);
+  assert.equal(kickLookState({ animations: ['own'] }, [undefined]).on_entry, undefined, 'without looks her state stays as it was');
+  const lines = kickPickLines({ kicking_sit: 2 });
+  assert.ok(lines.some((l) => l.includes('math.random_integer(0, ')) && lines.at(-1) === 'v.kick_was = v.kick_now;', 'an animate list picks as she goes into the pose');
+  assert.deepEqual(KICK_LOOKS, { kicking_sit: ['kick_ignore', 'kick_lie'], fetal_movement: ['kick_startle'] });
+  // our own females: in the shared pain controller
+  const { readFileSync, existsSync, readdirSync } = await import('node:fs');
+  const RP = new URL('../../packs/resource/', import.meta.url).pathname;
+  const pain = JSON.parse(readFileSync(RP + 'animation_controllers/preggo_mob.animation_controllers.json', 'utf8')).animation_controllers['controller.animation.minepreggo.preggo_mob.pain'];
+  assert.ok(pain.states.kicking_sit.on_entry && pain.states.kicking_sit.animations.some((/** @type {any} */ a) => 'kick_ignore_pose_p8' in a) && pain.states.kicking_sit.animations.some((/** @type {any} */ a) => 'kick_lie_pose_p8' in a));
+  assert.ok(pain.states.fetal_movement.animations.some((/** @type {any} */ a) => 'kick_startle_pose_p8' in a));
+  // the Jenny Mod girls keep their poses exactly as they were
+  const jenny = RP + 'animation_controllers/jenny_port';
+  if (existsSync(jenny)) for (const f of readdirSync(jenny)) assert.ok(!readFileSync(`${jenny}/${f}`, 'utf8').includes('kick_pose'), f);
+});

@@ -21,6 +21,8 @@ import { stringifyEntity } from './lib/entity-json.mjs';
 import { BELLY_ANIMATIONS, FAMILY_TAG, MINEPREGGO_PROPERTIES, PHASES, bellyPreAnimation, initializers, kickRoomLines, phaseEvents } from './lib/belly-render.mjs';
 import { crowningLines } from './lib/crowning.mjs';
 import { LYING_LABOR, mcaPoseAnimations } from './lib/mca-poses.mjs';
+import { kickPickLines } from './lib/scene-poses.mjs';
+import { CHEST_GAP, chestBottom } from './lib/belly-fit.mjs';
 import { blank, decodePng, encodePng } from './lib/png.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -97,6 +99,71 @@ function modernSkin(img) {
   return out;
 }
 
+/**
+ * Her shirt pulled up over her belly (after the user's reference drawings): from P3 her belly is bare,
+ * drawn from a patch of her own skin tone painted where no part of her body draws (a skin's top-left
+ * 8 x 8 corner), and her shirt is bunched in a roll under her breasts above it.
+ */
+const BARE = { u: 0, v: 0, size: 8 };
+/** The shirt rows of her torso's front, sides and back the roll is drawn from. */
+const SHIRT = { north: [20, 26, 8, 2], south: [32, 26, 8, 2], east: [16, 26, 4, 2], west: [28, 26, 4, 2], up: [20, 21, 8, 1], down: [20, 27, 8, 1] };
+/** From this belly size her shirt no longer fits over it. */
+const PULLED_UP = 3;
+/**
+ * Her skin with the bare belly's patch: the tone of her cheeks (the brighter half of them, past her
+ * mouth's and eyes' darker texels), lighter at the top.
+ * @param {import('./lib/png.mjs').Image} skin
+ */
+function withBareSkin(skin) {
+  const texels = [];
+  for (let y = 12; y < 16; y++) for (let x = 9; x < 15; x++) {
+    const i = (y * skin.width + x) * 4;
+    if (skin.data[i + 3] > 200) texels.push([skin.data[i], skin.data[i + 1], skin.data[i + 2]]);
+  }
+  if (!texels.length) return skin;
+  texels.sort((a, b) => a[0] + a[1] + a[2] - (b[0] + b[1] + b[2]));
+  const tone = texels[Math.floor(texels.length * 0.7)];
+  for (let y = BARE.v; y < BARE.v + BARE.size; y++) for (let x = BARE.u; x < BARE.u + BARE.size; x++) {
+    const shade = 1.05 - 0.1 * ((y - BARE.v) / (BARE.size - 1));
+    const i = (y * skin.width + x) * 4;
+    for (let k = 0; k < 3; k++) skin.data[i + k] = Math.max(0, Math.min(255, Math.round(tone[k] * shade)));
+    skin.data[i + 3] = 255;
+  }
+  return skin;
+}
+/**
+ * A belly of hers bare under her pulled-up shirt: the belly and all that hangs from it drawn from the
+ * bare patch, and the roll of her shirt across her torso's front between its top and her breasts.
+ * @param {any} body the mod's body of the size (player_body_custom_pN) @param {number} phase
+ */
+function pulledUpShirt(body, phase) {
+  const g = JSON.parse(JSON.stringify(body));
+  g.description.identifier = `geometry.${PORT}.woman_belly_p${phase}`;
+  const under = new Set(['belly']);
+  for (let grew = true; grew;) {
+    grew = false;
+    for (const b of g.bones) if (b.parent && under.has(b.parent) && !under.has(b.name)) { under.add(b.name); grew = true; }
+  }
+  const bare = (/** @type {number[]} */ size) => ({ uv: [BARE.u + 1, BARE.v + 1], uv_size: [Math.min(BARE.size - 2, Math.max(1, size[0])), Math.min(BARE.size - 2, Math.max(1, size[1]))] });
+  let top = -Infinity;
+  for (const b of g.bones) {
+    if (!under.has(b.name)) continue;
+    for (const c of b.cubes ?? []) {
+      const [w, h, d] = c.size;
+      c.uv = { north: bare([w, h]), south: bare([w, h]), east: bare([d, h]), west: bare([d, h]), up: bare([w, d]), down: bare([w, d]) };
+      if (b.name === 'belly') top = Math.max(top, c.origin[1] + c.size[1]);
+    }
+  }
+  const belly = g.bones.find((/** @type {any} */ b) => b.name === 'belly');
+  if (belly && Number.isFinite(top)) {
+    const chest = chestBottom(g) ?? top + CHEST_GAP;
+    const height = Math.max(0.6, Math.min(1.4, chest - top + 0.3));
+    const face = (/** @type {number[]} */ r) => ({ uv: [r[0], r[1]], uv_size: [r[2], r[3]] });
+    belly.cubes.push({ origin: [-4.25, top - 0.3, -3.3], size: [8.5, height, 1.4], uv: Object.fromEntries(Object.entries(SHIRT).map(([f, r]) => [f, face(r)])) });
+  }
+  return { format_version: '1.12.0', 'minecraft:geometry': [g] };
+}
+
 // ---- her skins: every adult female skin of every profession (never the child folder) ----------
 /** @type {{ profession: string, path: string }[]} */
 const skins = [];
@@ -104,7 +171,7 @@ for (const name of Object.keys(jar).sort()) {
   const m = name.match(/^assets\/mca\/skins\/female\/([a-z]+)\/([^/]+)\.png$/);
   if (!m || m[1] === 'child' || !(m[1] in PROFESSIONS)) continue;
   const path = `textures/${PORT}/skins/${m[1]}_${skins.filter((s) => s.profession === m[1]).length}`;
-  write(join(RP, `${path}.png`), encodePng(modernSkin(decodePng(jar[name]))));
+  write(join(RP, `${path}.png`), encodePng(withBareSkin(modernSkin(decodePng(jar[name])))));
   skins.push({ profession: m[1], path });
 }
 if (skins.length > 256) throw new Error(`MCA: ${skins.length} skins, more than the skin property holds`);
@@ -120,6 +187,8 @@ const readGeometry = (/** @type {string} */ file) => {
 };
 const model = (/** @type {string} */ name) => readGeometry(`models/entity/minepreggo/${name}.geo.json`);
 const bodies = PHASES.map((p) => model(`player_body_custom_p${p}`));
+// her bare bellies under her pulled-up shirt
+for (const p of PHASES.filter((p) => p >= PULLED_UP)) writeJson(join(RP, 'models/entity', PORT, `woman_belly_p${p}.geo.json`), pulledUpShirt(bodies[p], p));
 const chest = model('player_boobs_custom');
 // the player's flat labor model and her baby crowning at it (tools/import-jar.mjs), the baby a human one
 const flat = readGeometry('models/entity/player_labor.geo.json');
@@ -161,7 +230,7 @@ const STANDING_LABOR = ['water_breaking', 'prebirth', 'miscarriage'];
 const anyPose = (/** @type {string[]} */ poses) => poses.map((p) => `v.pose == '${p}'`).join(' || ');
 const HEAVY = PHASES.filter((p) => p >= 4);
 const pre = [
-  ...bellyPreAnimation(), ...kickRoomLines('v.bp', (p) => bodies[p]),
+  ...bellyPreAnimation(), ...kickRoomLines('v.bp', (p) => bodies[p]), ...kickPickLines({ kicking_sit: 2 }),
   // vanilla's walk swings her arms and legs by this (as the zombie's pre_animation sets it)
   'v.tcos0 = math.cos(q.modified_distance_moved * 38.17) * q.modified_move_speed / v.gliding_speed_value * 57.3;',
   // and seated in a vehicle she sinks into boats and minecarts as far as the zombie does
@@ -202,7 +271,9 @@ const animate = [
   // then her poses (the ones solved here override what came before them on their bones)
   { pose_sit: '!v.posed && q.is_sitting && !q.is_riding' }, { pose_riding: '!v.posed && q.is_riding' },
   ...HEAVY.map((p) => ({ [`walking_heavy_p${p}`]: `!v.flat && v.pose == 'none' && v.bp == ${p} && q.modified_move_speed > 0.05 && q.is_on_ground` })),
-  { pose_morning_sickness: "v.pose == 'morning_sickness'" }, { pose_kicking_sit: "v.pose == 'kicking_sit'" },
+  { pose_morning_sickness: "v.pose == 'morning_sickness'" },
+  // kicked as she sits she holds her belly, ignores them or lies back, picked as she goes into it
+  { pose_kicking_sit: "v.pose == 'kicking_sit' && v.kick_pose == 0" }, { pose_kick_ignore: "v.pose == 'kicking_sit' && v.kick_pose == 1" }, { pose_kick_lie: "v.pose == 'kicking_sit' && v.kick_pose == 2" },
   { pose_contraction: "v.pose == 'contraction' || v.pose == 'incapacitated'" },
   { back_pain: "!v.flat && v.pose == 'back_pain'" },
   ...STANDING_LABOR.map((p) => ({ [`labor_${p}`]: `v.pose == '${p}'` })),
@@ -217,7 +288,7 @@ const animate = [
 ];
 const geometry = {
   default: 'geometry.humanoid.custom', flat: 'geometry.minepreggo.player_labor', chest: 'geometry.minepreggo.player_boobs_custom',
-  ...Object.fromEntries(PHASES.map((p) => [`belly_p${p}`, `geometry.minepreggo.player_body_custom_p${p}`])), crowning: 'geometry.minepreggo.player_crowning_humanoid',
+  ...Object.fromEntries(PHASES.map((p) => [`belly_p${p}`, p >= PULLED_UP ? `geometry.${PORT}.woman_belly_p${p}` : `geometry.minepreggo.player_body_custom_p${p}`])), crowning: 'geometry.minepreggo.player_crowning_humanoid',
 };
 checkPoses();
 writeJson(join(RP, 'entity', PORT, 'villager_woman.entity.json'), {

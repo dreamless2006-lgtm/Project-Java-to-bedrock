@@ -1,13 +1,13 @@
 // The scene poses of our own females (on all fours for the Jenny Bed, sitting back on her hands for
-// the belly scenes), solved onto each humanoid family's own rig from the poses authored in
-// tools/lib/scene-poses.mjs; the two monster bodies get theirs from their own animations
+// the belly scenes) and the looks their babies' kicks give them, solved onto each humanoid family's
+// own rig from the poses authored in tools/lib/scene-poses.mjs; the two monster bodies get theirs from their own animations
 // (tools/lib/ours-monster-scenes.mjs). Written next to the mod's animations (git-ignored, they are
 // rebuilt from the mod's geometry and keyframes); run by `npm run import` after tools/import-jar.mjs.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { MONSTER_SCENE_FAMILIES, monsterSceneAnimations } from './lib/ours-monster-scenes.mjs';
-import { familySceneAnimations } from './lib/scene-poses.mjs';
+import { AUTHORED_KICKS, SCENE_POSES, familySceneAnimations } from './lib/scene-poses.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const RP = join(ROOT, 'packs/resource');
@@ -24,7 +24,7 @@ for (const family of FAMILIES) {
     const file = join(RP, 'models/entity', MOD, `${family}${suffix}.geo.json`);
     if (!existsSync(file)) throw new Error(`${file} is missing: run tools/import-jar.mjs first`);
     const geometry = JSON.parse(readFileSync(file, 'utf8'))['minecraft:geometry'][0];
-    for (const [pose, animation] of Object.entries(familySceneAnimations(geometry))) animations[`animation.${MOD}.${family}.${pose}${suffix}`] = animation;
+    for (const [pose, animation] of Object.entries(familySceneAnimations(geometry, [...SCENE_POSES, ...Object.keys(AUTHORED_KICKS)]))) animations[`animation.${MOD}.${family}.${pose}${suffix}`] = animation;
   }
 }
 // The monster creeper and slime girls: relative to their rest pose like the mod's own animations, so

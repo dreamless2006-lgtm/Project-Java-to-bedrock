@@ -27,6 +27,7 @@ import { poseAt } from './lib/geo-render.mjs';
 import { FAMILY_TAG, MINEPREGGO_PROPERTIES, MOD, PHASES, POSES, bellyPreAnimation, initializers, phaseEvents, SPAWN_PREGNANT } from './lib/belly-render.mjs';
 import { BELLY_REACH, CHEST_GAP, chestBottom } from './lib/belly-fit.mjs';
 import { GOBLIN_RIGS, goblinCrowning, goblinPoseAnimations, ownPose } from './lib/goblins-poses.mjs';
+import { KICK_LOOKS, kickLookState } from './lib/scene-poses.mjs';
 import { walkJiggleAnimation } from './lib/walk-jiggle.mjs';
 import { LABOR } from './lib/birth-moves.mjs';
 
@@ -480,6 +481,18 @@ for (const girl of GIRLS) {
     }
     poseCount++;
   }
+  // the looks her babies' kicks give her, taken in turn with her own pose (tools/lib/scene-poses.mjs AUTHORED_KICKS)
+  /** @type {Record<string, (string[] | undefined)[]>} */
+  const poseLooks = {};
+  for (const [pose, looks] of Object.entries(KICK_LOOKS)) {
+    poseLooks[pose] = looks.map((look) => {
+      const animation = solved[look]?.animation;
+      if (!animation || !poseStates[pose]) return undefined;
+      animations[animId(`mp_pose_${look}`)] = animation;
+      poseAnimations[`pose_${look}`] = animId(`mp_pose_${look}`);
+      return [`pose_${look}`];
+    });
+  }
   // her baby crowns between her thighs with each push of her birth, in step with it (the mod's birth on her back)
   poseStates.birth.push('crowning');
   const crown = goblinCrowning(geometry, parts, `geometry.${NS}.${slug}.crowning`);
@@ -554,7 +567,7 @@ for (const girl of GIRLS) {
   // the next: the default state's fades each pose in)
   /** @type {Record<string, any>} */
   const poseController = { default: { transitions: Object.keys(poseStates).map((pose) => ({ [pose]: `v.pose == '${pose}'` })), blend_transition: 0.4 } };
-  for (const [pose, list] of Object.entries(poseStates)) poseController[pose] = { animations: list, transitions: [{ default: `!(v.pose == '${pose}')` }], blend_transition: 0.4 };
+  for (const [pose, list] of Object.entries(poseStates)) poseController[pose] = kickLookState({ animations: list, transitions: [{ default: `!(v.pose == '${pose}')` }], blend_transition: 0.4 }, poseLooks[pose] ?? []);
   controllers[controllerId('pose')] = { initial_state: 'default', states: poseController };
   controllerNames.pose_controller = controllerId('pose');
   writeJson(join(RP, 'animations', PORT, `${slug}.animation.json`), { format_version: '1.8.0', animations });
