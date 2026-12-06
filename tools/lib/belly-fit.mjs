@@ -425,11 +425,27 @@ function profile(/** @type {number} */ t) {
 
 export const anglesForNormal = anglesForFront;
 
+/** A smooth minimum of two non-negative values (about the smaller one, a little under both where they meet). */
+const softMin = (/** @type {number} */ a, /** @type {number} */ b) => (a <= 0 || b <= 0 ? Math.max(0, Math.min(a, b)) : (a * b) / Math.pow(a ** 4 + b ** 4, 0.25));
+
 /**
- * How far a smooth belly stands out of her torso's front at each size, as a share of her torso's
- * width (a full-term belly about doubles a blocky torso's depth from the side; 0: inside her).
+ * How far a belly stands out of her torso's front at each size, as a share of her torso's width: the
+ * proportions of the round bellies as they first were (a full-term belly stands out a little more
+ * than her torso is wide; the first two sizes stay inside her). The box bellies (proportionBelly) and
+ * the goblins' bellies are brought to the same.
  */
-export const BELLY_REACH = [0, 0, 0.07, 0.12, 0.18, 0.25, 0.32, 0.4, 0.48, 0.55];
+export const BELLY_REACH = [0, 0, 0.08, 0.3, 0.62, 0.84, 1.0, 1.1, 1.2, 1.3];
+
+/**
+ * A round belly's size at each phase on her, as the mod's pregnant bodies first fitted onto her: its
+ * half-width as a share of her torso's; how far its bottom hangs below her waist box's bottom and how
+ * far its top stays under the box's top, as shares of the box's height.
+ */
+const SMOOTH_SIZE = {
+  wide: [0.92, 0.95, 1.0, 1.1, 1.15, 1.15, 1.15, 1.15, 1.15, 1.15],
+  drop: [-0.02, -0.02, -0.03, -0.03, 0.06, 0.1, 0.1, 0.1, 0.1, 0.1],
+  top: [0.33, 0.3, 0.3, 0.3, 0.22, 0.18, 0.15, 0.15, 0.15, 0.15],
+};
 
 /**
  * Turns a fitted belly (fitBelly) into a smooth one: the mod's boxes make way for a shell of thin
@@ -462,9 +478,11 @@ export function smoothBelly(fitted, body, { rows = 16, steps = 12, phase = /** @
   const sz = torsoDepth / (PLAYER_BOX[2][1] - PLAYER_BOX[2][0]);
   // Width: the fitted belly's, but never much more than her torso; height: from just under the
   // waist bottom to where the fitted belly ends under her chest.
-  const W = Math.min((hi[0] - lo[0]) / 2, torsoHalf * 1.15);
-  let y0 = Math.max(lo[1], by[0] - 0.1 * boxHeight);
-  let y1 = Math.max(y0 + 2, Math.min(hi[1], by[1] - 0.15 * boxHeight));
+  const size = phase ?? Number(/_p(\d)$/.exec(g.description.identifier)?.[1]);
+  const known = Number.isInteger(size) && size >= 0 && size < BELLY_REACH.length;
+  const W = known ? torsoHalf * SMOOTH_SIZE.wide[size] : Math.min((hi[0] - lo[0]) / 2, torsoHalf * 1.15);
+  let y0 = known ? by[0] - SMOOTH_SIZE.drop[size] * boxHeight : Math.max(lo[1], by[0] - 0.1 * boxHeight);
+  let y1 = known ? by[1] - SMOOTH_SIZE.top[size] * boxHeight : Math.max(y0 + 2, Math.min(hi[1], by[1] - 0.15 * boxHeight));
   const zBack = bz[0] + torsoDepth * 0.45;
   // The mod's depth on her, eased toward (never past) her belly's height (only when her size is not known).
   const reach = Math.max(0.35, (hi[2] - lo[2]) * (sx / sz) * 0.85 - (zBack - hi[2]) * 0.5);
@@ -477,8 +495,8 @@ export function smoothBelly(fitted, body, { rows = 16, steps = 12, phase = /** @
   // the edge's depth her front dilated then averaged (never in front of her anywhere near).
   const outline = body.outline;
   const MIN_HALF = 1;
-  /** @type {(y: number) => { half: number, front: number, rim: number }} */
-  let her = () => ({ half: torsoHalf, front: bz[0], rim: zBack });
+  /** @type {(y: number) => { half: number, front: number, rim: number, back: number }} */
+  let her = () => ({ half: torsoHalf, front: bz[0], rim: zBack, back: bz[1] });
   if (outline && outline.half.length) {
     const n = outline.half.length, step = outline.step;
     const index = (/** @type {number} */ y) => Math.max(0, Math.min(n - 1, Math.floor((y - outline.y0) / step)));
@@ -532,42 +550,31 @@ export function smoothBelly(fitted, body, { rows = 16, steps = 12, phase = /** @
       const i = Math.max(0, Math.min(n - 1, Math.floor(f))), j = Math.min(n - 1, i + 1), w = Math.max(0, Math.min(1, f - i));
       return list[i] + (list[j] - list[i]) * w;
     };
-    her = (y) => ({ half: lerp(halfS, y), front: lerp(frontS, y), rim: lerp(rimS, y) });
+    const backS = Array.from({ length: n }, (_, i) => average(i, (j) => at(outline.back, j)));
+    her = (y) => ({ half: lerp(halfS, y), front: lerp(frontS, y), rim: lerp(rimS, y), back: lerp(backS, y) });
   }
   const H = y1 - y0;
-  // In her own proportions: how far the belly stands out of her front is a share of her torso's
-  // width for the size (BELLY_REACH), so a small body carries a belly her size and a full term one
-  // about doubles her depth from the side, never the mod's player-sized belly stretched onto her;
-  // the first two sizes stay inside her. (A wasp waist does not grow a belly forward into a cone.)
-  const size = phase ?? Number(/_p(\d)$/.exec(g.description.identifier)?.[1]);
-  const share = Number.isInteger(size) ? BELLY_REACH[size] : undefined;
-  const middleHalf = Math.max(MIN_HALF, ...[0.35, 0.45, 0.55].map((t) => her(y0 + t * H).half));
+  // In her proportions: how far the belly stands out of her front is a share of her torso's width
+  // for the size (BELLY_REACH), kept round: never much deeper than it is tall.
   const d0 = zBack - bz[0];
-  const Pmax = share === undefined ? modDepth - d0 : share > 0 ? Math.min(share * 2 * torsoHalf, 1.6 * middleHalf + 0.6) : -0.3;
-  const D = d0 + Math.max(0.35, Pmax);
-  // Seamless with her: the round belly joins her front by a fillet (a soft union of the two), so it
-  // rises out of her under her chest and tucks back into her at her hips, just under her front at
-  // both ends; its cross-section is a little fuller at the corners, like her torso's.
-  const wEnd = Math.min(W, torsoHalf * 0.96);
-  const Wc = Math.min(W, torsoHalf * 1.04);
-  /** The fillet: a soft max of x and 0 whose corner is about k round. */
+  const Pmax = known ? (BELLY_REACH[size] > 0 ? BELLY_REACH[size] * 2 * torsoHalf : -0.3) : modDepth - d0;
+  const D = Math.max(0.2, softMin(d0 + Pmax, 0.98 * H));
+  // The round belly of old (an ellipsoid fullest below her navel, as wide as a bit more than her
+  // torso), fitted into her: its widest plane is inside her, and where she is narrower than it (a
+  // waist) its sides curve in to her as they reach her front, so behind her front it is never wider
+  // than she is. Nothing of it shows behind her, beside her or through her back; out in front it is
+  // as full as it ever was.
+  const MARGIN = 0.45, TUCK = 1.4;
   const smax = (/** @type {number} */ x, /** @type {number} */ k) => (x + Math.sqrt(x * x + k * k)) / 2;
-  /** `raw` joined onto `base`: exactly `base` where raw is 0, raw itself where it stands well out of it. */
-  const join = (/** @type {number} */ raw, /** @type {number} */ base, /** @type {number} */ k) => base + smax(raw - base, k) - smax(-base, k);
-  // a long soft slope under her chest, a rounder tuck at the bottom
-  const kTop = Math.max(0.8, 0.22 * H), kBottom = Math.max(0.5, 0.1 * H);
-  const fillet = (/** @type {number} */ t) => kBottom + (kTop - kBottom) * t * t * (3 - 2 * t);
-  /** How far the belly stands out of her front at height t (just under it at both ends). */
-  const outAt = (/** @type {number} */ t) => (Pmax <= 0 ? Pmax : join((Pmax + d0) * profile(t), d0 - 0.15, fillet(t)) - d0);
-  /** Its half-width: round at the ends, never past her sides (inside them by a little). */
-  const widthAt = (/** @type {number} */ t) => Math.max(0.3, Math.min(join(Wc * profile(t), wEnd, 0.8), her(y0 + t * H).half - 0.2));
-  const CORNER = 0.8;
-  const curve = (/** @type {number} */ v) => Math.sign(v) * Math.pow(Math.abs(v), CORNER);
+  /** Her middle at a height: the round belly's widest plane, inside her (behind her front, before her back). */
+  const centre = (/** @type {{ rim: number, back: number }} */ h) => Math.min(Math.max(zBack, h.rim), Math.max(h.rim, h.back - 0.3));
   /** A point of the surface at height fraction t and angle phi (0 = straight ahead, +/- pi/2 = its edge, inside her). */
   const point = (/** @type {number} */ t, /** @type {number} */ phi) => {
-    const y = y0 + t * H, h = her(y);
-    const front = h.front - outAt(t), rim = Math.max(h.rim, front + 0.05);
-    return [widthAt(t) * curve(Math.sin(phi)), y, rim - (rim - front) * curve(Math.cos(phi))];
+    const r = profile(t), y = y0 + t * H, h = her(y);
+    const z = centre(h) - D * r * Math.cos(phi);
+    const x = W * r * Math.sin(phi);
+    const limit = Math.max(0.2, h.half - MARGIN) + TUCK * (smax(h.front - z, 0.5) - 0.25);
+    return [Math.sign(x) * softMin(Math.abs(x), Math.max(0.05, limit)), y, z];
   };
   const rimAt = (/** @type {number} */ t) => point(t, Math.PI / 2)[2];
   const normal = (/** @type {number} */ t, /** @type {number} */ phi) => {
@@ -629,7 +636,7 @@ export function smoothBelly(fitted, body, { rows = 16, steps = 12, phase = /** @
   // The underside: a flat cap closing the bottom.
   {
     const front = point(T0, 0)[2], rim = rimAt(T0);
-    const a = 2 * widthAt(T0) * 1.02, b = Math.max(0.3, (rim - front) * 1.05);
+    const a = 2 * Math.max(...[0.4, 0.8, 1.2, 1.57].map((p) => point(T0, p)[0])) * 1.02, b = Math.max(0.3, (rim - front) * 1.05);
     cubes.push({ origin: [round(-a / 2), round(y0), round(rim - b)], size: [round(a), 0.5, round(b)], uv: patchUv(0, 0.06, -0.4, 0.4) });
   }
   belly.cubes = cubes;
@@ -762,12 +769,12 @@ export function proportionBelly(doc, phase) {
   // what of it is behind her front stays well inside her (the mod's sides reach back past her back)
   const inside = front + 0.6 * (back - front);
   const fb = belly.hi[2] > inside ? (inside - front) / Math.max(1e-3, belly.hi[2] - front) : 1;
+  // from under her chest where the mod has it, hanging down at most a little below her waist
   const tall = belly.hi[1] - belly.lo[1], room = torso.hi[1] - torso.lo[1];
-  const fy = Math.min(1, room / Math.max(1e-3, tall));
-  let bottom = Math.max(belly.lo[1], torso.lo[1] - 1);
-  bottom = Math.min(bottom, torso.hi[1] - 1 - tall * fy);
-  if (fx === 1 && fz === 1 && fb === 1 && fy === 1 && bottom === belly.lo[1]) return true;
-  const map = (/** @type {number[]} */ p) => [p[0] * fx, bottom + (p[1] - belly.lo[1]) * fy, p[2] < front ? front + (p[2] - front) * fz : front + (p[2] - front) * fb];
+  const top = Math.min(belly.hi[1], torso.hi[1] - 1);
+  const fy = Math.min(1, (top - (torso.lo[1] - 0.15 * room)) / Math.max(1e-3, tall));
+  if (fx === 1 && fz === 1 && fb === 1 && fy === 1 && top === belly.hi[1]) return true;
+  const map = (/** @type {number[]} */ p) => [p[0] * fx, top - (belly.hi[1] - p[1]) * fy, p[2] < front ? front + (p[2] - front) * fz : front + (p[2] - front) * fb];
   for (const b of bones) {
     if (!names.has(b.name)) continue;
     if (b.pivot) b.pivot = map(b.pivot).map(round);
