@@ -22,6 +22,11 @@ import { fileURLToPath } from 'node:url';
 import { strFromU8, unzipSync } from 'fflate';
 import { BABY_LOOKS, babyIcon } from './lib/baby-icon.mjs';
 import { SHELL_KICK_GROW, addNewborn, babyScale, fitBelly, measureBody, smoothBelly } from './lib/belly-fit.mjs';
+/** The Jenny Mod girls keep their bellies as they were: reaching up under (and over) their breasts. */
+const asBefore = (/** @type {import('./lib/belly-fit.mjs').Body | undefined} */ body) => {
+  if (body) delete body.chest;
+  return body;
+};
 import { EGG_DEPTH, FETUS_SCALE, crowningLines } from './lib/crowning.mjs';
 import { GIRL_BIRTHS, girlBirthExit, girlEffects } from './lib/girl-births.mjs';
 import { BELLY_ANIMATIONS, FAMILY_TAG, MINEPREGGO_PROPERTIES, MOD, PHASES, bellyPreAnimation, initializers, kickRoomLines, phaseEvents } from './lib/belly-render.mjs';
@@ -117,9 +122,14 @@ for (const file of readdirSync(join(RP, 'texts')).filter((f) => f.endsWith('.lan
   if (Number.isFinite(at)) writeFileSync(path, text.slice(0, at));
 }
 
-/** The mod's pregnant player bodies, the source of every fitted belly. */
+/**
+ * The mod's pregnant player bodies, the source of every fitted belly: as they were before their
+ * bellies were kept under the breasts (tools/import-jar.mjs keeps those in vendor/derived/), so the
+ * Jenny Mod girls stay as they were.
+ */
 const playerBodies = PHASES.map((p) => {
-  const file = join(RP, 'models/entity', MOD, `player_body_predefined_p${p}.geo.json`);
+  const asBefore = join(ROOT, 'vendor/derived', `player_body_predefined_p${p}.geo.json`);
+  const file = existsSync(asBefore) ? asBefore : join(RP, 'models/entity', MOD, `player_body_predefined_p${p}.geo.json`);
   if (!existsSync(file)) throw new Error(`${file} is missing: run tools/import-jar.mjs first`);
   return parse(readFileSync(file, 'utf8'));
 });
@@ -331,7 +341,7 @@ if (portBP && portRP) {
           key = Array.isArray(list) ? String(list[0]).match(/^(?:Geometry|geometry)\.(\w+)$/)?.[1] : undefined;
         }
         const geometry = key ? geometries.get(d.geometry?.[key]) : undefined;
-        const body = geometry ? measureBody(geometry) : undefined;
+        const body = geometry ? asBefore(measureBody(geometry)) : undefined;
         if (!body) continue;
         const star = def.part_visibility?.find((/** @type {any} */ p) => '*' in p)?.['*'];
         const parts = [condition, typeof star === 'string' ? star : undefined].filter((c) => c && c !== 'true');
@@ -348,7 +358,7 @@ if (portBP && portRP) {
         d.textures.minepreggo_belly = skin;
         // Her bellies: one per size for each body she renders, fitted to it (tools/lib/belly-fit.mjs).
         const bellyDocs = sets.map((set, n) =>
-          PHASES.map((p) => addNewborn(smoothBelly(fitBelly(playerBodies[p], `geometry.${MOD}.jp_${slug(id)}_${n}_belly_p${p}`, set.body), set.body), set.body, { egg: !!egg, mount: undefined }))
+          PHASES.map((p) => addNewborn(smoothBelly(fitBelly(playerBodies[p], `geometry.${MOD}.jp_${slug(id)}_${n}_belly_p${p}`, set.body), set.body, { belowChest: false }), set.body, { egg: !!egg, mount: undefined }))
         );
         // Her pregnancy and scene poses, solved onto her rig from her own idle stance (tools/lib/scene-poses.mjs);
         // the hands of the poses she walks in rest on the bellies of her everyday body, and every
@@ -356,7 +366,7 @@ if (portBP && portRP) {
         const geometryKey = ['default', 'normal', 'dressed'].find((k) => d.geometry?.[k]);
         const mainGeometry = geometryKey ? geometries.get(d.geometry[geometryKey]) : undefined;
         const idle = d.animations?.idle ? portAnimations[d.animations.idle] : undefined;
-        const mainSignature = mainGeometry ? JSON.stringify(measureBody(mainGeometry)) : undefined;
+        const mainSignature = mainGeometry ? JSON.stringify(asBefore(measureBody(mainGeometry))) : undefined;
         const mainBellies = bellyDocs[Math.max(0, sets.findIndex((set) => set.signature === mainSignature))];
         const bellies = Object.fromEntries(PHASES.map((p) => [p, mainBellies[p]['minecraft:geometry'][0]]));
         const poses = girl && mainGeometry ? girlPoseAnimations({ id, geometry: mainGeometry, idle, sourceGeometry: creeper.geometry, sourceAnimations: creeper.animations, prefix: `animation.${MOD}.jp_${slug(id)}`, bellies, swells }) : undefined;

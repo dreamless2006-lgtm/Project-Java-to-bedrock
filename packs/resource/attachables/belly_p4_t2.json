@@ -106,7 +106,7 @@
           "v.growth_target = 0.9 * v.growth;",
           "v.belly_growth = math.abs(v.belly_growth - v.growth_target) > 0.2 ? v.growth_target : v.belly_growth + (v.growth_target - v.belly_growth) * math.min(1.0, 3.0 * math.clamp(q.delta_time, 0.0, 0.1));",
           "v.k_front_kick_x = 2.30;",
-          "v.k_front_kick_y = 2.35;",
+          "v.k_front_kick_y = 2.36;",
           "v.k_front_kick_z = 1.95;",
           "v.k_left_kick_x = 2.53;",
           "v.k_left_kick_y = 2.27;",

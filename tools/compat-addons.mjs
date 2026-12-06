@@ -102,6 +102,7 @@ const GROWN = `q.property('${MOD}:female') == 2 && !q.is_baby`;
  * @property {'cube' | 'round'} bellyStyle @property {Set<string>} skipRigs
  * @property {string} [separate] its mobs replace vanilla ones: give them their own ids in this namespace instead (the vanilla mobs stay as they are)
  * @property {boolean} [merge] the add-on itself goes into our packs, under our files: one add-on to install instead of two
+ * @property {boolean} [unnamedBody] its rigs build a girl's body of unnamed bones (bone1, bone2...)
  * @property {boolean} [armless] its girls may have no arms (the creeper: her belly, kicks and burst, poses if they solve)
  * @property {boolean} [keepArms] a woman's build leaves her arms as they are (arms held out, not hanging: slimming would shorten them)
  * @property {number} [bust] her bust this much bigger than her torso's width makes it
@@ -126,7 +127,7 @@ const ADDONS = {
     title: 'Girl Mob', name: 'Girl Mob + Minepreggo', description: "AntiGM's Girl Mob (v0.4.7), its girls pregnant in Minepreggo's pregnancy system, each in her own way. Needs Minepreggo; use it instead of Girl Mob.", merge: true,
     vendor: 'vendor/girlmob', dir: 'minepreggo_girlmob', prefix: 'girlmob', separate: 'girlmob',
     ids: { bp: '07598f2c-d0b0-4c7d-889c-e742806b6089', bpData: '5e748bbb-4a63-4b0f-87f7-4e2f2d38ea52', rp: 'dbda3fe3-4dc1-45ee-99de-5006a256f65d', rpResources: 'df822d24-9290-4ce8-b496-368d35603a06' },
-    female: GROWN, male: `!(${GROWN})`, femaleDefault: 2, build: false, bellyStyle: 'round', armless: true,
+    female: GROWN, male: `!(${GROWN})`, femaleDefault: 2, build: false, bellyStyle: 'round', armless: true, unnamedBody: true,
     skipRigs: new Set(), skip: (id) => !id.startsWith('girlmob:') || CHILD_SIZED.has(id.replace(/^girlmob:/, 'minecraft:')),
     women: (_, id) => {
       const girl = GIRL_MOB[id.replace(/^(minecraft|girlmob):/, '')] ?? { type: 'normal', shape: 'round' };
@@ -527,7 +528,7 @@ function womenOf(/** @type {Rig} */ rig, /** @type {Women['opts']} */ opts) {
   if (made.has(key)) return /** @type {Women | null} */ (made.get(key));
   const female = femaleGeometry(rig, opts);
   const jenny = female && onJennyNames(rig, female);
-  const measured = jenny && measureBody(jenny.geometry);
+  const measured = jenny && measureBody(jenny.geometry, { unnamed: addon.unnamedBody });
   if (!female || !jenny || !measured) {
     made.set(key, null);
     return null;
@@ -561,7 +562,7 @@ function womenOf(/** @type {Rig} */ rig, /** @type {Women['opts']} */ opts) {
     : opts.type === 'breast' ? [0, round(ty + rig.torso.size[1] - 3.5 * (rig.torso.size[0] / 8)), round(front + 0.5)] : measured.opening;
   const body = { ...measured, box, opening };
   // her people drawn in boxes get a blocky belly (tools/lib/belly-fit.mjs chestStyle 'cube'), girls a round one
-  const shell = (/** @type {any} */ fitted) => (addon.bellyStyle === 'cube' ? roundBelly(fitted, CUBE_BELLY) : smoothBelly(fitted, body));
+  const shell = (/** @type {any} */ fitted) => (addon.bellyStyle === 'cube' ? roundBelly(fitted, { ...CUBE_BELLY, body }) : smoothBelly(fitted, body));
   const onJenny = PHASES.map((p) => addNewborn(shell(fitBelly(sources.playerBodies[p], `geometry.${MOD}.${addon.prefix}_${key}_belly_p${p}`, body)), body, {}));
   // (her babies' kicks as their own shapes, before their room is measured: tools/lib/kick-marks.mjs)
   for (const doc of onJenny) markKicks(doc, kindOf(`${addon.prefix}_${key} ${doc['minecraft:geometry'][0].description.identifier}`));

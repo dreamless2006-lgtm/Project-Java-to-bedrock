@@ -26,6 +26,7 @@ const rotate = rotateBedrock;
  * @property {number[][]} box the waist box [[x0, x1], [y0, y1], [z0, z1]] the player torso maps onto
  * @property {number[]} opening where a baby is born (her 'vagina' bone between her legs, else the bottom of her waist)
  * @property {Outline} [outline] her body's outline at each height (what hides a belly from behind and from the sides)
+ * @property {number} [chest] the bottom of her breasts (a belly's top stays under it)
  */
 
 /**
@@ -35,18 +36,130 @@ const rotate = rotateBedrock;
  * @typedef {{ y0: number, step: number, half: number[], front: (number | undefined)[], back: (number | undefined)[] }} Outline
  */
 
+/** Her breasts' bones, whatever her rig calls them (not the items or armour pivots held at the chest). */
+const CHEST = /boob|breast|bust|^tits?\d*$|tit$/i;
+// (nor the add-ons' own breast-growth bones, mp_bust..., empty or shrunk away while she rests)
+const NOT_CHEST = /item|pivot|plate|preview|previw|^mp_/i;
+/** How far under her breasts a belly's top stays. */
+export const CHEST_GAP = 1;
+/** A belly kept under her breasts hangs lower by this share of what its top comes down... */
+const DROP = 0.5;
+/** ...to this share of her torso's height under her waist at most. */
+const LOW = 0.4;
+
+/** Where a girl's breasts end when her rig shows none: this share of her waist box up (where most girls' do). */
+const CHEST_SHARE = 0.62;
+
+/**
+ * A belly's span kept under her breasts (body.chest, CHEST_GAP under them): as its top comes down,
+ * its bottom hangs lower (DROP, LOW, never under `floor`), so it stays about as big.
+ * @param {Body} body @param {number} y0 @param {number} y1 @param {number} [floor]
+ * @returns {[number, number]}
+ */
+function underChest(body, y0, y1, floor = -Infinity) {
+  const chest = body.chest ?? body.box[1][0] + CHEST_SHARE * (body.box[1][1] - body.box[1][0]);
+  if (y1 <= chest - CHEST_GAP) return [y0, y1];
+  const top = Math.max(chest - CHEST_GAP, floor + 2);
+  if (top >= y1) return [y0, y1];
+  const lowest = Math.max(floor, body.box[1][0] - LOW * (body.box[1][1] - body.box[1][0]));
+  const bottom = y0 > lowest ? Math.max(lowest, y0 - DROP * (y1 - top)) : y0;
+  return [Math.min(bottom, top - 2), top];
+}
+
+/** What is never her breasts, for a rig that does not name them (limbs, head, what hangs from them, the belly). */
+const NOT_UNNAMED_CHEST = /arm|head|hair|tail|wing|leg|foot|item|cape|hood|scarf|bag|backpack|ear|hand|finger|neck|belly|kick|crown|fetus|navel|tummy|^mp_/i;
+
+/**
+ * The bottom of her breasts as her rig rests, or undefined when she has none: in her belly's frame,
+ * each cube turned by its own rotation and its bones' up to the ones her belly hangs from too (her
+ * hip's, else the belly's own ancestors), which turn both alike. Her breasts are the bones her rig
+ * names so, else (a rig of unnamed bones) the biggest mirrored pair of pieces standing out of her
+ * torso's front, meeting at her middle. A bottom under `above` is not taken (a rig whose breasts
+ * rest somewhere else).
+ * @param {{ bones: any[] }} geometry
+ * @param {string} [hangsFrom] the bone her belly hangs from (else her hip, else the belly's parent)
+ * @param {number} [above]
+ * @returns {number | undefined}
+ */
+export function chestBottom(geometry, hangsFrom = 'hip', above = -Infinity) {
+  const byName = new Map(geometry.bones.map((b) => [b.name, b]));
+  const shared = new Set();
+  const anchor = byName.get(hangsFrom) ?? byName.get(byName.get('belly')?.parent);
+  for (let b = anchor; b; b = b.parent ? byName.get(b.parent) : undefined) shared.add(b.name);
+  const up = (/** @type {any} */ bone) => {
+    const chain = [];
+    for (let b = bone; b; b = b.parent ? byName.get(b.parent) : undefined) chain.push(b);
+    return chain;
+  };
+  /** a cube's box as her rig rests, in her belly's frame */
+  const turned = (/** @type {any} */ bone, /** @type {any} */ cube) => {
+    const inflate = cube.inflate ?? 0;
+    const min = cube.origin.map((/** @type {number} */ o) => o - inflate);
+    const max = cube.origin.map((/** @type {number} */ o, /** @type {number} */ k) => o + cube.size[k] + inflate);
+    const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+    for (let c = 0; c < 8; c++) {
+      let p = [c & 1 ? max[0] : min[0], c & 2 ? max[1] : min[1], c & 4 ? max[2] : min[2]];
+      if (cube.rotation && cube.pivot) p = rotate(p.map((v, k) => v - cube.pivot[k]), cube.rotation).map((v, k) => v + cube.pivot[k]);
+      for (const b of up(bone)) {
+        if (shared.has(b.name)) break;
+        if (b.rotation && b.pivot) p = rotate(p.map((v, k) => v - b.pivot[k]), b.rotation).map((v, k) => v + b.pivot[k]);
+      }
+      for (let k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], p[k]); hi[k] = Math.max(hi[k], p[k]); }
+    }
+    return { lo, hi };
+  };
+  const taken = (/** @type {number} */ y) => (Number.isFinite(y) && y >= above ? Math.round(y * 1000) / 1000 : undefined);
+  // the bones her rig names her breasts
+  const named = (/** @type {any} */ bone) => {
+    for (const b of up(bone)) {
+      if (NOT_CHEST.test(b.name)) return false;
+      if (CHEST.test(b.name)) return true;
+    }
+    return false;
+  };
+  let bottom = Infinity;
+  for (const bone of geometry.bones) if (named(bone)) for (const cube of bone.cubes ?? []) bottom = Math.min(bottom, turned(bone, cube).lo[1]);
+  if (taken(bottom) !== undefined) return taken(bottom);
+  // else the biggest mirrored pair standing out of her torso's front, meeting at her middle
+  const torso = byName.get('torso');
+  if (!torso?.cubes?.length) return undefined;
+  const front = Math.min(...torso.cubes.map((/** @type {any} */ c) => turned(torso, c).lo[2]));
+  const pieces = geometry.bones
+    .filter((b) => b !== torso && !up(b).some((x) => NOT_UNNAMED_CHEST.test(x.name)))
+    .flatMap((b) => (b.cubes ?? []).map((/** @type {any} */ c) => turned(b, c)))
+    .filter(({ lo, hi }) => lo[2] < front - 0.3 && hi[1] - lo[1] >= 2 && hi[0] - lo[0] >= 1.5);
+  const mid = (/** @type {{ lo: number[], hi: number[] }} */ p) => (p.lo[0] + p.hi[0]) / 2;
+  const inner = (/** @type {{ lo: number[], hi: number[] }} */ p) => Math.abs(mid(p) < 0 ? p.hi[0] : p.lo[0]);
+  let best = 0;
+  bottom = Infinity;
+  for (const a of pieces) {
+    for (const b of pieces) {
+      if (mid(a) >= 0 || mid(b) <= 0 || Math.abs(mid(a) + mid(b)) > 0.6 || inner(a) > 1 || inner(b) > 1) continue;
+      if (Math.abs(a.lo[1] - b.lo[1]) > 0.8 || Math.abs(a.hi[1] - b.hi[1]) > 0.8) continue;
+      const size = [a, b].reduce((sum, p) => sum + (p.hi[0] - p.lo[0]) * (p.hi[1] - p.lo[1]) * (p.hi[2] - p.lo[2]), 0);
+      if (size > best && taken(Math.min(a.lo[1], b.lo[1])) !== undefined) [best, bottom] = [size, Math.min(a.lo[1], b.lo[1])];
+    }
+  }
+  return taken(bottom);
+}
+
 /** Bones (with what hangs from them) that are not the solid body a belly hides in. */
 const NOT_SOLID = /arm|head|hair|tail|wing|boob|breast|item|cape|hood|scarf|bag|backpack|lamp|steve|cock|nut|pillow|bed|stars|tummy|belly|kick|crown|fetus|navel|ear|hand|finger|neck|cum|bone\d|string|zipper/i;
+
+/** The same for a rig that builds her body of unnamed bones (bone1, bone2...): those are her too. */
+const NOT_SOLID_UNNAMED = new RegExp(NOT_SOLID.source.replace('|bone\\d', ''), 'i');
 
 /**
  * Measures her body's outline (Outline).
  * @param {{ bones: any[] }} geometry
+ * @param {boolean} [unnamed] her body is built of unnamed bones
  * @returns {Outline | undefined}
  */
-export function measureOutline(geometry, step = 0.25) {
+export function measureOutline(geometry, step = 0.25, unnamed = false) {
   const byName = new Map(geometry.bones.map((b) => [b.name, b]));
+  const notSolid = unnamed ? NOT_SOLID_UNNAMED : NOT_SOLID;
   const solid = (/** @type {any} */ bone) => {
-    for (let b = bone; b; b = b.parent ? byName.get(b.parent) : undefined) if (NOT_SOLID.test(b.name)) return false;
+    for (let b = bone; b; b = b.parent ? byName.get(b.parent) : undefined) if (notSolid.test(b.name)) return false;
     return true;
   };
   /** @type {{ lo: number[], hi: number[] }[]} */
@@ -101,9 +214,10 @@ export function measureOutline(geometry, step = 0.25) {
  * player torso maps onto (as wide as her torso, from just below the hip pivot to the top of the
  * torso, as deep as her torso), or undefined when the rig has no hip.
  * @param {{ bones: any[] }} geometry
+ * @param {{ unnamed?: boolean }} [options] unnamed: her body is built of unnamed bones (measureOutline)
  * @returns {Body | undefined}
  */
-export function measureBody(geometry) {
+export function measureBody(geometry, { unnamed = false } = {}) {
   const byName = new Map(geometry.bones.map((b) => [b.name, b]));
   const hip = byName.get('hip');
   if (!hip) return undefined;
@@ -147,8 +261,10 @@ export function measureBody(geometry) {
   const vagina = geometry.bones.find((b) => b.name === 'vagina' && Math.abs(b.pivot[0]) <= 0.5 && (legY === undefined ? b.pivot[1] <= bottom + 3 : Math.abs(b.pivot[1] - (legY - 0.5)) <= 2));
   const middleZ = trunk.lo[2] + depth * 0.4;
   const opening = vagina ? [0, vagina.pivot[1], vagina.pivot[2]] : [0, legY === undefined ? bottom + 0.4 : Math.max(bottom + 0.4, legY - 1.5), middleZ];
-  const outline = measureOutline(geometry);
-  return { chain, box: [[-halfWidth, halfWidth], [bottom, bottom + height], [trunk.lo[2], trunk.lo[2] + depth]], opening: opening.map((v) => Math.round(v * 1000) / 1000), ...(outline ? { outline } : {}) };
+  const outline = measureOutline(geometry, 0.25, unnamed);
+  // (her breasts somewhere above her waist's lowest quarter)
+  const chest = chestBottom(geometry, 'hip', bottom + 0.25 * height);
+  return { chain, box: [[-halfWidth, halfWidth], [bottom, bottom + height], [trunk.lo[2], trunk.lo[2] + depth]], opening: opening.map((v) => Math.round(v * 1000) / 1000), ...(outline ? { outline } : {}), ...(chest !== undefined ? { chest } : {}) };
 }
 
 /**
@@ -230,9 +346,9 @@ export function chestStyle(geometry) {
  * bones stay inside, on the same texture. Axis-aligned cubes only, so nothing depends on the game's
  * rotation conventions.
  * @param {any} fitted a geometry file from fitBelly
- * @param {{ rows?: number, steps?: number }} [options]
+ * @param {{ rows?: number, steps?: number, body?: Body }} [options] body: what it was fitted to (its top stays under her breasts)
  */
-export function roundBelly(fitted, { rows = 8, steps = 7 } = {}) {
+export function roundBelly(fitted, { rows = 8, steps = 7, body = /** @type {Body | undefined} */ (undefined) } = {}) {
   const doc = JSON.parse(JSON.stringify(fitted));
   const g = doc['minecraft:geometry'][0];
   const byName = new Map(g.bones.map((/** @type {any} */ b) => [b.name, b]));
@@ -245,6 +361,27 @@ export function roundBelly(fitted, { rows = 8, steps = 7 } = {}) {
   const boxes = names.filter((n) => !isKick(n)).flatMap((n) => (byName.get(n)?.cubes ?? []).map((/** @type {any} */ cube) => ({ cube, bone: byName.get(n) })));
   if (!boxes.length) throw new Error(`${g.description.identifier}: the belly has no cubes`);
   const { lo, hi } = bounds(boxes);
+  // never up to her chest: its top stays under her breasts (hanging lower instead), and no deeper
+  // than about as tall as it is then (a round belly, not a drawer); the kicks inside it move with it
+  const [bottom, top] = body ? underChest(body, lo[1], hi[1]) : [lo[1], hi[1]];
+  if (bottom !== lo[1] || top !== hi[1]) {
+    const tall0 = hi[1] - lo[1], tall = top - bottom, deep = hi[2] - lo[2];
+    const f = tall / Math.max(1e-3, tall0);
+    const fz = Math.min(1, (0.98 * (tall + 0.3 * Math.max(0, tall0 - tall))) / Math.max(1e-3, deep));
+    const y = (/** @type {number} */ v) => bottom + (v - lo[1]) * f;
+    const z = (/** @type {number} */ v) => hi[2] - (hi[2] - v) * fz;
+    for (const name of names.filter(isKick)) {
+      const bone = byName.get(name);
+      if (bone.pivot) bone.pivot = [bone.pivot[0], round(y(bone.pivot[1])), round(z(bone.pivot[2]))];
+      for (const cube of bone.cubes ?? []) {
+        cube.origin = [cube.origin[0], round(y(cube.origin[1] + cube.size[1] / 2) - cube.size[1] / 2), round(z(cube.origin[2] + cube.size[2] / 2) - cube.size[2] / 2)];
+        if (cube.pivot) cube.pivot = [cube.pivot[0], round(y(cube.pivot[1])), round(z(cube.pivot[2]))];
+      }
+    }
+    lo[1] = bottom;
+    hi[1] = top;
+    lo[2] = z(lo[2]);
+  }
   const rx = (hi[0] - lo[0]) / 2, ry = (hi[1] - lo[1]) / 2, cy = (lo[1] + hi[1]) / 2;
   const back = hi[2], rz = Math.max(0.5, back - lo[2]);
   /** @type {any[]} */
@@ -457,9 +594,9 @@ const SMOOTH_SIZE = {
  * out wherever it is.
  * @param {any} fitted a geometry file from fitBelly
  * @param {Body} body the waist box the belly was fitted to
- * @param {{ rows?: number, steps?: number, phase?: number }} [options] phase: her belly's size (else read from the geometry's id, ..._pN)
+ * @param {{ rows?: number, steps?: number, phase?: number, belowChest?: boolean }} [options] phase: her belly's size (else read from the geometry's id, ..._pN); belowChest: false lets its top reach up as it always did (the Jenny Mod girls)
  */
-export function smoothBelly(fitted, body, { rows = 16, steps = 12, phase = /** @type {number | undefined} */ (undefined) } = {}) {
+export function smoothBelly(fitted, body, { rows = 16, steps = 12, phase = /** @type {number | undefined} */ (undefined), belowChest = true } = {}) {
   const doc = JSON.parse(JSON.stringify(fitted));
   const g = doc['minecraft:geometry'][0];
   const byName = new Map(g.bones.map((/** @type {any} */ b) => [b.name, b]));
@@ -497,6 +634,7 @@ export function smoothBelly(fitted, body, { rows = 16, steps = 12, phase = /** @
   const MIN_HALF = 1;
   /** @type {(y: number) => { half: number, front: number, rim: number, back: number }} */
   let her = () => ({ half: torsoHalf, front: bz[0], rim: zBack, back: bz[1] });
+  let solid = -Infinity;
   if (outline && outline.half.length) {
     const n = outline.half.length, step = outline.step;
     const index = (/** @type {number} */ y) => Math.max(0, Math.min(n - 1, Math.floor((y - outline.y0) / step)));
@@ -512,6 +650,7 @@ export function smoothBelly(fitted, body, { rows = 16, steps = 12, phase = /** @
     while (a > 0 && outline.half[a - 1] >= MIN_HALF && outline.front[a - 1] !== undefined) a--;
     while (b < n - 1 && outline.half[b + 1] >= MIN_HALF && outline.front[b + 1] !== undefined) b++;
     const bottom = outline.y0 + a * step, top = outline.y0 + (b + 1) * step;
+    solid = bottom;
     if (top - bottom >= 2) {
       y0 = Math.max(y0, bottom);
       y1 = Math.min(Math.max(y1, y0 + 2), top);
@@ -553,12 +692,16 @@ export function smoothBelly(fitted, body, { rows = 16, steps = 12, phase = /** @
     const backS = Array.from({ length: n }, (_, i) => average(i, (j) => at(outline.back, j)));
     her = (y) => ({ half: lerp(halfS, y), front: lerp(frontS, y), rim: lerp(rimS, y), back: lerp(backS, y) });
   }
+  // never up to her chest: its top stays under her breasts (hanging lower instead, and standing out
+  // a little further than its height alone would let it)
+  const tall = y1 - y0;
+  if (belowChest) [y0, y1] = underChest(body, y0, y1, solid);
   const H = y1 - y0;
   // In her proportions: how far the belly stands out of her front is a share of her torso's width
   // for the size (BELLY_REACH), kept round: never much deeper than it is tall.
   const d0 = zBack - bz[0];
   const Pmax = known ? (BELLY_REACH[size] > 0 ? BELLY_REACH[size] * 2 * torsoHalf : -0.3) : modDepth - d0;
-  const D = Math.max(0.2, softMin(d0 + Pmax, 0.98 * H));
+  const D = Math.max(0.2, softMin(d0 + Pmax, 0.98 * (H + 0.3 * Math.max(0, tall - H))));
   // The round belly of old (an ellipsoid fullest below her navel, as wide as a bit more than her
   // torso), fitted into her: its widest plane is inside her, and where she is narrower than it (a
   // waist) its sides curve in to her as they reach her front, so behind her front it is never wider
@@ -739,8 +882,10 @@ export function addNewborn(doc, body, { egg = false, mount = /** @type {number[]
  * @param {any} doc a geometry file whose geometry has a `belly` bone
  * @param {number} phase her belly's size, 0..9
  * @returns {boolean} whether there was a belly to fit
+ * @param {{ underBreasts?: boolean }} [options] underBreasts: false lets its top reach up as before (the
+ * bodies the Jenny Mod girls' bellies are fitted from)
  */
-export function proportionBelly(doc, phase) {
+export function proportionBelly(doc, phase, { underBreasts = true } = {}) {
   const g = doc['minecraft:geometry']?.[0];
   const bones = /** @type {any[]} */ (g?.bones ?? []);
   if (!bones.some((b) => b.name === 'belly')) return false;
@@ -771,7 +916,8 @@ export function proportionBelly(doc, phase) {
   const fb = belly.hi[2] > inside ? (inside - front) / Math.max(1e-3, belly.hi[2] - front) : 1;
   // from under her chest where the mod has it, hanging down at most a little below her waist
   const tall = belly.hi[1] - belly.lo[1], room = torso.hi[1] - torso.lo[1];
-  const top = Math.min(belly.hi[1], torso.hi[1] - 1);
+  const chest = underBreasts ? chestBottom(g) : undefined;
+  const top = Math.min(belly.hi[1], torso.hi[1] - 1, chest === undefined ? Infinity : chest - CHEST_GAP);
   const fy = Math.min(1, (top - (torso.lo[1] - 0.15 * room)) / Math.max(1e-3, tall));
   if (fx === 1 && fz === 1 && fb === 1 && fy === 1 && top === belly.hi[1]) return true;
   const map = (/** @type {number[]} */ p) => [p[0] * fx, top - (belly.hi[1] - p[1]) * fy, p[2] < front ? front + (p[2] - front) * fz : front + (p[2] - front) * fb];

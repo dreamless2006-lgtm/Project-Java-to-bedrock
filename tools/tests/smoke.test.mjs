@@ -1316,6 +1316,14 @@ test('the merged Jenny Mod Java Port: patched entities, bellies under every body
   assert.ok(hi[0] - lo[0] > 6 && hi[0] - lo[0] < 12, `fitted to her torso (${(hi[0] - lo[0]).toFixed(2)} wide)`);
   assert.ok(hi[1] - lo[1] > 7 && hi[1] - lo[1] < 16, `as tall as her waist (${(hi[1] - lo[1]).toFixed(2)})`);
   assert.ok(lo[2] < -5.5, `bulging forward (${lo[2].toFixed(2)})`);
+  // Hers stay as they always were, reaching up to her breasts; everyone else's stays under them (the
+  // mod's own bodies, the player's among them, in the frame her belly hangs in).
+  const { chestBottom, CHEST_GAP } = await import('../lib/belly-fit.mjs');
+  const player = json(join(RP, 'models/entity/minepreggo/player_body_predefined_p8.geo.json'))['minecraft:geometry'][0];
+  const chest = /** @type {number} */ (chestBottom(player));
+  const playerBelly = player.bones.filter((/** @type {any} */ b) => b.name === 'belly' || b.parent === 'belly');
+  const top = Math.max(...playerBelly.flatMap((/** @type {any} */ b) => (b.cubes ?? []).map((/** @type {any} */ c) => c.origin[1] + c.size[1])));
+  assert.ok(chest > 15 && top <= chest - CHEST_GAP + 1e-6, `the player's belly under her breasts (top ${top.toFixed(2)}, breasts from ${chest})`);
   // In her own skin: a gradient texture in her tone, bound as her belly texture on every belly render controller.
   assert.equal(belly.description.texture_width, 128);
   assert.equal(client.textures.minepreggo_belly, 'textures/jenny_port/minepreggo/jenny_belly');

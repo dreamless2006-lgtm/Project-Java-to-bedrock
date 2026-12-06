@@ -25,7 +25,7 @@ import { crowningLines } from './lib/crowning.mjs';
 import { stringifyEntity } from './lib/entity-json.mjs';
 import { poseAt } from './lib/geo-render.mjs';
 import { FAMILY_TAG, MINEPREGGO_PROPERTIES, MOD, PHASES, POSES, bellyPreAnimation, initializers, phaseEvents, SPAWN_PREGNANT } from './lib/belly-render.mjs';
-import { BELLY_REACH } from './lib/belly-fit.mjs';
+import { BELLY_REACH, CHEST_GAP, chestBottom } from './lib/belly-fit.mjs';
 import { GOBLIN_RIGS, goblinCrowning, goblinPoseAnimations, ownPose } from './lib/goblins-poses.mjs';
 import { walkJiggleAnimation } from './lib/walk-jiggle.mjs';
 import { LABOR } from './lib/birth-moves.mjs';
@@ -224,6 +224,11 @@ function bellyProportions(/** @type {any} */ geometry, /** @type {string[]} */ b
   if (!Number.isFinite(lo[0])) throw new Error(`${geometry.description.identifier}: no torso to fit her belly to`);
   const width = hi[0] - lo[0];
   const tops = bones.filter((n) => !belly.has(byName.get(n)?.parent));
+  // never up to her chest: a belly standing out of her stays under her breasts, hanging lower instead
+  // (a goblin's short waist: down to 0.6 of her torso's height under it, over her thighs, never to the ground)
+  const chest = chestBottom(geometry, 'body');
+  const ceiling = chest === undefined ? Infinity : chest - CHEST_GAP;
+  const floor = Math.max(0.5, lo[1] - 0.6 * (hi[1] - lo[1]));
   const sizes = BELLY_SIZES[/** @type {2 | 3} */ (bones.length)];
   return PHASES.map((p) => {
     /** @type {Record<string, number>} */
@@ -248,14 +253,20 @@ function bellyProportions(/** @type {any} */ geometry, /** @type {string[]} */ b
           }
         }
       }
-      if (!Number.isFinite(blo[0])) return [top, [1, 1, 1]];
+      if (!Number.isFinite(blo[0])) return [top, [1, 1, 1, 0]];
       const front = lo[2] - Math.max(BELLY_REACH[p], 0.06) * width;
       const fz = blo[2] < front ? (P[2] - front) / (P[2] - blo[2]) : 1;
       const half = Math.max(P[0] - blo[0], bhi[0] - P[0]);
       const fx = Math.min(1, (width / 2 - 0.15) / half);
       let fy = Math.min(1, (hi[1] - lo[1]) / (bhi[1] - blo[1]));
       if (P[1] + fy * (blo[1] - P[1]) < lo[1] - 1) fy = Math.min(fy, (P[1] - (lo[1] - 1)) / (P[1] - blo[1]));
-      return [top, [fx, fy, fz].map((f) => Math.round(f * 1000) / 1000)];
+      let dy = 0;
+      const span = (/** @type {number} */ f) => [P[1] + f * (blo[1] - P[1]), P[1] + f * (bhi[1] - P[1])];
+      if (BELLY_REACH[p] > 0 && span(fy)[1] > ceiling) {
+        if (span(fy)[1] - span(fy)[0] > ceiling - floor) fy = Math.min(fy, (ceiling - floor) / Math.max(1e-3, bhi[1] - blo[1]));
+        dy = ceiling - span(fy)[1];
+      }
+      return [top, [fx, fy, fz, dy].map((f) => Math.round(f * 1000) / 1000)];
     }));
   });
 }
@@ -278,6 +289,8 @@ function bellyAnimation(/** @type {string[]} */ bones, /** @type {any} */ geomet
       ? `v.bp >= 0 ? math.min(${s.top.toFixed(1)}, ${s.base} + ${s.step} * (v.bp + v.belly_growth)) : 0.0`
       : `v.bp >= ${s.from} && ${born} ? math.min(${s.top}, ${s.base} + ${s.step} * (v.bp - ${s.from} + v.belly_growth)) : 0.0`;
     out[bone] = { scale: fit[0][bone] ? [0, 1, 2].map((a) => `(${scale}) * ${byPhase(fit.map((f) => f[bone][a]))}`) : scale };
+    // (lowered under her breasts)
+    if (fit.some((f) => f[bone]?.[3])) out[bone].position = [0, byPhase(fit.map((f) => f[bone][3])), 0];
   });
   return { loop: true, bones: out };
 }

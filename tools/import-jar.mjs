@@ -28,6 +28,8 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const RP = join(ROOT, 'packs/resource');
 const BP = join(ROOT, 'packs/behavior');
 const MOD_ID = 'minepreggo';
+/** Bodies the importers fit from but never ship (git-ignored, like the jar beside them). */
+const DERIVED = join(ROOT, 'vendor/derived');
 
 function findJar() {
   const explicit = process.argv[2] ?? process.env.MINEPREGGO_JAR;
@@ -201,6 +203,13 @@ for (const [id, javaClass, method, registered] of PLAYER_MODELS) {
   bones.unshift({ name: 'root', pivot: [0, 0, 0] }, { name: 'waist', parent: 'root', pivot: [0, 12, 0] });
   // (each size's belly in her proportions, before anything is fitted or measured from it)
   const size = /_p(\d)$/.exec(id)?.[1];
+  // (the Jenny Mod girls' bellies are fitted from these as they were, reaching up under her breasts:
+  // kept beside the jar, never shipped)
+  if (size !== undefined && id.startsWith('player_body_predefined_')) {
+    const asBefore = JSON.parse(JSON.stringify(geometry));
+    proportionBelly(asBefore, Number(size), { underBreasts: false });
+    writeFile(join(DERIVED, `${id}.geo.json`), JSON.stringify(asBefore, null, 2) + '\n');
+  }
   if (size !== undefined) proportionBelly(geometry, Number(size));
   writeFile(join(modelOut, `${id}.geo.json`), JSON.stringify(geometry, null, 2) + '\n');
 }

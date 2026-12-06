@@ -124,7 +124,7 @@ export function portGirl(sources, { BP, RP, port, ns }, girl) {
   // in her art style: blocky for a girl of boxes (cube breasts), smooth for a rounded one, unless
   // her importer says which
   const style = girl.bellyStyle ?? chestStyle(main) ?? 'round';
-  const shell = (/** @type {any} */ fitted) => (style === 'cube' ? roundBelly(fitted, CUBE_BELLY) : smoothBelly(fitted, body));
+  const shell = (/** @type {any} */ fitted) => (style === 'cube' ? roundBelly(fitted, { ...CUBE_BELLY, body }) : smoothBelly(fitted, body));
   const bellies = PHASES.map((p) => addNewborn(shell(fitBelly(playerBodies[p], `geometry.${MOD}.${girl.key}_belly_p${p}`, body)), body, {}));
   if (girl.bellyHook) bellies.forEach((doc, p) => girl.bellyHook?.(doc, p));
   // (her babies' kicks as their own shapes, before their room is measured: tools/lib/kick-marks.mjs)
